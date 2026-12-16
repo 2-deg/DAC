@@ -1,0 +1,751 @@
+{
+  "acyclic_verified": true,
+  "node_count": 60,
+  "edge_count": 80,
+  "topological_order": [
+    "M01-C01-L01",
+    "M01-C02-L02",
+    "M01-C03-L03",
+    "M03-C12-L12",
+    "M04-C17-L17",
+    "M01-C04-L04",
+    "M02-C06-L06",
+    "M03-C13-L13",
+    "M04-C18-L18",
+    "M08-C36-L36",
+    "M01-C05-L05",
+    "M05-C23-L23",
+    "M02-C07-L07",
+    "M03-C14-L14",
+    "M04-C19-L19",
+    "M09-C41-L41",
+    "M05-C24-L24",
+    "M11-C51-L51",
+    "M02-C08-L08",
+    "M03-C15-L15",
+    "M04-C20-L20",
+    "M09-C43-L43",
+    "M09-C44-L44",
+    "M05-C25-L25",
+    "M11-C52-L52",
+    "M02-C09-L09",
+    "M03-C16-L16",
+    "M04-C21-L21",
+    "M05-C26-L26",
+    "M06-C28-L28",
+    "M11-C53-L53",
+    "M02-C10-L10",
+    "M08-C37-L37",
+    "M04-C22-L22",
+    "M05-C27-L27",
+    "M06-C29-L29",
+    "M11-C54-L54",
+    "M02-C11-L11",
+    "M08-C38-L38",
+    "M09-C42-L42",
+    "M06-C30-L30",
+    "M10-C46-L46",
+    "M09-C45-L45",
+    "M10-C49-L49",
+    "M06-C31-L31",
+    "M10-C47-L47",
+    "M10-C48-L48",
+    "M10-C50-L50",
+    "M07-C32-L32",
+    "M07-C33-L33",
+    "M08-C39-L39",
+    "M07-C34-L34",
+    "M08-C40-L40",
+    "M07-C35-L35",
+    "M12-C55-L55",
+    "M12-C59-L59",
+    "M12-C56-L56",
+    "M12-C57-L57",
+    "M12-C58-L58",
+    "M12-C60-L60"
+  ],
+  "nodes": [
+    {
+      "id": "M01-C01-L01",
+      "module": "M01",
+      "title": "Data Types, Measurement Scales & Representation",
+      "level": "Beginner"
+    },
+    {
+      "id": "M01-C02-L02",
+      "module": "M01",
+      "title": "Data Lifecycle, Sampling Frames & Quality Dimensions",
+      "level": "Beginner"
+    },
+    {
+      "id": "M01-C03-L03",
+      "module": "M01",
+      "title": "Ratios, Percentages, Weighted Averages & Denominator Traps",
+      "level": "Beginner"
+    },
+    {
+      "id": "M01-C04-L04",
+      "module": "M01",
+      "title": "Algebra, Functions, Growth Rates & Logarithms for Analysts",
+      "level": "Beginner"
+    },
+    {
+      "id": "M01-C05-L05",
+      "module": "M01",
+      "title": "Vectors, Matrices, Calculus & Optimization Intuition",
+      "level": "Beginner"
+    },
+    {
+      "id": "M02-C06-L06",
+      "module": "M02",
+      "title": "Descriptive Statistics, Shape & Probability Distributions",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M02-C07-L07",
+      "module": "M02",
+      "title": "Conditional Probability, Bayes' Theorem & Base-Rate Fallacies",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M02-C08-L08",
+      "module": "M02",
+      "title": "Random Variables, Expectation, Variance & Covariance",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M02-C09-L09",
+      "module": "M02",
+      "title": "Sampling Distributions, Central Limit Theorem & Confidence Intervals",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M02-C10-L10",
+      "module": "M02",
+      "title": "Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M02-C11-L11",
+      "module": "M02",
+      "title": "Nonparametric Tests, Correlation, Confounding & Simpson's Paradox",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M03-C12-L12",
+      "module": "M03",
+      "title": "Spreadsheet Architecture, Cell References & Data Type Hygiene",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M03-C13-L13",
+      "module": "M03",
+      "title": "Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS)",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M03-C14-L14",
+      "module": "M03",
+      "title": "Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M03-C15-L15",
+      "module": "M03",
+      "title": "Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M03-C16-L16",
+      "module": "M03",
+      "title": "Pivot Tables, Power Query, Auditing & Executive Dashboards",
+      "level": "Beginner-Intermediate"
+    },
+    {
+      "id": "M04-C17-L17",
+      "module": "M04",
+      "title": "Relational Modeling, Primary/Foreign Keys & Normalization",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M04-C18-L18",
+      "module": "M04",
+      "title": "SELECT, Filtering, NULL & Three-Valued Logic",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M04-C19-L19",
+      "module": "M04",
+      "title": "Aggregation, GROUP BY, HAVING & Multi-Table Joins",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M04-C20-L20",
+      "module": "M04",
+      "title": "Subqueries, CTEs & Recursive CTEs",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M04-C21-L21",
+      "module": "M04",
+      "title": "Window Functions: Ranking, Running Totals & Moving Averages",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M04-C22-L22",
+      "module": "M04",
+      "title": "Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans",
+      "level": "Beginner-Advanced"
+    },
+    {
+      "id": "M05-C23-L23",
+      "module": "M05",
+      "title": "Python Fundamentals, Collections, Files & Environments",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M05-C24-L24",
+      "module": "M05",
+      "title": "NumPy Arrays, Vectorization & Broadcasting",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M05-C25-L25",
+      "module": "M05",
+      "title": "Pandas Core: Indexing, Selection, Filtering & Method Chaining",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M05-C26-L26",
+      "module": "M05",
+      "title": "Pandas GroupBy, Joins, Reshaping & Time-Series Analysis",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M05-C27-L27",
+      "module": "M05",
+      "title": "Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python)",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M06-C28-L28",
+      "module": "M06",
+      "title": "Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR)",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M06-C29-L29",
+      "module": "M06",
+      "title": "Deduplication, Unit Harmonization, Dates & Schema Drift",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M06-C30-L30",
+      "module": "M06",
+      "title": "Outliers, Join Explosions, Data Leakage & Validation Contracts",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M06-C31-L31",
+      "module": "M06",
+      "title": "Structured Exploratory Data Analysis (EDA) & Decision Logs",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M07-C32-L32",
+      "module": "M07",
+      "title": "Visual Perception, Preattentive Attributes & Chart Selection",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M07-C33-L33",
+      "module": "M07",
+      "title": "Visualizing Distributions, Comparisons, Relationships & Time Series",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M07-C34-L34",
+      "module": "M07",
+      "title": "Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M07-C35-L35",
+      "module": "M07",
+      "title": "Uncertainty, Accessibility, Misleading Charts & Executive Narrative",
+      "level": "Intermediate"
+    },
+    {
+      "id": "M08-C36-L36",
+      "module": "M08",
+      "title": "Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M08-C37-L37",
+      "module": "M08",
+      "title": "Power BI Semantic Models, Filter Context & DAX Fundamentals",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M08-C38-L38",
+      "module": "M08",
+      "title": "Measures vs Calculated Columns, Time Intelligence & Power Query",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M08-C39-L39",
+      "module": "M08",
+      "title": "Tableau Calculated Fields, Table Calcs & LOD Expressions",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M08-C40-L40",
+      "module": "M08",
+      "title": "Dashboard Interaction, Refresh, Row-Level Security & BI Governance",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M09-C41-L41",
+      "module": "M09",
+      "title": "KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin)",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M09-C42-L42",
+      "module": "M09",
+      "title": "Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M09-C43-L43",
+      "module": "M09",
+      "title": "Retail, Operations & Supply Chain Analytics: Inventory & Demand",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M09-C44-L44",
+      "module": "M09",
+      "title": "Finance, Healthcare, HR & Public-Sector Analytics (India & Global)",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M09-C45-L45",
+      "module": "M09",
+      "title": "Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices",
+      "level": "Intermediate-Advanced"
+    },
+    {
+      "id": "M10-C46-L46",
+      "module": "M10",
+      "title": "Linear & Logistic Regression for Analysts: Diagnostics & Inference",
+      "level": "Advanced"
+    },
+    {
+      "id": "M10-C47-L47",
+      "module": "M10",
+      "title": "Time-Series Decomposition, Seasonality & Practical Forecasting",
+      "level": "Advanced"
+    },
+    {
+      "id": "M10-C48-L48",
+      "module": "M10",
+      "title": "Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection",
+      "level": "Advanced"
+    },
+    {
+      "id": "M10-C49-L49",
+      "module": "M10",
+      "title": "A/B Testing at Scale: Power, SRM, Peeking & CUPED",
+      "level": "Advanced"
+    },
+    {
+      "id": "M10-C50-L50",
+      "module": "M10",
+      "title": "Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation",
+      "level": "Advanced"
+    },
+    {
+      "id": "M11-C51-L51",
+      "module": "M11",
+      "title": "Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts",
+      "level": "Advanced"
+    },
+    {
+      "id": "M11-C52-L52",
+      "module": "M11",
+      "title": "ETL vs ELT, Warehouses, Data Lakes & Lakehouses",
+      "level": "Advanced"
+    },
+    {
+      "id": "M11-C53-L53",
+      "module": "M11",
+      "title": "Pipelines, Orchestration & dbt Transformation Concepts",
+      "level": "Advanced"
+    },
+    {
+      "id": "M11-C54-L54",
+      "module": "M11",
+      "title": "Git, Reproducibility, Cloud Cost & Vendor Lock-In",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C55-L55",
+      "module": "M12",
+      "title": "Data Governance, Access Control, Lineage & Quality SLAs",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C56-L56",
+      "module": "M12",
+      "title": "Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR)",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C57-L57",
+      "module": "M12",
+      "title": "AI-Assisted SQL, Analysis & Reporting with Human Verification",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C58-L58",
+      "module": "M12",
+      "title": "Hallucination Audits, Prompt-Injection Defense & Safe AI Workflows",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C59-L59",
+      "module": "M12",
+      "title": "Portfolio Craft, Executive Communication & Analyst Case Interviews",
+      "level": "Advanced"
+    },
+    {
+      "id": "M12-C60-L60",
+      "module": "M12",
+      "title": "Capstone Synthesis: Operating as a Full-Stack Senior Data Analyst",
+      "level": "Advanced"
+    }
+  ],
+  "edges": [
+    {
+      "from": "M01-C01-L01",
+      "to": "M01-C02-L02"
+    },
+    {
+      "from": "M01-C01-L01",
+      "to": "M01-C03-L03"
+    },
+    {
+      "from": "M01-C03-L03",
+      "to": "M01-C04-L04"
+    },
+    {
+      "from": "M01-C04-L04",
+      "to": "M01-C05-L05"
+    },
+    {
+      "from": "M01-C03-L03",
+      "to": "M02-C06-L06"
+    },
+    {
+      "from": "M02-C06-L06",
+      "to": "M02-C07-L07"
+    },
+    {
+      "from": "M02-C06-L06",
+      "to": "M02-C08-L08"
+    },
+    {
+      "from": "M02-C07-L07",
+      "to": "M02-C08-L08"
+    },
+    {
+      "from": "M02-C08-L08",
+      "to": "M02-C09-L09"
+    },
+    {
+      "from": "M02-C09-L09",
+      "to": "M02-C10-L10"
+    },
+    {
+      "from": "M02-C10-L10",
+      "to": "M02-C11-L11"
+    },
+    {
+      "from": "M01-C01-L01",
+      "to": "M03-C12-L12"
+    },
+    {
+      "from": "M03-C12-L12",
+      "to": "M03-C13-L13"
+    },
+    {
+      "from": "M03-C13-L13",
+      "to": "M03-C14-L14"
+    },
+    {
+      "from": "M03-C14-L14",
+      "to": "M03-C15-L15"
+    },
+    {
+      "from": "M03-C15-L15",
+      "to": "M03-C16-L16"
+    },
+    {
+      "from": "M01-C02-L02",
+      "to": "M04-C17-L17"
+    },
+    {
+      "from": "M04-C17-L17",
+      "to": "M04-C18-L18"
+    },
+    {
+      "from": "M04-C18-L18",
+      "to": "M04-C19-L19"
+    },
+    {
+      "from": "M04-C19-L19",
+      "to": "M04-C20-L20"
+    },
+    {
+      "from": "M04-C20-L20",
+      "to": "M04-C21-L21"
+    },
+    {
+      "from": "M04-C21-L21",
+      "to": "M04-C22-L22"
+    },
+    {
+      "from": "M01-C04-L04",
+      "to": "M05-C23-L23"
+    },
+    {
+      "from": "M05-C23-L23",
+      "to": "M05-C24-L24"
+    },
+    {
+      "from": "M01-C05-L05",
+      "to": "M05-C24-L24"
+    },
+    {
+      "from": "M05-C24-L24",
+      "to": "M05-C25-L25"
+    },
+    {
+      "from": "M05-C25-L25",
+      "to": "M05-C26-L26"
+    },
+    {
+      "from": "M04-C19-L19",
+      "to": "M05-C26-L26"
+    },
+    {
+      "from": "M05-C26-L26",
+      "to": "M05-C27-L27"
+    },
+    {
+      "from": "M05-C25-L25",
+      "to": "M06-C28-L28"
+    },
+    {
+      "from": "M02-C06-L06",
+      "to": "M06-C28-L28"
+    },
+    {
+      "from": "M06-C28-L28",
+      "to": "M06-C29-L29"
+    },
+    {
+      "from": "M06-C29-L29",
+      "to": "M06-C30-L30"
+    },
+    {
+      "from": "M06-C30-L30",
+      "to": "M06-C31-L31"
+    },
+    {
+      "from": "M06-C31-L31",
+      "to": "M07-C32-L32"
+    },
+    {
+      "from": "M07-C32-L32",
+      "to": "M07-C33-L33"
+    },
+    {
+      "from": "M07-C33-L33",
+      "to": "M07-C34-L34"
+    },
+    {
+      "from": "M05-C25-L25",
+      "to": "M07-C34-L34"
+    },
+    {
+      "from": "M07-C34-L34",
+      "to": "M07-C35-L35"
+    },
+    {
+      "from": "M04-C17-L17",
+      "to": "M08-C36-L36"
+    },
+    {
+      "from": "M08-C36-L36",
+      "to": "M08-C37-L37"
+    },
+    {
+      "from": "M03-C16-L16",
+      "to": "M08-C37-L37"
+    },
+    {
+      "from": "M08-C37-L37",
+      "to": "M08-C38-L38"
+    },
+    {
+      "from": "M08-C36-L36",
+      "to": "M08-C39-L39"
+    },
+    {
+      "from": "M07-C32-L32",
+      "to": "M08-C39-L39"
+    },
+    {
+      "from": "M08-C38-L38",
+      "to": "M08-C40-L40"
+    },
+    {
+      "from": "M08-C39-L39",
+      "to": "M08-C40-L40"
+    },
+    {
+      "from": "M01-C03-L03",
+      "to": "M09-C41-L41"
+    },
+    {
+      "from": "M08-C36-L36",
+      "to": "M09-C41-L41"
+    },
+    {
+      "from": "M09-C41-L41",
+      "to": "M09-C42-L42"
+    },
+    {
+      "from": "M04-C22-L22",
+      "to": "M09-C42-L42"
+    },
+    {
+      "from": "M09-C41-L41",
+      "to": "M09-C43-L43"
+    },
+    {
+      "from": "M09-C41-L41",
+      "to": "M09-C44-L44"
+    },
+    {
+      "from": "M09-C42-L42",
+      "to": "M09-C45-L45"
+    },
+    {
+      "from": "M09-C43-L43",
+      "to": "M09-C45-L45"
+    },
+    {
+      "from": "M02-C11-L11",
+      "to": "M10-C46-L46"
+    },
+    {
+      "from": "M05-C27-L27",
+      "to": "M10-C46-L46"
+    },
+    {
+      "from": "M10-C46-L46",
+      "to": "M10-C47-L47"
+    },
+    {
+      "from": "M05-C26-L26",
+      "to": "M10-C47-L47"
+    },
+    {
+      "from": "M10-C46-L46",
+      "to": "M10-C48-L48"
+    },
+    {
+      "from": "M02-C10-L10",
+      "to": "M10-C49-L49"
+    },
+    {
+      "from": "M09-C42-L42",
+      "to": "M10-C49-L49"
+    },
+    {
+      "from": "M10-C49-L49",
+      "to": "M10-C50-L50"
+    },
+    {
+      "from": "M10-C46-L46",
+      "to": "M10-C50-L50"
+    },
+    {
+      "from": "M05-C23-L23",
+      "to": "M11-C51-L51"
+    },
+    {
+      "from": "M11-C51-L51",
+      "to": "M11-C52-L52"
+    },
+    {
+      "from": "M08-C36-L36",
+      "to": "M11-C52-L52"
+    },
+    {
+      "from": "M11-C52-L52",
+      "to": "M11-C53-L53"
+    },
+    {
+      "from": "M04-C20-L20",
+      "to": "M11-C53-L53"
+    },
+    {
+      "from": "M11-C53-L53",
+      "to": "M11-C54-L54"
+    },
+    {
+      "from": "M11-C53-L53",
+      "to": "M12-C55-L55"
+    },
+    {
+      "from": "M08-C40-L40",
+      "to": "M12-C55-L55"
+    },
+    {
+      "from": "M12-C55-L55",
+      "to": "M12-C56-L56"
+    },
+    {
+      "from": "M12-C56-L56",
+      "to": "M12-C57-L57"
+    },
+    {
+      "from": "M04-C22-L22",
+      "to": "M12-C57-L57"
+    },
+    {
+      "from": "M12-C57-L57",
+      "to": "M12-C58-L58"
+    },
+    {
+      "from": "M09-C45-L45",
+      "to": "M12-C59-L59"
+    },
+    {
+      "from": "M07-C35-L35",
+      "to": "M12-C59-L59"
+    },
+    {
+      "from": "M12-C58-L58",
+      "to": "M12-C60-L60"
+    },
+    {
+      "from": "M12-C59-L59",
+      "to": "M12-C60-L60"
+    }
+  ]
+}

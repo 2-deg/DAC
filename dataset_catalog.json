@@ -1,0 +1,98 @@
+[
+  {
+    "dataset_id": "DS-01",
+    "name": "BazaarPulse Raw Messy Orders (Q3 2026)",
+    "file": "datasets/bazaarpulse_orders_raw.csv",
+    "provenance": "Deterministic synthetic generation (scripts/build_v7_cleaning.py, seed=2026)",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 512,
+    "missingness_summary": "MNAR missingness in rating (~25%, correlated with delivery_minutes > 32)",
+    "known_biases": "Intentional webhook duplicates (12), city aliases, mixed date/currency formats, 2 negative values, 1 future date, 2 real B2B bulk outliers",
+    "privacy_review": "PASS \u2014 100% synthetic IDs; zero real personal information",
+    "sha256_checksum": "1719df5ee9babef5e7c2092c0b9bf0a83a124207d8249a57b2f55c8c67767885"
+  },
+  {
+    "dataset_id": "DS-02",
+    "name": "BazaarPulse Cleaned Orders (Q3 2026)",
+    "file": "datasets/bazaarpulse_orders_clean.csv",
+    "provenance": "Reproducibly cleaned from DS-01 via data_cleaning/clean_bazaarpulse.py",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 497,
+    "missingness_summary": "MNAR ratings preserved as NaN with explicit rating_missing_flag",
+    "known_biases": "B2B bulk orders explicitly flagged (is_high_value_b2b) rather than deleted",
+    "privacy_review": "PASS \u2014 100% synthetic IDs",
+    "sha256_checksum": "9c7543ffe83db2e277ffa8535bd2b822311141f5faa7deaa25834fc5a3cec54a"
+  },
+  {
+    "dataset_id": "DS-03",
+    "name": "BazaarPulse Checkout A/B Experiment (with CUPED Covariate)",
+    "file": "datasets/bazaarpulse_ab_test_checkout.csv",
+    "provenance": "Deterministic synthetic generation (scripts/build_v13_assessments_projects.py, seed=202612)",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 2000,
+    "missingness_summary": "0% missing",
+    "known_biases": "Balanced 50/50 split (no SRM); simulates +2.5 pp conversion lift & +INR 45 conditional spend lift",
+    "privacy_review": "PASS \u2014 100% synthetic user IDs",
+    "sha256_checksum": "64d7e1d730f3a28d8176ee86fde8156423f94c8d65dcfd1d61f45b22931bfdab"
+  },
+  {
+    "dataset_id": "DS-04",
+    "name": "BazaarPulse Pass Subscription Cohorts",
+    "file": "datasets/bazaarpulse_saas_pass_cohorts.csv",
+    "provenance": "Deterministic synthetic generation (seed=202612)",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 600,
+    "missingness_summary": "0% missing",
+    "known_biases": "Right-censored at 12 months retention",
+    "privacy_review": "PASS \u2014 100% synthetic member IDs",
+    "sha256_checksum": "c3901fcac2c1767857813f84404deafadc97b9abcf4bd22cd9aec2007450436e"
+  },
+  {
+    "dataset_id": "DS-05",
+    "name": "BazaarPulse Daily Inventory & Censored Demand",
+    "file": "datasets/bazaarpulse_inventory_demand.csv",
+    "provenance": "Deterministic synthetic generation (seed=202612)",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 360,
+    "missingness_summary": "0% missing",
+    "known_biases": "12% stockout days censor observed units_sold below true demand",
+    "privacy_review": "PASS \u2014 SKU-level aggregate only",
+    "sha256_checksum": "63f5854ccb726b03dc87b473dabbfbd46296b18eb43124a583fc09c01b4cdadf"
+  },
+  {
+    "dataset_id": "DS-06",
+    "name": "BazaarPulse Geo Billboard Difference-in-Differences Panel",
+    "file": "datasets/bazaarpulse_did_billboard_cities.csv",
+    "provenance": "Deterministic synthetic generation (seed=202612)",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 32,
+    "missingness_summary": "0% missing",
+    "known_biases": "Parallel pre-trends across weeks 1-8; +16 daily orders true lift in Pune weeks 9-16",
+    "privacy_review": "PASS \u2014 City-week aggregate only",
+    "sha256_checksum": "be1fa806b81297fe7176b040d1e0c062b6cc9c7bc99ef049c2bcac96dca29da7"
+  },
+  {
+    "dataset_id": "DS-07",
+    "name": "BazaarPulse Support Tickets (with Prompt-Injection Security Test)",
+    "file": "datasets/bazaarpulse_support_tickets_nlp.csv",
+    "provenance": "Hand-crafted synthetic teaching fixture",
+    "license": "CC0 1.0 Public Domain (Original Synthetic)",
+    "row_count": 6,
+    "missingness_summary": "0% missing",
+    "known_biases": "Small security-testing fixture including 1 benign prompt-injection example",
+    "privacy_review": "PASS \u2014 100% fictional comments",
+    "sha256_checksum": "a76d55fd2ad99434a9f23f7b02981e2cf42f66f1927d17c1928baafab2e9247e"
+  },
+  {
+    "dataset_id": "DS-PUB-01",
+    "name": "World Bank Open Data \u2014 World Development Indicators (External Public)",
+    "file": "https://data.worldbank.org/",
+    "provenance": "World Bank Group (verified SRC-018)",
+    "license": "CC BY 4.0",
+    "row_count": "29,000+ indicators (API/CSV)",
+    "missingness_summary": "Varies by country and reporting year",
+    "known_biases": "Reporting lag in developing economies; harmonize constant vs current USD",
+    "privacy_review": "PASS \u2014 Country-level public macro statistics",
+    "sha256_checksum": "N/A (external live API)"
+  }
+]

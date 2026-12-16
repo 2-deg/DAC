@@ -1,0 +1,20 @@
+{
+  "delivery_mean": 26.0,
+  "delivery_median": 18.5,
+  "delivery_sd": 24.3584,
+  "delivery_iqr": 3.5,
+  "bayes_fraud_posterior": 0.153846,
+  "clt_sim_mean": 19.9623,
+  "clt_sim_se": 2.8044,
+  "clt_theo_se": 2.8284,
+  "ci_95": [
+    500.0166,
+    539.9834
+  ],
+  "welch_t": 2.2225,
+  "welch_p": 0.026815,
+  "cohen_d": 0.2222,
+  "power_n_per_arm": 8158,
+  "mann_whitney_p": 0.007937,
+  "simpson_paradox_verified": true
+}

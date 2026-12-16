@@ -1,0 +1,13 @@
+{
+  "ols_intercept": 9.898,
+  "ols_slope": 2.832,
+  "ols_r2": 0.9049,
+  "ols_rmse": 2.433,
+  "mape_pct": 103.33,
+  "wape_pct": 6.19,
+  "srm_chi2": 129.6,
+  "srm_p": 5.0126387135942604e-30,
+  "cuped_theta": 0.706,
+  "cuped_var_reduction_pct": 49.4,
+  "did_causal_estimate": 16
+}

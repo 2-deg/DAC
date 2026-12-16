@@ -1,0 +1,2218 @@
+{
+  "modules": [
+    {
+      "module_id": "M01",
+      "title": "Data Literacy & Quantitative Foundations",
+      "target_version": "V2",
+      "level": "Beginner",
+      "folder": "mathematics",
+      "chapters": [
+        {
+          "chapter_id": "C01",
+          "lesson_id": "M01-C01-L01",
+          "title": "Data Types, Measurement Scales & Representation"
+        },
+        {
+          "chapter_id": "C02",
+          "lesson_id": "M01-C02-L02",
+          "title": "Data Lifecycle, Sampling Frames & Quality Dimensions"
+        },
+        {
+          "chapter_id": "C03",
+          "lesson_id": "M01-C03-L03",
+          "title": "Ratios, Percentages, Weighted Averages & Denominator Traps"
+        },
+        {
+          "chapter_id": "C04",
+          "lesson_id": "M01-C04-L04",
+          "title": "Algebra, Functions, Growth Rates & Logarithms for Analysts"
+        },
+        {
+          "chapter_id": "C05",
+          "lesson_id": "M01-C05-L05",
+          "title": "Vectors, Matrices, Calculus & Optimization Intuition"
+        }
+      ]
+    },
+    {
+      "module_id": "M02",
+      "title": "Probability & Statistical Inference",
+      "target_version": "V3",
+      "level": "Beginner-Intermediate",
+      "folder": "statistics",
+      "chapters": [
+        {
+          "chapter_id": "C06",
+          "lesson_id": "M02-C06-L06",
+          "title": "Descriptive Statistics, Shape & Probability Distributions"
+        },
+        {
+          "chapter_id": "C07",
+          "lesson_id": "M02-C07-L07",
+          "title": "Conditional Probability, Bayes' Theorem & Base-Rate Fallacies"
+        },
+        {
+          "chapter_id": "C08",
+          "lesson_id": "M02-C08-L08",
+          "title": "Random Variables, Expectation, Variance & Covariance"
+        },
+        {
+          "chapter_id": "C09",
+          "lesson_id": "M02-C09-L09",
+          "title": "Sampling Distributions, Central Limit Theorem & Confidence Intervals"
+        },
+        {
+          "chapter_id": "C10",
+          "lesson_id": "M02-C10-L10",
+          "title": "Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons"
+        },
+        {
+          "chapter_id": "C11",
+          "lesson_id": "M02-C11-L11",
+          "title": "Nonparametric Tests, Correlation, Confounding & Simpson's Paradox"
+        }
+      ]
+    },
+    {
+      "module_id": "M03",
+      "title": "Spreadsheets: Excel & Google Sheets",
+      "target_version": "V4",
+      "level": "Beginner-Intermediate",
+      "folder": "excel",
+      "chapters": [
+        {
+          "chapter_id": "C12",
+          "lesson_id": "M03-C12-L12",
+          "title": "Spreadsheet Architecture, Cell References & Data Type Hygiene"
+        },
+        {
+          "chapter_id": "C13",
+          "lesson_id": "M03-C13-L13",
+          "title": "Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS)"
+        },
+        {
+          "chapter_id": "C14",
+          "lesson_id": "M03-C14-L14",
+          "title": "Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP"
+        },
+        {
+          "chapter_id": "C15",
+          "lesson_id": "M03-C15-L15",
+          "title": "Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges"
+        },
+        {
+          "chapter_id": "C16",
+          "lesson_id": "M03-C16-L16",
+          "title": "Pivot Tables, Power Query, Auditing & Executive Dashboards"
+        }
+      ]
+    },
+    {
+      "module_id": "M04",
+      "title": "SQL & Relational Databases",
+      "target_version": "V5",
+      "level": "Beginner-Advanced",
+      "folder": "sql",
+      "chapters": [
+        {
+          "chapter_id": "C17",
+          "lesson_id": "M04-C17-L17",
+          "title": "Relational Modeling, Primary/Foreign Keys & Normalization"
+        },
+        {
+          "chapter_id": "C18",
+          "lesson_id": "M04-C18-L18",
+          "title": "SELECT, Filtering, NULL & Three-Valued Logic"
+        },
+        {
+          "chapter_id": "C19",
+          "lesson_id": "M04-C19-L19",
+          "title": "Aggregation, GROUP BY, HAVING & Multi-Table Joins"
+        },
+        {
+          "chapter_id": "C20",
+          "lesson_id": "M04-C20-L20",
+          "title": "Subqueries, CTEs & Recursive CTEs"
+        },
+        {
+          "chapter_id": "C21",
+          "lesson_id": "M04-C21-L21",
+          "title": "Window Functions: Ranking, Running Totals & Moving Averages"
+        },
+        {
+          "chapter_id": "C22",
+          "lesson_id": "M04-C22-L22",
+          "title": "Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans"
+        }
+      ]
+    },
+    {
+      "module_id": "M05",
+      "title": "Python for Data Analytics",
+      "target_version": "V6",
+      "level": "Intermediate",
+      "folder": "python",
+      "chapters": [
+        {
+          "chapter_id": "C23",
+          "lesson_id": "M05-C23-L23",
+          "title": "Python Fundamentals, Collections, Files & Environments"
+        },
+        {
+          "chapter_id": "C24",
+          "lesson_id": "M05-C24-L24",
+          "title": "NumPy Arrays, Vectorization & Broadcasting"
+        },
+        {
+          "chapter_id": "C25",
+          "lesson_id": "M05-C25-L25",
+          "title": "Pandas Core: Indexing, Selection, Filtering & Method Chaining"
+        },
+        {
+          "chapter_id": "C26",
+          "lesson_id": "M05-C26-L26",
+          "title": "Pandas GroupBy, Joins, Reshaping & Time-Series Analysis"
+        },
+        {
+          "chapter_id": "C27",
+          "lesson_id": "M05-C27-L27",
+          "title": "Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python)"
+        }
+      ]
+    },
+    {
+      "module_id": "M06",
+      "title": "Data Cleaning & Exploratory Data Analysis",
+      "target_version": "V7",
+      "level": "Intermediate",
+      "folder": "data_cleaning",
+      "chapters": [
+        {
+          "chapter_id": "C28",
+          "lesson_id": "M06-C28-L28",
+          "title": "Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR)"
+        },
+        {
+          "chapter_id": "C29",
+          "lesson_id": "M06-C29-L29",
+          "title": "Deduplication, Unit Harmonization, Dates & Schema Drift"
+        },
+        {
+          "chapter_id": "C30",
+          "lesson_id": "M06-C30-L30",
+          "title": "Outliers, Join Explosions, Data Leakage & Validation Contracts"
+        },
+        {
+          "chapter_id": "C31",
+          "lesson_id": "M06-C31-L31",
+          "title": "Structured Exploratory Data Analysis (EDA) & Decision Logs"
+        }
+      ]
+    },
+    {
+      "module_id": "M07",
+      "title": "Data Visualization & Visual Storytelling",
+      "target_version": "V8",
+      "level": "Intermediate",
+      "folder": "visualization",
+      "chapters": [
+        {
+          "chapter_id": "C32",
+          "lesson_id": "M07-C32-L32",
+          "title": "Visual Perception, Preattentive Attributes & Chart Selection"
+        },
+        {
+          "chapter_id": "C33",
+          "lesson_id": "M07-C33-L33",
+          "title": "Visualizing Distributions, Comparisons, Relationships & Time Series"
+        },
+        {
+          "chapter_id": "C34",
+          "lesson_id": "M07-C34-L34",
+          "title": "Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns"
+        },
+        {
+          "chapter_id": "C35",
+          "lesson_id": "M07-C35-L35",
+          "title": "Uncertainty, Accessibility, Misleading Charts & Executive Narrative"
+        }
+      ]
+    },
+    {
+      "module_id": "M08",
+      "title": "Business Intelligence & Semantic Modeling",
+      "target_version": "V9",
+      "level": "Intermediate-Advanced",
+      "folder": "business_intelligence",
+      "chapters": [
+        {
+          "chapter_id": "C36",
+          "lesson_id": "M08-C36-L36",
+          "title": "Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas"
+        },
+        {
+          "chapter_id": "C37",
+          "lesson_id": "M08-C37-L37",
+          "title": "Power BI Semantic Models, Filter Context & DAX Fundamentals"
+        },
+        {
+          "chapter_id": "C38",
+          "lesson_id": "M08-C38-L38",
+          "title": "Measures vs Calculated Columns, Time Intelligence & Power Query"
+        },
+        {
+          "chapter_id": "C39",
+          "lesson_id": "M08-C39-L39",
+          "title": "Tableau Calculated Fields, Table Calcs & LOD Expressions"
+        },
+        {
+          "chapter_id": "C40",
+          "lesson_id": "M08-C40-L40",
+          "title": "Dashboard Interaction, Refresh, Row-Level Security & BI Governance"
+        }
+      ]
+    },
+    {
+      "module_id": "M09",
+      "title": "Business & Industry Analytics",
+      "target_version": "V10",
+      "level": "Intermediate-Advanced",
+      "folder": "business_analytics",
+      "chapters": [
+        {
+          "chapter_id": "C41",
+          "lesson_id": "M09-C41-L41",
+          "title": "KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin)"
+        },
+        {
+          "chapter_id": "C42",
+          "lesson_id": "M09-C42-L42",
+          "title": "Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn"
+        },
+        {
+          "chapter_id": "C43",
+          "lesson_id": "M09-C43-L43",
+          "title": "Retail, Operations & Supply Chain Analytics: Inventory & Demand"
+        },
+        {
+          "chapter_id": "C44",
+          "lesson_id": "M09-C44-L44",
+          "title": "Finance, Healthcare, HR & Public-Sector Analytics (India & Global)"
+        },
+        {
+          "chapter_id": "C45",
+          "lesson_id": "M09-C45-L45",
+          "title": "Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices"
+        }
+      ]
+    },
+    {
+      "module_id": "M10",
+      "title": "Advanced Analytics & Causal Foundations",
+      "target_version": "V11",
+      "level": "Advanced",
+      "folder": "advanced_analytics",
+      "chapters": [
+        {
+          "chapter_id": "C46",
+          "lesson_id": "M10-C46-L46",
+          "title": "Linear & Logistic Regression for Analysts: Diagnostics & Inference"
+        },
+        {
+          "chapter_id": "C47",
+          "lesson_id": "M10-C47-L47",
+          "title": "Time-Series Decomposition, Seasonality & Practical Forecasting"
+        },
+        {
+          "chapter_id": "C48",
+          "lesson_id": "M10-C48-L48",
+          "title": "Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection"
+        },
+        {
+          "chapter_id": "C49",
+          "lesson_id": "M10-C49-L49",
+          "title": "A/B Testing at Scale: Power, SRM, Peeking & CUPED"
+        },
+        {
+          "chapter_id": "C50",
+          "lesson_id": "M10-C50-L50",
+          "title": "Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation"
+        }
+      ]
+    },
+    {
+      "module_id": "M11",
+      "title": "Data Engineering, Cloud & Reproducibility",
+      "target_version": "V12",
+      "level": "Advanced",
+      "folder": "data_engineering",
+      "chapters": [
+        {
+          "chapter_id": "C51",
+          "lesson_id": "M11-C51-L51",
+          "title": "Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts"
+        },
+        {
+          "chapter_id": "C52",
+          "lesson_id": "M11-C52-L52",
+          "title": "ETL vs ELT, Warehouses, Data Lakes & Lakehouses"
+        },
+        {
+          "chapter_id": "C53",
+          "lesson_id": "M11-C53-L53",
+          "title": "Pipelines, Orchestration & dbt Transformation Concepts"
+        },
+        {
+          "chapter_id": "C54",
+          "lesson_id": "M11-C54-L54",
+          "title": "Git, Reproducibility, Cloud Cost & Vendor Lock-In"
+        }
+      ]
+    },
+    {
+      "module_id": "M12",
+      "title": "Governance, Privacy & AI-Assisted Analytics",
+      "target_version": "V12",
+      "level": "Advanced",
+      "folder": "ai_and_governance",
+      "chapters": [
+        {
+          "chapter_id": "C55",
+          "lesson_id": "M12-C55-L55",
+          "title": "Data Governance, Access Control, Lineage & Quality SLAs"
+        },
+        {
+          "chapter_id": "C56",
+          "lesson_id": "M12-C56-L56",
+          "title": "Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR)"
+        },
+        {
+          "chapter_id": "C57",
+          "lesson_id": "M12-C57-L57",
+          "title": "AI-Assisted SQL, Analysis & Reporting with Human Verification"
+        },
+        {
+          "chapter_id": "C58",
+          "lesson_id": "M12-C58-L58",
+          "title": "Hallucination Audits, Prompt-Injection Defense & Safe AI Workflows"
+        },
+        {
+          "chapter_id": "C59",
+          "lesson_id": "M12-C59-L59",
+          "title": "Portfolio Craft, Executive Communication & Analyst Case Interviews"
+        },
+        {
+          "chapter_id": "C60",
+          "lesson_id": "M12-C60-L60",
+          "title": "Capstone Synthesis: Operating as a Full-Stack Senior Data Analyst"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "M01-C01-L01",
+      "chapter_id": "C01",
+      "module_id": "M01",
+      "title": "Data Types, Measurement Scales & Representation",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 1067,
+      "source_file": "L01_C01_data_types_measurement_scales_and_representation.md",
+      "prerequisites": [],
+      "unlocks": [
+        "M01-C02-L02",
+        "M01-C03-L03",
+        "M03-C12-L12"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M01-C02-L02",
+      "chapter_id": "C02",
+      "module_id": "M01",
+      "title": "Data Lifecycle, Sampling Frames & Quality Dimensions",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 814,
+      "source_file": "L02_C02_data_lifecycle_sampling_frames_and_quality_dimensions.md",
+      "prerequisites": [
+        "M01-C01-L01"
+      ],
+      "unlocks": [
+        "M04-C17-L17"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M01-C03-L03",
+      "chapter_id": "C03",
+      "module_id": "M01",
+      "title": "Ratios, Percentages, Weighted Averages & Denominator Traps",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 873,
+      "source_file": "L03_C03_ratios_percentages_weighted_averages_and_denominator_traps.md",
+      "prerequisites": [
+        "M01-C01-L01"
+      ],
+      "unlocks": [
+        "M01-C04-L04",
+        "M02-C06-L06",
+        "M09-C41-L41"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M01-C04-L04",
+      "chapter_id": "C04",
+      "module_id": "M01",
+      "title": "Algebra, Functions, Growth Rates & Logarithms for Analysts",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 750,
+      "source_file": "L04_C04_algebra_functions_growth_rates_and_logarithms_for_analysts.md",
+      "prerequisites": [
+        "M01-C03-L03"
+      ],
+      "unlocks": [
+        "M01-C05-L05",
+        "M05-C23-L23"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M01-C05-L05",
+      "chapter_id": "C05",
+      "module_id": "M01",
+      "title": "Vectors, Matrices, Calculus & Optimization Intuition",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 869,
+      "source_file": "L05_C05_vectors_matrices_calculus_and_optimization_intuition.md",
+      "prerequisites": [
+        "M01-C04-L04"
+      ],
+      "unlocks": [
+        "M05-C24-L24"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C06-L06",
+      "chapter_id": "C06",
+      "module_id": "M02",
+      "title": "Descriptive Statistics, Shape & Probability Distributions",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 808,
+      "source_file": "L06_C06_descriptive_statistics_shape_and_probability_distributions.md",
+      "prerequisites": [
+        "M01-C03-L03"
+      ],
+      "unlocks": [
+        "M02-C07-L07",
+        "M02-C08-L08",
+        "M06-C28-L28"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C07-L07",
+      "chapter_id": "C07",
+      "module_id": "M02",
+      "title": "Conditional Probability, Bayes' Theorem & Base-Rate Fallacies",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 664,
+      "source_file": "L07_C07_conditional_probability_bayes_theorem_and_base_rate_fallacies.md",
+      "prerequisites": [
+        "M02-C06-L06"
+      ],
+      "unlocks": [
+        "M02-C08-L08"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C08-L08",
+      "chapter_id": "C08",
+      "module_id": "M02",
+      "title": "Random Variables, Expectation, Variance & Covariance",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 707,
+      "source_file": "L08_C08_random_variables_expectation_variance_and_covariance.md",
+      "prerequisites": [
+        "M02-C06-L06",
+        "M02-C07-L07"
+      ],
+      "unlocks": [
+        "M02-C09-L09"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C09-L09",
+      "chapter_id": "C09",
+      "module_id": "M02",
+      "title": "Sampling Distributions, Central Limit Theorem & Confidence Intervals",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 718,
+      "source_file": "L09_C09_sampling_distributions_central_limit_theorem_and_confidence_intervals.md",
+      "prerequisites": [
+        "M02-C08-L08"
+      ],
+      "unlocks": [
+        "M02-C10-L10"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C10-L10",
+      "chapter_id": "C10",
+      "module_id": "M02",
+      "title": "Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 776,
+      "source_file": "L10_C10_hypothesis_testing_p_values_effect_sizes_power_and_multiple_comparisons.md",
+      "prerequisites": [
+        "M02-C09-L09"
+      ],
+      "unlocks": [
+        "M02-C11-L11",
+        "M10-C49-L49"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M02-C11-L11",
+      "chapter_id": "C11",
+      "module_id": "M02",
+      "title": "Nonparametric Tests, Correlation, Confounding & Simpson's Paradox",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 872,
+      "source_file": "L11_C11_nonparametric_tests_correlation_confounding_and_simpsons_paradox.md",
+      "prerequisites": [
+        "M02-C10-L10"
+      ],
+      "unlocks": [
+        "M10-C46-L46"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M03-C12-L12",
+      "chapter_id": "C12",
+      "module_id": "M03",
+      "title": "Spreadsheet Architecture, Cell References & Data Type Hygiene",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 640,
+      "source_file": "L12_C12_spreadsheet_architecture_cell_references_and_data_type_hygiene.md",
+      "prerequisites": [
+        "M01-C01-L01"
+      ],
+      "unlocks": [
+        "M03-C13-L13"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M03-C13-L13",
+      "chapter_id": "C13",
+      "module_id": "M03",
+      "title": "Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 559,
+      "source_file": "L13_C13_text_date_logical_and_conditional_aggregation_sumifs_countifs.md",
+      "prerequisites": [
+        "M03-C12-L12"
+      ],
+      "unlocks": [
+        "M03-C14-L14"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M03-C14-L14",
+      "chapter_id": "C14",
+      "module_id": "M03",
+      "title": "Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 706,
+      "source_file": "L14_C14_lookup_mastery_vlookup_index_match_and_xlookup.md",
+      "prerequisites": [
+        "M03-C13-L13"
+      ],
+      "unlocks": [
+        "M03-C15-L15"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M03-C15-L15",
+      "chapter_id": "C15",
+      "module_id": "M03",
+      "title": "Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 667,
+      "source_file": "L15_C15_dynamic_arrays_filter_sort_unique_let_and_spilled_ranges.md",
+      "prerequisites": [
+        "M03-C14-L14"
+      ],
+      "unlocks": [
+        "M03-C16-L16"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M03-C16-L16",
+      "chapter_id": "C16",
+      "module_id": "M03",
+      "title": "Pivot Tables, Power Query, Auditing & Executive Dashboards",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 703,
+      "source_file": "L16_C16_pivot_tables_power_query_auditing_and_executive_dashboards.md",
+      "prerequisites": [
+        "M03-C15-L15"
+      ],
+      "unlocks": [
+        "M08-C37-L37"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C17-L17",
+      "chapter_id": "C17",
+      "module_id": "M04",
+      "title": "Relational Modeling, Primary/Foreign Keys & Normalization",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 676,
+      "source_file": "L17_C17_relational_modeling_primary_foreign_keys_and_normalization.md",
+      "prerequisites": [
+        "M01-C02-L02"
+      ],
+      "unlocks": [
+        "M04-C18-L18",
+        "M08-C36-L36"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C18-L18",
+      "chapter_id": "C18",
+      "module_id": "M04",
+      "title": "SELECT, Filtering, NULL & Three-Valued Logic",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 742,
+      "source_file": "L18_C18_select_filtering_null_and_three_valued_logic.md",
+      "prerequisites": [
+        "M04-C17-L17"
+      ],
+      "unlocks": [
+        "M04-C19-L19"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C19-L19",
+      "chapter_id": "C19",
+      "module_id": "M04",
+      "title": "Aggregation, GROUP BY, HAVING & Multi-Table Joins",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 729,
+      "source_file": "L19_C19_aggregation_group_by_having_and_multi_table_joins.md",
+      "prerequisites": [
+        "M04-C18-L18"
+      ],
+      "unlocks": [
+        "M04-C20-L20",
+        "M05-C26-L26"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C20-L20",
+      "chapter_id": "C20",
+      "module_id": "M04",
+      "title": "Subqueries, CTEs & Recursive CTEs",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 746,
+      "source_file": "L20_C20_subqueries_ctes_and_recursive_ctes.md",
+      "prerequisites": [
+        "M04-C19-L19"
+      ],
+      "unlocks": [
+        "M04-C21-L21",
+        "M11-C53-L53"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C21-L21",
+      "chapter_id": "C21",
+      "module_id": "M04",
+      "title": "Window Functions: Ranking, Running Totals & Moving Averages",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 826,
+      "source_file": "L21_C21_window_functions_ranking_running_totals_and_moving_averages.md",
+      "prerequisites": [
+        "M04-C20-L20"
+      ],
+      "unlocks": [
+        "M04-C22-L22"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M04-C22-L22",
+      "chapter_id": "C22",
+      "module_id": "M04",
+      "title": "Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans",
+      "difficulty": "Beginner",
+      "estimated_minutes": 45,
+      "word_count": 746,
+      "source_file": "L22_C22_analytical_sql_patterns_cohorts_funnels_retention_and_query_plans.md",
+      "prerequisites": [
+        "M04-C21-L21"
+      ],
+      "unlocks": [
+        "M09-C42-L42",
+        "M12-C57-L57"
+      ],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M05-C23-L23",
+      "chapter_id": "C23",
+      "module_id": "M05",
+      "title": "Python Fundamentals, Collections, Files & Environments",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 682,
+      "source_file": "L23_C23_python_fundamentals_collections_files_and_environments.md",
+      "prerequisites": [
+        "M01-C04-L04"
+      ],
+      "unlocks": [
+        "M05-C24-L24",
+        "M11-C51-L51"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M05-C24-L24",
+      "chapter_id": "C24",
+      "module_id": "M05",
+      "title": "NumPy Arrays, Vectorization & Broadcasting",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 636,
+      "source_file": "L24_C24_numpy_arrays_vectorization_and_broadcasting.md",
+      "prerequisites": [
+        "M05-C23-L23",
+        "M01-C05-L05"
+      ],
+      "unlocks": [
+        "M05-C25-L25"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M05-C25-L25",
+      "chapter_id": "C25",
+      "module_id": "M05",
+      "title": "Pandas Core: Indexing, Selection, Filtering & Method Chaining",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 586,
+      "source_file": "L25_C25_pandas_core_indexing_selection_filtering_and_method_chaining.md",
+      "prerequisites": [
+        "M05-C24-L24"
+      ],
+      "unlocks": [
+        "M05-C26-L26",
+        "M06-C28-L28",
+        "M07-C34-L34"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M05-C26-L26",
+      "chapter_id": "C26",
+      "module_id": "M05",
+      "title": "Pandas GroupBy, Joins, Reshaping & Time-Series Analysis",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 563,
+      "source_file": "L26_C26_pandas_groupby_joins_reshaping_and_time_series_analysis.md",
+      "prerequisites": [
+        "M05-C25-L25",
+        "M04-C19-L19"
+      ],
+      "unlocks": [
+        "M05-C27-L27",
+        "M10-C47-L47"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M05-C27-L27",
+      "chapter_id": "C27",
+      "module_id": "M05",
+      "title": "Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 775,
+      "source_file": "L27_C27_polars_scipy_statsmodels_and_tool_selection_sql_vs_excel_vs_python.md",
+      "prerequisites": [
+        "M05-C26-L26"
+      ],
+      "unlocks": [
+        "M10-C46-L46"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M06-C28-L28",
+      "chapter_id": "C28",
+      "module_id": "M06",
+      "title": "Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 698,
+      "source_file": "L28_C28_systematic_data_profiling_and_missingness_mechanisms_mcar_mar_mnar.md",
+      "prerequisites": [
+        "M05-C25-L25",
+        "M02-C06-L06"
+      ],
+      "unlocks": [
+        "M06-C29-L29"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M06-C29-L29",
+      "chapter_id": "C29",
+      "module_id": "M06",
+      "title": "Deduplication, Unit Harmonization, Dates & Schema Drift",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 679,
+      "source_file": "L29_C29_deduplication_unit_harmonization_dates_and_schema_drift.md",
+      "prerequisites": [
+        "M06-C28-L28"
+      ],
+      "unlocks": [
+        "M06-C30-L30"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M06-C30-L30",
+      "chapter_id": "C30",
+      "module_id": "M06",
+      "title": "Outliers, Join Explosions, Data Leakage & Validation Contracts",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 740,
+      "source_file": "L30_C30_outliers_join_explosions_data_leakage_and_validation_contracts.md",
+      "prerequisites": [
+        "M06-C29-L29"
+      ],
+      "unlocks": [
+        "M06-C31-L31"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M06-C31-L31",
+      "chapter_id": "C31",
+      "module_id": "M06",
+      "title": "Structured Exploratory Data Analysis (EDA) & Decision Logs",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 728,
+      "source_file": "L31_C31_structured_exploratory_data_analysis_eda_and_decision_logs.md",
+      "prerequisites": [
+        "M06-C30-L30"
+      ],
+      "unlocks": [
+        "M07-C32-L32"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M07-C32-L32",
+      "chapter_id": "C32",
+      "module_id": "M07",
+      "title": "Visual Perception, Preattentive Attributes & Chart Selection",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 738,
+      "source_file": "L32_C32_visual_perception_preattentive_attributes_and_chart_selection.md",
+      "prerequisites": [
+        "M06-C31-L31"
+      ],
+      "unlocks": [
+        "M07-C33-L33",
+        "M08-C39-L39"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M07-C33-L33",
+      "chapter_id": "C33",
+      "module_id": "M07",
+      "title": "Visualizing Distributions, Comparisons, Relationships & Time Series",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 641,
+      "source_file": "L33_C33_visualizing_distributions_comparisons_relationships_and_time_series.md",
+      "prerequisites": [
+        "M07-C32-L32"
+      ],
+      "unlocks": [
+        "M07-C34-L34"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M07-C34-L34",
+      "chapter_id": "C34",
+      "module_id": "M07",
+      "title": "Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 610,
+      "source_file": "L34_C34_matplotlib_seaborn_and_plotly_production_grade_code_patterns.md",
+      "prerequisites": [
+        "M07-C33-L33",
+        "M05-C25-L25"
+      ],
+      "unlocks": [
+        "M07-C35-L35"
+      ],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M07-C35-L35",
+      "chapter_id": "C35",
+      "module_id": "M07",
+      "title": "Uncertainty, Accessibility, Misleading Charts & Executive Narrative",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 758,
+      "source_file": "L35_C35_uncertainty_accessibility_misleading_charts_and_executive_narrative.md",
+      "prerequisites": [
+        "M07-C34-L34"
+      ],
+      "unlocks": [
+        "M12-C59-L59"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M08-C36-L36",
+      "chapter_id": "C36",
+      "module_id": "M08",
+      "title": "Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 763,
+      "source_file": "L36_C36_dimensional_modeling_fact_tables_dimension_tables_and_star_schemas.md",
+      "prerequisites": [
+        "M04-C17-L17"
+      ],
+      "unlocks": [
+        "M08-C37-L37",
+        "M08-C39-L39",
+        "M09-C41-L41",
+        "M11-C52-L52"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M08-C37-L37",
+      "chapter_id": "C37",
+      "module_id": "M08",
+      "title": "Power BI Semantic Models, Filter Context & DAX Fundamentals",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 731,
+      "source_file": "L37_C37_power_bi_semantic_models_filter_context_and_dax_fundamentals.md",
+      "prerequisites": [
+        "M08-C36-L36",
+        "M03-C16-L16"
+      ],
+      "unlocks": [
+        "M08-C38-L38"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M08-C38-L38",
+      "chapter_id": "C38",
+      "module_id": "M08",
+      "title": "Measures vs Calculated Columns, Time Intelligence & Power Query",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 732,
+      "source_file": "L38_C38_measures_vs_calculated_columns_time_intelligence_and_power_query.md",
+      "prerequisites": [
+        "M08-C37-L37"
+      ],
+      "unlocks": [
+        "M08-C40-L40"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M08-C39-L39",
+      "chapter_id": "C39",
+      "module_id": "M08",
+      "title": "Tableau Calculated Fields, Table Calcs & LOD Expressions",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 790,
+      "source_file": "L39_C39_tableau_calculated_fields_table_calcs_and_lod_expressions.md",
+      "prerequisites": [
+        "M08-C36-L36",
+        "M07-C32-L32"
+      ],
+      "unlocks": [
+        "M08-C40-L40"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M08-C40-L40",
+      "chapter_id": "C40",
+      "module_id": "M08",
+      "title": "Dashboard Interaction, Refresh, Row-Level Security & BI Governance",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 807,
+      "source_file": "L40_C40_dashboard_interaction_refresh_row_level_security_and_bi_governance.md",
+      "prerequisites": [
+        "M08-C38-L38",
+        "M08-C39-L39"
+      ],
+      "unlocks": [
+        "M12-C55-L55"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M09-C41-L41",
+      "chapter_id": "C41",
+      "module_id": "M09",
+      "title": "KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 771,
+      "source_file": "L41_C41_kpi_trees_metric_architecture_and_unit_economics_cac_ltv_margin.md",
+      "prerequisites": [
+        "M01-C03-L03",
+        "M08-C36-L36"
+      ],
+      "unlocks": [
+        "M09-C42-L42",
+        "M09-C43-L43",
+        "M09-C44-L44"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M09-C42-L42",
+      "chapter_id": "C42",
+      "module_id": "M09",
+      "title": "Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 659,
+      "source_file": "L42_C42_product_marketing_and_growth_analytics_funnels_cohorts_and_churn.md",
+      "prerequisites": [
+        "M09-C41-L41",
+        "M04-C22-L22"
+      ],
+      "unlocks": [
+        "M09-C45-L45",
+        "M10-C49-L49"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M09-C43-L43",
+      "chapter_id": "C43",
+      "module_id": "M09",
+      "title": "Retail, Operations & Supply Chain Analytics: Inventory & Demand",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 698,
+      "source_file": "L43_C43_retail_operations_and_supply_chain_analytics_inventory_and_demand.md",
+      "prerequisites": [
+        "M09-C41-L41"
+      ],
+      "unlocks": [
+        "M09-C45-L45"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M09-C44-L44",
+      "chapter_id": "C44",
+      "module_id": "M09",
+      "title": "Finance, Healthcare, HR & Public-Sector Analytics (India & Global)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 738,
+      "source_file": "L44_C44_finance_healthcare_hr_and_public_sector_analytics_india_and_global.md",
+      "prerequisites": [
+        "M09-C41-L41"
+      ],
+      "unlocks": [],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M09-C45-L45",
+      "chapter_id": "C45",
+      "module_id": "M09",
+      "title": "Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices",
+      "difficulty": "Beginner",
+      "estimated_minutes": 60,
+      "word_count": 877,
+      "source_file": "L45_C45_stakeholder_management_ambiguous_briefs_and_real_world_industry_practices.md",
+      "prerequisites": [
+        "M09-C42-L42",
+        "M09-C43-L43"
+      ],
+      "unlocks": [
+        "M12-C59-L59"
+      ],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M10-C46-L46",
+      "chapter_id": "C46",
+      "module_id": "M10",
+      "title": "Linear & Logistic Regression for Analysts: Diagnostics & Inference",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 748,
+      "source_file": "L46_C46_linear_and_logistic_regression_for_analysts_diagnostics_and_inference.md",
+      "prerequisites": [
+        "M02-C11-L11",
+        "M05-C27-L27"
+      ],
+      "unlocks": [
+        "M10-C47-L47",
+        "M10-C48-L48",
+        "M10-C50-L50"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M10-C47-L47",
+      "chapter_id": "C47",
+      "module_id": "M10",
+      "title": "Time-Series Decomposition, Seasonality & Practical Forecasting",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 705,
+      "source_file": "L47_C47_time_series_decomposition_seasonality_and_practical_forecasting.md",
+      "prerequisites": [
+        "M10-C46-L46",
+        "M05-C26-L26"
+      ],
+      "unlocks": [],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M10-C48-L48",
+      "chapter_id": "C48",
+      "module_id": "M10",
+      "title": "Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 741,
+      "source_file": "L48_C48_customer_segmentation_clustering_rfm_k_means_and_anomaly_detection.md",
+      "prerequisites": [
+        "M10-C46-L46"
+      ],
+      "unlocks": [],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M10-C49-L49",
+      "chapter_id": "C49",
+      "module_id": "M10",
+      "title": "A/B Testing at Scale: Power, SRM, Peeking & CUPED",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 819,
+      "source_file": "L49_C49_a_b_testing_at_scale_power_srm_peeking_and_cuped.md",
+      "prerequisites": [
+        "M02-C10-L10",
+        "M09-C42-L42"
+      ],
+      "unlocks": [
+        "M10-C50-L50"
+      ],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M10-C50-L50",
+      "chapter_id": "C50",
+      "module_id": "M10",
+      "title": "Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 850,
+      "source_file": "L50_C50_causal_inference_foundations_did_matching_iv_and_model_evaluation.md",
+      "prerequisites": [
+        "M10-C49-L49",
+        "M10-C46-L46"
+      ],
+      "unlocks": [],
+      "section_count": 11
+    },
+    {
+      "lesson_id": "M11-C51-L51",
+      "chapter_id": "C51",
+      "module_id": "M11",
+      "title": "Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 618,
+      "source_file": "L51_C51_data_formats_csv_json_parquet_and_rest_apis_for_analysts.md",
+      "prerequisites": [
+        "M05-C23-L23"
+      ],
+      "unlocks": [
+        "M11-C52-L52"
+      ],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M11-C52-L52",
+      "chapter_id": "C52",
+      "module_id": "M11",
+      "title": "ETL vs ELT, Warehouses, Data Lakes & Lakehouses",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 571,
+      "source_file": "L52_C52_etl_vs_elt_warehouses_data_lakes_and_lakehouses.md",
+      "prerequisites": [
+        "M11-C51-L51",
+        "M08-C36-L36"
+      ],
+      "unlocks": [
+        "M11-C53-L53"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M11-C53-L53",
+      "chapter_id": "C53",
+      "module_id": "M11",
+      "title": "Pipelines, Orchestration & dbt Transformation Concepts",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 591,
+      "source_file": "L53_C53_pipelines_orchestration_and_dbt_transformation_concepts.md",
+      "prerequisites": [
+        "M11-C52-L52",
+        "M04-C20-L20"
+      ],
+      "unlocks": [
+        "M11-C54-L54",
+        "M12-C55-L55"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M11-C54-L54",
+      "chapter_id": "C54",
+      "module_id": "M11",
+      "title": "Git, Reproducibility, Cloud Cost & Vendor Lock-In",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 669,
+      "source_file": "L54_C54_git_reproducibility_cloud_cost_and_vendor_lock_in.md",
+      "prerequisites": [
+        "M11-C53-L53"
+      ],
+      "unlocks": [],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M12-C55-L55",
+      "chapter_id": "C55",
+      "module_id": "M12",
+      "title": "Data Governance, Access Control, Lineage & Quality SLAs",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 546,
+      "source_file": "L55_C55_data_governance_access_control_lineage_and_quality_slas.md",
+      "prerequisites": [
+        "M11-C53-L53",
+        "M08-C40-L40"
+      ],
+      "unlocks": [
+        "M12-C56-L56"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M12-C56-L56",
+      "chapter_id": "C56",
+      "module_id": "M12",
+      "title": "Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR)",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 656,
+      "source_file": "L56_C56_privacy_anonymization_security_and_regulatory_compliance_dpdp_gdpr.md",
+      "prerequisites": [
+        "M12-C55-L55"
+      ],
+      "unlocks": [
+        "M12-C57-L57"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M12-C57-L57",
+      "chapter_id": "C57",
+      "module_id": "M12",
+      "title": "AI-Assisted SQL, Analysis & Reporting with Human Verification",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 707,
+      "source_file": "L57_C57_ai_assisted_sql_analysis_and_reporting_with_human_verification.md",
+      "prerequisites": [
+        "M12-C56-L56",
+        "M04-C22-L22"
+      ],
+      "unlocks": [
+        "M12-C58-L58"
+      ],
+      "section_count": 10
+    },
+    {
+      "lesson_id": "M12-C58-L58",
+      "chapter_id": "C58",
+      "module_id": "M12",
+      "title": "Hallucination Audits, Prompt-Injection Defense & Safe AI Workflows",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 627,
+      "source_file": "L58_C58_hallucination_audits_prompt_injection_defense_and_safe_ai_workflows.md",
+      "prerequisites": [
+        "M12-C57-L57"
+      ],
+      "unlocks": [
+        "M12-C60-L60"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M12-C59-L59",
+      "chapter_id": "C59",
+      "module_id": "M12",
+      "title": "Portfolio Craft, Executive Communication & Analyst Case Interviews",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 646,
+      "source_file": "L59_C59_portfolio_craft_executive_communication_and_analyst_case_interviews.md",
+      "prerequisites": [
+        "M09-C45-L45",
+        "M07-C35-L35"
+      ],
+      "unlocks": [
+        "M12-C60-L60"
+      ],
+      "section_count": 9
+    },
+    {
+      "lesson_id": "M12-C60-L60",
+      "chapter_id": "C60",
+      "module_id": "M12",
+      "title": "Capstone Synthesis: Operating as a Full-Stack Senior Data Analyst",
+      "difficulty": "Beginner",
+      "estimated_minutes": 75,
+      "word_count": 531,
+      "source_file": "L60_C60_capstone_synthesis_operating_as_a_full_stack_senior_data_analyst.md",
+      "prerequisites": [
+        "M12-C58-L58",
+        "M12-C59-L59"
+      ],
+      "unlocks": [],
+      "section_count": 6
+    }
+  ],
+  "dag": {
+    "acyclic_verified": true,
+    "node_count": 60,
+    "edge_count": 80,
+    "topological_order": [
+      "M01-C01-L01",
+      "M01-C02-L02",
+      "M01-C03-L03",
+      "M03-C12-L12",
+      "M04-C17-L17",
+      "M01-C04-L04",
+      "M02-C06-L06",
+      "M03-C13-L13",
+      "M04-C18-L18",
+      "M08-C36-L36",
+      "M01-C05-L05",
+      "M05-C23-L23",
+      "M02-C07-L07",
+      "M03-C14-L14",
+      "M04-C19-L19",
+      "M09-C41-L41",
+      "M05-C24-L24",
+      "M11-C51-L51",
+      "M02-C08-L08",
+      "M03-C15-L15",
+      "M04-C20-L20",
+      "M09-C43-L43",
+      "M09-C44-L44",
+      "M05-C25-L25",
+      "M11-C52-L52",
+      "M02-C09-L09",
+      "M03-C16-L16",
+      "M04-C21-L21",
+      "M05-C26-L26",
+      "M06-C28-L28",
+      "M11-C53-L53",
+      "M02-C10-L10",
+      "M08-C37-L37",
+      "M04-C22-L22",
+      "M05-C27-L27",
+      "M06-C29-L29",
+      "M11-C54-L54",
+      "M02-C11-L11",
+      "M08-C38-L38",
+      "M09-C42-L42",
+      "M06-C30-L30",
+      "M10-C46-L46",
+      "M09-C45-L45",
+      "M10-C49-L49",
+      "M06-C31-L31",
+      "M10-C47-L47",
+      "M10-C48-L48",
+      "M10-C50-L50",
+      "M07-C32-L32",
+      "M07-C33-L33",
+      "M08-C39-L39",
+      "M07-C34-L34",
+      "M08-C40-L40",
+      "M07-C35-L35",
+      "M12-C55-L55",
+      "M12-C59-L59",
+      "M12-C56-L56",
+      "M12-C57-L57",
+      "M12-C58-L58",
+      "M12-C60-L60"
+    ],
+    "nodes": [
+      {
+        "id": "M01-C01-L01",
+        "module": "M01",
+        "title": "Data Types, Measurement Scales & Representation",
+        "level": "Beginner"
+      },
+      {
+        "id": "M01-C02-L02",
+        "module": "M01",
+        "title": "Data Lifecycle, Sampling Frames & Quality Dimensions",
+        "level": "Beginner"
+      },
+      {
+        "id": "M01-C03-L03",
+        "module": "M01",
+        "title": "Ratios, Percentages, Weighted Averages & Denominator Traps",
+        "level": "Beginner"
+      },
+      {
+        "id": "M01-C04-L04",
+        "module": "M01",
+        "title": "Algebra, Functions, Growth Rates & Logarithms for Analysts",
+        "level": "Beginner"
+      },
+      {
+        "id": "M01-C05-L05",
+        "module": "M01",
+        "title": "Vectors, Matrices, Calculus & Optimization Intuition",
+        "level": "Beginner"
+      },
+      {
+        "id": "M02-C06-L06",
+        "module": "M02",
+        "title": "Descriptive Statistics, Shape & Probability Distributions",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M02-C07-L07",
+        "module": "M02",
+        "title": "Conditional Probability, Bayes' Theorem & Base-Rate Fallacies",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M02-C08-L08",
+        "module": "M02",
+        "title": "Random Variables, Expectation, Variance & Covariance",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M02-C09-L09",
+        "module": "M02",
+        "title": "Sampling Distributions, Central Limit Theorem & Confidence Intervals",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M02-C10-L10",
+        "module": "M02",
+        "title": "Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M02-C11-L11",
+        "module": "M02",
+        "title": "Nonparametric Tests, Correlation, Confounding & Simpson's Paradox",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M03-C12-L12",
+        "module": "M03",
+        "title": "Spreadsheet Architecture, Cell References & Data Type Hygiene",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M03-C13-L13",
+        "module": "M03",
+        "title": "Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS)",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M03-C14-L14",
+        "module": "M03",
+        "title": "Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M03-C15-L15",
+        "module": "M03",
+        "title": "Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M03-C16-L16",
+        "module": "M03",
+        "title": "Pivot Tables, Power Query, Auditing & Executive Dashboards",
+        "level": "Beginner-Intermediate"
+      },
+      {
+        "id": "M04-C17-L17",
+        "module": "M04",
+        "title": "Relational Modeling, Primary/Foreign Keys & Normalization",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M04-C18-L18",
+        "module": "M04",
+        "title": "SELECT, Filtering, NULL & Three-Valued Logic",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M04-C19-L19",
+        "module": "M04",
+        "title": "Aggregation, GROUP BY, HAVING & Multi-Table Joins",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M04-C20-L20",
+        "module": "M04",
+        "title": "Subqueries, CTEs & Recursive CTEs",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M04-C21-L21",
+        "module": "M04",
+        "title": "Window Functions: Ranking, Running Totals & Moving Averages",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M04-C22-L22",
+        "module": "M04",
+        "title": "Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans",
+        "level": "Beginner-Advanced"
+      },
+      {
+        "id": "M05-C23-L23",
+        "module": "M05",
+        "title": "Python Fundamentals, Collections, Files & Environments",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M05-C24-L24",
+        "module": "M05",
+        "title": "NumPy Arrays, Vectorization & Broadcasting",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M05-C25-L25",
+        "module": "M05",
+        "title": "Pandas Core: Indexing, Selection, Filtering & Method Chaining",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M05-C26-L26",
+        "module": "M05",
+        "title": "Pandas GroupBy, Joins, Reshaping & Time-Series Analysis",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M05-C27-L27",
+        "module": "M05",
+        "title": "Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python)",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M06-C28-L28",
+        "module": "M06",
+        "title": "Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR)",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M06-C29-L29",
+        "module": "M06",
+        "title": "Deduplication, Unit Harmonization, Dates & Schema Drift",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M06-C30-L30",
+        "module": "M06",
+        "title": "Outliers, Join Explosions, Data Leakage & Validation Contracts",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M06-C31-L31",
+        "module": "M06",
+        "title": "Structured Exploratory Data Analysis (EDA) & Decision Logs",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M07-C32-L32",
+        "module": "M07",
+        "title": "Visual Perception, Preattentive Attributes & Chart Selection",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M07-C33-L33",
+        "module": "M07",
+        "title": "Visualizing Distributions, Comparisons, Relationships & Time Series",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M07-C34-L34",
+        "module": "M07",
+        "title": "Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M07-C35-L35",
+        "module": "M07",
+        "title": "Uncertainty, Accessibility, Misleading Charts & Executive Narrative",
+        "level": "Intermediate"
+      },
+      {
+        "id": "M08-C36-L36",
+        "module": "M08",
+        "title": "Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M08-C37-L37",
+        "module": "M08",
+        "title": "Power BI Semantic Models, Filter Context & DAX Fundamentals",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M08-C38-L38",
+        "module": "M08",
+        "title": "Measures vs Calculated Columns, Time Intelligence & Power Query",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M08-C39-L39",
+        "module": "M08",
+        "title": "Tableau Calculated Fields, Table Calcs & LOD Expressions",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M08-C40-L40",
+        "module": "M08",
+        "title": "Dashboard Interaction, Refresh, Row-Level Security & BI Governance",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M09-C41-L41",
+        "module": "M09",
+        "title": "KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin)",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M09-C42-L42",
+        "module": "M09",
+        "title": "Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M09-C43-L43",
+        "module": "M09",
+        "title": "Retail, Operations & Supply Chain Analytics: Inventory & Demand",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M09-C44-L44",
+        "module": "M09",
+        "title": "Finance, Healthcare, HR & Public-Sector Analytics (India & Global)",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M09-C45-L45",
+        "module": "M09",
+        "title": "Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices",
+        "level": "Intermediate-Advanced"
+      },
+      {
+        "id": "M10-C46-L46",
+        "module": "M10",
+        "title": "Linear & Logistic Regression for Analysts: Diagnostics & Inference",
+        "level": "Advanced"
+      },
+      {
+        "id": "M10-C47-L47",
+        "module": "M10",
+        "title": "Time-Series Decomposition, Seasonality & Practical Forecasting",
+        "level": "Advanced"
+      },
+      {
+        "id": "M10-C48-L48",
+        "module": "M10",
+        "title": "Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection",
+        "level": "Advanced"
+      },
+      {
+        "id": "M10-C49-L49",
+        "module": "M10",
+        "title": "A/B Testing at Scale: Power, SRM, Peeking & CUPED",
+        "level": "Advanced"
+      },
+      {
+        "id": "M10-C50-L50",
+        "module": "M10",
+        "title": "Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation",
+        "level": "Advanced"
+      },
+      {
+        "id": "M11-C51-L51",
+        "module": "M11",
+        "title": "Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts",
+        "level": "Advanced"
+      },
+      {
+        "id": "M11-C52-L52",
+        "module": "M11",
+        "title": "ETL vs ELT, Warehouses, Data Lakes & Lakehouses",
+        "level": "Advanced"
+      },
+      {
+        "id": "M11-C53-L53",
+        "module": "M11",
+        "title": "Pipelines, Orchestration & dbt Transformation Concepts",
+        "level": "Advanced"
+      },
+      {
+        "id": "M11-C54-L54",
+        "module": "M11",
+        "title": "Git, Reproducibility, Cloud Cost & Vendor Lock-In",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C55-L55",
+        "module": "M12",
+        "title": "Data Governance, Access Control, Lineage & Quality SLAs",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C56-L56",
+        "module": "M12",
+        "title": "Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR)",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C57-L57",
+        "module": "M12",
+        "title": "AI-Assisted SQL, Analysis & Reporting with Human Verification",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C58-L58",
+        "module": "M12",
+        "title": "Hallucination Audits, Prompt-Injection Defense & Safe AI Workflows",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C59-L59",
+        "module": "M12",
+        "title": "Portfolio Craft, Executive Communication & Analyst Case Interviews",
+        "level": "Advanced"
+      },
+      {
+        "id": "M12-C60-L60",
+        "module": "M12",
+        "title": "Capstone Synthesis: Operating as a Full-Stack Senior Data Analyst",
+        "level": "Advanced"
+      }
+    ],
+    "edges": [
+      {
+        "from": "M01-C01-L01",
+        "to": "M01-C02-L02"
+      },
+      {
+        "from": "M01-C01-L01",
+        "to": "M01-C03-L03"
+      },
+      {
+        "from": "M01-C03-L03",
+        "to": "M01-C04-L04"
+      },
+      {
+        "from": "M01-C04-L04",
+        "to": "M01-C05-L05"
+      },
+      {
+        "from": "M01-C03-L03",
+        "to": "M02-C06-L06"
+      },
+      {
+        "from": "M02-C06-L06",
+        "to": "M02-C07-L07"
+      },
+      {
+        "from": "M02-C06-L06",
+        "to": "M02-C08-L08"
+      },
+      {
+        "from": "M02-C07-L07",
+        "to": "M02-C08-L08"
+      },
+      {
+        "from": "M02-C08-L08",
+        "to": "M02-C09-L09"
+      },
+      {
+        "from": "M02-C09-L09",
+        "to": "M02-C10-L10"
+      },
+      {
+        "from": "M02-C10-L10",
+        "to": "M02-C11-L11"
+      },
+      {
+        "from": "M01-C01-L01",
+        "to": "M03-C12-L12"
+      },
+      {
+        "from": "M03-C12-L12",
+        "to": "M03-C13-L13"
+      },
+      {
+        "from": "M03-C13-L13",
+        "to": "M03-C14-L14"
+      },
+      {
+        "from": "M03-C14-L14",
+        "to": "M03-C15-L15"
+      },
+      {
+        "from": "M03-C15-L15",
+        "to": "M03-C16-L16"
+      },
+      {
+        "from": "M01-C02-L02",
+        "to": "M04-C17-L17"
+      },
+      {
+        "from": "M04-C17-L17",
+        "to": "M04-C18-L18"
+      },
+      {
+        "from": "M04-C18-L18",
+        "to": "M04-C19-L19"
+      },
+      {
+        "from": "M04-C19-L19",
+        "to": "M04-C20-L20"
+      },
+      {
+        "from": "M04-C20-L20",
+        "to": "M04-C21-L21"
+      },
+      {
+        "from": "M04-C21-L21",
+        "to": "M04-C22-L22"
+      },
+      {
+        "from": "M01-C04-L04",
+        "to": "M05-C23-L23"
+      },
+      {
+        "from": "M05-C23-L23",
+        "to": "M05-C24-L24"
+      },
+      {
+        "from": "M01-C05-L05",
+        "to": "M05-C24-L24"
+      },
+      {
+        "from": "M05-C24-L24",
+        "to": "M05-C25-L25"
+      },
+      {
+        "from": "M05-C25-L25",
+        "to": "M05-C26-L26"
+      },
+      {
+        "from": "M04-C19-L19",
+        "to": "M05-C26-L26"
+      },
+      {
+        "from": "M05-C26-L26",
+        "to": "M05-C27-L27"
+      },
+      {
+        "from": "M05-C25-L25",
+        "to": "M06-C28-L28"
+      },
+      {
+        "from": "M02-C06-L06",
+        "to": "M06-C28-L28"
+      },
+      {
+        "from": "M06-C28-L28",
+        "to": "M06-C29-L29"
+      },
+      {
+        "from": "M06-C29-L29",
+        "to": "M06-C30-L30"
+      },
+      {
+        "from": "M06-C30-L30",
+        "to": "M06-C31-L31"
+      },
+      {
+        "from": "M06-C31-L31",
+        "to": "M07-C32-L32"
+      },
+      {
+        "from": "M07-C32-L32",
+        "to": "M07-C33-L33"
+      },
+      {
+        "from": "M07-C33-L33",
+        "to": "M07-C34-L34"
+      },
+      {
+        "from": "M05-C25-L25",
+        "to": "M07-C34-L34"
+      },
+      {
+        "from": "M07-C34-L34",
+        "to": "M07-C35-L35"
+      },
+      {
+        "from": "M04-C17-L17",
+        "to": "M08-C36-L36"
+      },
+      {
+        "from": "M08-C36-L36",
+        "to": "M08-C37-L37"
+      },
+      {
+        "from": "M03-C16-L16",
+        "to": "M08-C37-L37"
+      },
+      {
+        "from": "M08-C37-L37",
+        "to": "M08-C38-L38"
+      },
+      {
+        "from": "M08-C36-L36",
+        "to": "M08-C39-L39"
+      },
+      {
+        "from": "M07-C32-L32",
+        "to": "M08-C39-L39"
+      },
+      {
+        "from": "M08-C38-L38",
+        "to": "M08-C40-L40"
+      },
+      {
+        "from": "M08-C39-L39",
+        "to": "M08-C40-L40"
+      },
+      {
+        "from": "M01-C03-L03",
+        "to": "M09-C41-L41"
+      },
+      {
+        "from": "M08-C36-L36",
+        "to": "M09-C41-L41"
+      },
+      {
+        "from": "M09-C41-L41",
+        "to": "M09-C42-L42"
+      },
+      {
+        "from": "M04-C22-L22",
+        "to": "M09-C42-L42"
+      },
+      {
+        "from": "M09-C41-L41",
+        "to": "M09-C43-L43"
+      },
+      {
+        "from": "M09-C41-L41",
+        "to": "M09-C44-L44"
+      },
+      {
+        "from": "M09-C42-L42",
+        "to": "M09-C45-L45"
+      },
+      {
+        "from": "M09-C43-L43",
+        "to": "M09-C45-L45"
+      },
+      {
+        "from": "M02-C11-L11",
+        "to": "M10-C46-L46"
+      },
+      {
+        "from": "M05-C27-L27",
+        "to": "M10-C46-L46"
+      },
+      {
+        "from": "M10-C46-L46",
+        "to": "M10-C47-L47"
+      },
+      {
+        "from": "M05-C26-L26",
+        "to": "M10-C47-L47"
+      },
+      {
+        "from": "M10-C46-L46",
+        "to": "M10-C48-L48"
+      },
+      {
+        "from": "M02-C10-L10",
+        "to": "M10-C49-L49"
+      },
+      {
+        "from": "M09-C42-L42",
+        "to": "M10-C49-L49"
+      },
+      {
+        "from": "M10-C49-L49",
+        "to": "M10-C50-L50"
+      },
+      {
+        "from": "M10-C46-L46",
+        "to": "M10-C50-L50"
+      },
+      {
+        "from": "M05-C23-L23",
+        "to": "M11-C51-L51"
+      },
+      {
+        "from": "M11-C51-L51",
+        "to": "M11-C52-L52"
+      },
+      {
+        "from": "M08-C36-L36",
+        "to": "M11-C52-L52"
+      },
+      {
+        "from": "M11-C52-L52",
+        "to": "M11-C53-L53"
+      },
+      {
+        "from": "M04-C20-L20",
+        "to": "M11-C53-L53"
+      },
+      {
+        "from": "M11-C53-L53",
+        "to": "M11-C54-L54"
+      },
+      {
+        "from": "M11-C53-L53",
+        "to": "M12-C55-L55"
+      },
+      {
+        "from": "M08-C40-L40",
+        "to": "M12-C55-L55"
+      },
+      {
+        "from": "M12-C55-L55",
+        "to": "M12-C56-L56"
+      },
+      {
+        "from": "M12-C56-L56",
+        "to": "M12-C57-L57"
+      },
+      {
+        "from": "M04-C22-L22",
+        "to": "M12-C57-L57"
+      },
+      {
+        "from": "M12-C57-L57",
+        "to": "M12-C58-L58"
+      },
+      {
+        "from": "M09-C45-L45",
+        "to": "M12-C59-L59"
+      },
+      {
+        "from": "M07-C35-L35",
+        "to": "M12-C59-L59"
+      },
+      {
+        "from": "M12-C58-L58",
+        "to": "M12-C60-L60"
+      },
+      {
+        "from": "M12-C59-L59",
+        "to": "M12-C60-L60"
+      }
+    ]
+  }
+}

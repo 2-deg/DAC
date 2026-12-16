@@ -1,0 +1,794 @@
+[
+  {
+    "question_id": "MCQ-M01-01",
+    "lesson_id": "M01-C01-L01",
+    "difficulty": "Beginner",
+    "learning_objective": "Classify measurement scales",
+    "prompt": "Why is claiming '20\u00b0C is twice as hot as 10\u00b0C' mathematically invalid?",
+    "options": {
+      "A": "Celsius is an ordinal scale without equal intervals.",
+      "B": "Celsius is an interval scale without a true physical zero.",
+      "C": "Temperature cannot be measured precisely.",
+      "D": "Ratios only apply to integer counts."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Celsius has equal intervals (1\u00b0C step = 1 K step).",
+      "B": "Correct: 0\u00b0C is freezing water, not zero thermal energy; in Kelvin, 293.15/283.15 = 1.035x.",
+      "C": "Incorrect: Measurement precision is unrelated to scale zero.",
+      "D": "Incorrect: Continuous ratio scales like meters or rupees support ratios."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M01-02",
+    "lesson_id": "M01-C03-L03",
+    "difficulty": "Beginner",
+    "learning_objective": "Compute weighted averages",
+    "prompt": "Hub A has 80% on-time rate (500 orders) and Hub B has 60% (100 orders). What is the true combined rate?",
+    "options": {
+      "A": "70.0%",
+      "B": "76.7%",
+      "C": "75.0%",
+      "D": "80.0%"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Unweighted average of percentages ignores unequal denominators.",
+      "B": "Correct: (400 + 60) / (500 + 100) = 460 / 600 = 76.67%.",
+      "C": "Incorrect: Arithmetic miscalculation.",
+      "D": "Incorrect: Ignores Hub B completely."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M01-03",
+    "lesson_id": "M01-C04-L04",
+    "difficulty": "Intermediate",
+    "learning_objective": "Compute CAGR",
+    "prompt": "Revenue grew from \u20b910 Cr to \u20b914.4 Cr in 2 years. What is the exact CAGR?",
+    "options": {
+      "A": "22.0%",
+      "B": "20.0%",
+      "C": "44.0%",
+      "D": "18.5%"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Linearly divides 44% by 2 without compounding.",
+      "B": "Correct: (14.4 / 10)^(1/2) - 1 = sqrt(1.44) - 1 = 1.20 - 1 = 20.0%.",
+      "C": "Incorrect: Cumulative 2-year growth, not annualized.",
+      "D": "Incorrect: Understates compounding rate."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M02-01",
+    "lesson_id": "M02-C06-L06",
+    "difficulty": "Beginner",
+    "learning_objective": "Choose center measure",
+    "prompt": "Why is Median + IQR preferred over Mean + SD for reporting typical delivery wait times?",
+    "options": {
+      "A": "Mean cannot be computed on positive numbers.",
+      "B": "Delivery times are right-skewed with extreme tail delays that pull the mean upward.",
+      "C": "IQR always equals zero for skewed data.",
+      "D": "Median lets you multiply by n to get total delivery minutes."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Mean is well-defined on any ratio scale.",
+      "B": "Correct: Median and IQR resist extreme outlier distortion.",
+      "C": "Incorrect: IQR measures the middle 50% spread (Q3 - Q1).",
+      "D": "Incorrect: Only the arithmetic mean multiplies by n to yield the exact sum."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M02-02",
+    "lesson_id": "M02-C09-L09",
+    "difficulty": "Intermediate",
+    "learning_objective": "Apply CLT SE scaling",
+    "prompt": "To cut the Standard Error of a sample mean in half, you must multiply sample size n by:",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "16"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Doubling n reduces SE only by 1/sqrt(2) (~29%).",
+      "B": "Correct: SE = sigma/sqrt(n), so 4n yields sigma/(2*sqrt(n)).",
+      "C": "Incorrect: Overestimates needed n.",
+      "D": "Incorrect: 16n cuts SE by a factor of 4."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M02-03",
+    "lesson_id": "M02-C11-L11",
+    "difficulty": "Intermediate",
+    "learning_objective": "Resolve Simpson's Paradox",
+    "prompt": "Express Fleet beats Standard Fleet in both Clear Weather and Rain, yet trails overall. What explains this?",
+    "options": {
+      "A": "Floating-point rounding error.",
+      "B": "Simpson's Paradox driven by Weather confounding fleet assignment proportions.",
+      "C": "A violation of the Central Limit Theorem.",
+      "D": "Multicollinearity in OLS."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Purely structural weighting, not rounding.",
+      "B": "Correct: Express received a much higher proportion of difficult Rain orders.",
+      "C": "Incorrect: CLT governs sampling means, not subgroup reversal.",
+      "D": "Incorrect: No regression model is involved."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M03-01",
+    "lesson_id": "M03-C14-L14",
+    "difficulty": "Beginner",
+    "learning_objective": "Diagnose XLOOKUP vs VLOOKUP",
+    "prompt": "Which statement about XLOOKUP is verified by Microsoft Support documentation?",
+    "options": {
+      "A": "XLOOKUP defaults to approximate match like VLOOKUP.",
+      "B": "XLOOKUP is built into Excel 2016 and Excel 2019.",
+      "C": "XLOOKUP defaults to exact match and can look up values to the left.",
+      "D": "XLOOKUP requires sorting the lookup column ascending."
+    },
+    "correct_answer": "C",
+    "option_rationales": {
+      "A": "Incorrect: XLOOKUP defaults to exact match (match_mode = 0).",
+      "B": "Incorrect: Microsoft explicitly notes XLOOKUP is unavailable in Excel 2016/2019.",
+      "C": "Correct: Separate lookup/return arrays allow leftward lookup and exact match by default.",
+      "D": "Incorrect: Sorting is only required for binary search modes (2 / -2)."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M03-02",
+    "lesson_id": "M03-C15-L15",
+    "difficulty": "Intermediate",
+    "learning_objective": "Debug dynamic arrays",
+    "prompt": "Why does Excel return #SPILL! when you enter =FILTER(...) in cell F2?",
+    "options": {
+      "A": "The filter found zero matches.",
+      "B": "One or more cells in the output spill range are non-empty or inside a structured Table.",
+      "C": "FILTER only works on numbers.",
+      "D": "You forgot to press Ctrl+Shift+Enter."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Zero matches return #CALC! (or the optional if_empty text).",
+      "B": "Correct: Obstructions or structured Table boundaries block dynamic spilling.",
+      "C": "Incorrect: FILTER works on text, dates, and numbers.",
+      "D": "Incorrect: Dynamic arrays never require legacy CSE entry."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M03-03",
+    "lesson_id": "M03-C16-L16",
+    "difficulty": "Intermediate",
+    "learning_objective": "Audit spreadsheet performance",
+    "prompt": "Why should volatile functions like OFFSET() and INDIRECT() be avoided in 100k-row sheets?",
+    "options": {
+      "A": "They produce wrong arithmetic answers.",
+      "B": "They recalculate on every single worksheet edit, causing severe lag.",
+      "C": "They are deprecated in Google Sheets only.",
+      "D": "They cannot reference numbers."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Their math is accurate, just computationally wasteful.",
+      "B": "Correct: Volatile functions trigger full downstream recalculation on every change.",
+      "C": "Incorrect: Volatility impacts Excel heavily too.",
+      "D": "Incorrect: They reference any range type."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M04-01",
+    "lesson_id": "M04-C18-L18",
+    "difficulty": "Beginner",
+    "learning_objective": "Apply SQL 3-valued logic",
+    "prompt": "In PostgreSQL, what does WHERE status != 'Cancelled' do to rows where status IS NULL?",
+    "options": {
+      "A": "Keeps them because NULL is not 'Cancelled'.",
+      "B": "Excludes them because NULL != 'Cancelled' evaluates to UNKNOWN.",
+      "C": "Throws a type error.",
+      "D": "Replaces NULL with empty string."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Common misconception! NULL comparisons never yield TRUE.",
+      "B": "Correct: WHERE keeps strictly TRUE rows and drops FALSE and UNKNOWN.",
+      "C": "Incorrect: Valid SQL, no error raised.",
+      "D": "Incorrect: SQL never auto-coerces NULL to '' without COALESCE."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M04-02",
+    "lesson_id": "M04-C21-L21",
+    "difficulty": "Intermediate",
+    "learning_objective": "Choose window ranking",
+    "prompt": "For values [500, 500, 400] sorted DESC, what does DENSE_RANK() return?",
+    "options": {
+      "A": "1, 2, 3",
+      "B": "1, 1, 3",
+      "C": "1, 1, 2",
+      "D": "1, 2, 2"
+    },
+    "correct_answer": "C",
+    "option_rationales": {
+      "A": "Incorrect: That is ROW_NUMBER().",
+      "B": "Incorrect: That is RANK() (leaves gap at 2).",
+      "C": "Correct: DENSE_RANK assigns ties equal rank with no gaps.",
+      "D": "Incorrect: Never skips rank 1 tie."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M04-03",
+    "lesson_id": "M04-C22-L22",
+    "difficulty": "Advanced",
+    "learning_objective": "Write sargable SQL",
+    "prompt": "Which predicate allows a PostgreSQL B-tree index on order_date to perform an index range scan?",
+    "options": {
+      "A": "WHERE EXTRACT(YEAR FROM order_date) = 2026",
+      "B": "WHERE TO_CHAR(order_date, 'YYYY') = '2026'",
+      "C": "WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01'",
+      "D": "WHERE order_date::text LIKE '2026%'"
+    },
+    "correct_answer": "C",
+    "option_rationales": {
+      "A": "Incorrect: Wrapping indexed column in EXTRACT() prevents standard B-tree use.",
+      "B": "Incorrect: Non-sargable function call forces sequential scan.",
+      "C": "Correct: Bare column compared against range constants is sargable.",
+      "D": "Incorrect: Casting to text disables the date B-tree index."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M05-01",
+    "lesson_id": "M05-C25-L25",
+    "difficulty": "Intermediate",
+    "learning_objective": "Distinguish .loc vs .iloc",
+    "prompt": "On a DataFrame with index [0, 1, 2, 3, 4], how many rows does df.loc[1:3] return?",
+    "options": {
+      "A": "2 rows",
+      "B": "3 rows",
+      "C": "4 rows",
+      "D": "Raises KeyError"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: That is df.iloc[1:3] (half-open).",
+      "B": "Correct: .loc label slicing is inclusive on both start and stop bounds.",
+      "C": "Incorrect: Includes only labels 1, 2, 3.",
+      "D": "Incorrect: All labels exist in index."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M05-02",
+    "lesson_id": "M05-C26-L26",
+    "difficulty": "Intermediate",
+    "learning_objective": "Prevent Pandas merge explosion",
+    "prompt": "Which pd.merge() argument raises a MergeError immediately if the right lookup table has duplicate keys?",
+    "options": {
+      "A": "indicator=True",
+      "B": "validate='many_to_one'",
+      "C": "how='left'",
+      "D": "dropna=False"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: indicator adds a _merge audit column but does not block duplicates.",
+      "B": "Correct: validate='many_to_one' enforces uniqueness on the right merge key.",
+      "C": "Incorrect: LEFT JOIN still fans out on duplicate right keys.",
+      "D": "Incorrect: dropna is a groupby parameter, not a merge validator."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M05-03",
+    "lesson_id": "M05-C27-L27",
+    "difficulty": "Advanced",
+    "learning_objective": "Understand Polars Lazy API",
+    "prompt": "How does Polars pl.scan_parquet(...).filter(...).select(...).collect() outperform eager Pandas on 10 GB Parquet?",
+    "options": {
+      "A": "It converts Parquet to CSV first.",
+      "B": "It applies projection & predicate pushdown and multi-threaded Rust execution.",
+      "C": "It randomly samples 1% of rows.",
+      "D": "It runs inside Excel."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Reading CSV would be dramatically slower.",
+      "B": "Correct: Lazy query optimization reads only needed columns and row groups in parallel.",
+      "C": "Incorrect: Computes exact results over all qualifying rows.",
+      "D": "Incorrect: Standalone Rust/Python engine."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M06-01",
+    "lesson_id": "M06-C28-L28",
+    "difficulty": "Intermediate",
+    "learning_objective": "Diagnose MNAR missingness",
+    "prompt": "Customers with >35-minute late deliveries skip the rating prompt 65% of the time. Why is mean imputation wrong?",
+    "options": {
+      "A": "Mean imputation takes too much CPU time.",
+      "B": "It replaces dissatisfied missing ratings with high average ratings, masking operational failure.",
+      "C": "Pandas cannot impute floats.",
+      "D": "It increases sample variance artificially."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Compute time is trivial.",
+      "B": "Correct: MNAR missingness carries negative signal; filling with the mean hides late-delivery pain.",
+      "C": "Incorrect: Pandas fillna works easily on floats.",
+      "D": "Incorrect: Mean imputation artificially *decreases* variance."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M06-02",
+    "lesson_id": "M06-C30-L30",
+    "difficulty": "Intermediate",
+    "learning_objective": "Handle legitimate outliers",
+    "prompt": "Two verified B2B corporate bulk orders (\u20b950,000 each) sit far above the \u20b9550 B2C median. What is best practice?",
+    "options": {
+      "A": "Delete both rows silently so the mean looks cleaner.",
+      "B": "Retain them, flag segment='B2B_Corporate', and report B2C and Total revenue separately.",
+      "C": "Replace both values with \u20b9550.",
+      "D": "Divide them by 100."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Erases \u20b91,00,000 of real paid revenue!",
+      "B": "Correct: Preserves financial truth while keeping B2C typical behavior undistorted.",
+      "C": "Incorrect: Fabricates fake order values.",
+      "D": "Incorrect: Arbitrary data corruption."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M06-03",
+    "lesson_id": "M06-C30-L30",
+    "difficulty": "Advanced",
+    "learning_objective": "Spot target leakage",
+    "prompt": "A checkout-cancellation prediction model uses feature `refund_processed_ts` and hits 99.8% AUC. What is wrong?",
+    "options": {
+      "A": "Underfitting.",
+      "B": "Target data leakage \u2014 refunds happen only after cancellation.",
+      "C": "Sample Ratio Mismatch.",
+      "D": "Heteroscedasticity."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: 99.8% is unrealistically high, not underfit.",
+      "B": "Correct: Future post-outcome information leaked into prediction features.",
+      "C": "Incorrect: SRM applies to randomized A/B traffic splits.",
+      "D": "Incorrect: Heteroscedasticity is non-constant residual variance."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M07-01",
+    "lesson_id": "M07-C32-L32",
+    "difficulty": "Beginner",
+    "learning_objective": "Apply visual perception hierarchy",
+    "prompt": "Which chart best compares exact revenue across 10 cities with long names?",
+    "options": {
+      "A": "3D Pie Chart",
+      "B": "Sorted Horizontal Bar Chart starting at 0",
+      "C": "Bubble Chart",
+      "D": "Radar Chart"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: 3D tilt and angles severely distort perception.",
+      "B": "Correct: Aligned bar length from zero is perceptually accurate and keeps labels readable.",
+      "C": "Incorrect: Humans judge circle areas inaccurately.",
+      "D": "Incorrect: Radar polygons distort area and depend arbitrarily on spoke order."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M07-02",
+    "lesson_id": "M07-C35-L35",
+    "difficulty": "Intermediate",
+    "learning_objective": "Audit misleading charts",
+    "prompt": "When scaling circles on a bubble chart, if Value B is 4x Value A, Circle B's radius should be:",
+    "options": {
+      "A": "4x larger",
+      "B": "2x larger (so area is 4x larger)",
+      "C": "16x larger",
+      "D": "1.5x larger"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: 4x radius makes area 16x larger \u2014 massive visual lie!",
+      "B": "Correct: Area = pi*r^2, so doubling radius quadruples area honestly.",
+      "C": "Incorrect: Makes area 256x larger.",
+      "D": "Incorrect: Makes area 2.25x larger."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M07-03",
+    "lesson_id": "M07-C35-L35",
+    "difficulty": "Intermediate",
+    "learning_objective": "Enforce chart accessibility",
+    "prompt": "Which practice best ensures a line chart is readable for colorblind executives?",
+    "options": {
+      "A": "Use bright red and bright green lines with a tiny legend.",
+      "B": "Use a colorblind-safe palette (e.g., Sky Blue & Slate) plus direct end-of-line labels and distinct dash styles.",
+      "C": "Remove all axis labels.",
+      "D": "Switch to a 3D surface plot."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Red/green fails for ~8% of males with deuteranopia/protanopia.",
+      "B": "Correct: Redundant encoding (color + dash + direct label) guarantees clarity.",
+      "C": "Incorrect: Destroys readability.",
+      "D": "Incorrect: Worsens clarity."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M08-01",
+    "lesson_id": "M08-C36-L36",
+    "difficulty": "Intermediate",
+    "learning_objective": "Design Star Schema",
+    "prompt": "Why does Microsoft Learn recommend a Star Schema over a Snowflake Schema in Power BI?",
+    "options": {
+      "A": "Power BI cannot join more than 2 tables.",
+      "B": "Fewer tables, better VertiPaq compression, and shorter single-hop filter propagation paths.",
+      "C": "Star schemas eliminate the need for a Date table.",
+      "D": "Snowflake schemas forbid DAX measures."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Power BI supports dozens of tables.",
+      "B": "Correct: Directly verified in Microsoft Learn star schema guidance.",
+      "C": "Incorrect: A dedicated dim_date table is essential in Star Schemas.",
+      "D": "Incorrect: DAX works on snowflakes, just slower and more complex."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M08-02",
+    "lesson_id": "M08-C39-L39",
+    "difficulty": "Advanced",
+    "learning_objective": "Apply Tableau Order of Operations",
+    "prompt": "In Tableau, how do you make a FIXED LOD expression obey a user's Year filter?",
+    "options": {
+      "A": "Convert Year to a Measure.",
+      "B": "Right-click the Year filter and select 'Add to Context'.",
+      "C": "Wrap the LOD in RUNNING_SUM().",
+      "D": "Change FIXED to ATTR()."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Dates are filtered as dimensions/context.",
+      "B": "Correct: Context Filters evaluate before FIXED LODs in Tableau's Order of Operations.",
+      "C": "Incorrect: Table calcs evaluate last.",
+      "D": "Incorrect: ATTR() does not alter filter precedence."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M08-03",
+    "lesson_id": "M08-C40-L40",
+    "difficulty": "Advanced",
+    "learning_objective": "Enforce Power BI RLS",
+    "prompt": "Why can a user assigned the 'Contributor' workspace role see all cities despite Dynamic RLS?",
+    "options": {
+      "A": "DAX USERPRINCIPALNAME() does not work in cloud.",
+      "B": "Power BI RLS restricts only the 'Viewer' role; Admin/Member/Contributor bypass RLS.",
+      "C": "RLS only works in DirectQuery mode.",
+      "D": "Slicers override RLS."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: USERPRINCIPALNAME() is standard in Power BI Service.",
+      "B": "Correct: Workspace write roles bypass RLS; always assign RLS recipients to Viewer.",
+      "C": "Incorrect: RLS works seamlessly in Import Mode.",
+      "D": "Incorrect: Visual slicers cannot override RLS security filters."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M09-01",
+    "lesson_id": "M09-C41-L41",
+    "difficulty": "Intermediate",
+    "learning_objective": "Compute valid LTV",
+    "prompt": "Monthly ARPU is \u20b91,000, Gross Margin is 30%, Monthly Churn is 10%. What is steady-state Margin-Adjusted LTV?",
+    "options": {
+      "A": "\u20b910,000",
+      "B": "\u20b93,000",
+      "C": "\u20b9300",
+      "D": "\u20b97,000"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Uses Gross Revenue instead of Gross Margin (overstates LTV 3.3x!).",
+      "B": "Correct: (1,000 * 0.30) / 0.10 = 300 / 0.10 = \u20b93,000.",
+      "C": "Incorrect: That is 1 month of gross margin, not lifetime.",
+      "D": "Incorrect: Uses COGS (70%) instead of margin (30%)."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M09-02",
+    "lesson_id": "M09-C43-L43",
+    "difficulty": "Intermediate",
+    "learning_objective": "Compute Inventory Turnover",
+    "prompt": "Which formula computes Inventory Turnover without a cost-vs-retail mismatch?",
+    "options": {
+      "A": "Annual Revenue / Average Inventory at Cost",
+      "B": "Annual COGS / Average Inventory at Cost",
+      "C": "Average Inventory / Annual COGS",
+      "D": "Net Profit / Ending Inventory"
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Mixes retail selling price numerator with cost denominator.",
+      "B": "Correct: Both numerator (COGS) and denominator (Avg Inventory) are valued at cost.",
+      "C": "Incorrect: Inverted ratio (multiply by 365 to get DIO).",
+      "D": "Incorrect: Net profit is unrelated to inventory velocity."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M09-03",
+    "lesson_id": "M09-C45-L45",
+    "difficulty": "Advanced",
+    "learning_objective": "Handle ambiguous stakeholder requests",
+    "prompt": "An executive asks for 'last quarter churn rate' 1 hour before an investor call, and 3 valid definitions exist. Best action?",
+    "options": {
+      "A": "Pick the smallest number so the company looks good.",
+      "B": "Clarify quickly; if unreachable, deliver the standard investor definition first with explicit numerator/denominator and footnote alternatives.",
+      "C": "Refuse to send anything until next week.",
+      "D": "Average all 3 definitions together."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Cherry-picking misleads investors and destroys trust.",
+      "B": "Correct: Transparent, decision-ready, and audit-proof.",
+      "C": "Incorrect: Misses a critical executive deadline unnecessarily.",
+      "D": "Incorrect: Averaging incompatible definitions is meaningless."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M10-01",
+    "lesson_id": "M10-C47-L47",
+    "difficulty": "Advanced",
+    "learning_objective": "Select forecast metric",
+    "prompt": "Why does WAPE outperform MAPE across a retail catalog containing many slow-moving SKUs (0\u20132 units/day)?",
+    "options": {
+      "A": "WAPE ignores large SKUs.",
+      "B": "MAPE divides by zero on 0-sale days and explodes on tiny-volume SKUs, whereas WAPE weights errors by total volume.",
+      "C": "WAPE can be negative.",
+      "D": "MAPE requires normally distributed errors."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: WAPE weights proportionally to actual volume.",
+      "B": "Correct: WAPE = sum(|A-F|)/sum(A) is zero-safe and volume-aligned.",
+      "C": "Incorrect: Absolute errors are non-negative.",
+      "D": "Incorrect: Neither metric assumes normality."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M10-02",
+    "lesson_id": "M10-C49-L49",
+    "difficulty": "Advanced",
+    "learning_objective": "Audit A/B test SRM",
+    "prompt": "A 50/50 A/B test shows +3% lift (p=0.004) but 52,000 Control vs 48,000 Treatment users (SRM p < 1e-30). What should you do?",
+    "options": {
+      "A": "Ship immediately because p=0.004 < 0.05.",
+      "B": "Halt shipping; severe Sample Ratio Mismatch indicates broken randomization/logging that invalidates the lift.",
+      "C": "Downsample Control to 48,000 and ship.",
+      "D": "Run CUPED to fix SRM."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Shipping on corrupted randomization causes wrong product decisions.",
+      "B": "Correct: SRM is a hard stop gate; diagnose the assignment/logging bug first.",
+      "C": "Incorrect: Random downsampling cannot remove non-random drop-out bias!",
+      "D": "Incorrect: CUPED reduces variance, it cannot fix biased assignment."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M10-03",
+    "lesson_id": "M10-C50-L50",
+    "difficulty": "Advanced",
+    "learning_objective": "Verify DiD assumption",
+    "prompt": "What is the #1 diagnostic check required before trusting a 2x2 Difference-in-Differences estimate?",
+    "options": {
+      "A": "Checking that Treated and Control have identical baseline levels.",
+      "B": "Checking pre-treatment Parallel Trends across multiple historical periods.",
+      "C": "Checking that R-squared exceeds 0.90.",
+      "D": "Running K-Means on cities."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: DiD allows different baseline levels (fixed effects subtract them out!).",
+      "B": "Correct: DiD requires parallel pre-treatment trajectories, not identical levels.",
+      "C": "Incorrect: High R-squared does not verify causal identification.",
+      "D": "Incorrect: Clustering is unrelated to DiD identification."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M11-01",
+    "lesson_id": "M11-C51-L51",
+    "difficulty": "Advanced",
+    "learning_objective": "Compare file formats",
+    "prompt": "Why is Apache Parquet dramatically faster than CSV for running SELECT city, SUM(rev) on 50M rows?",
+    "options": {
+      "A": "Parquet stores data in plain JSON.",
+      "B": "Parquet is columnar with embedded schema/compression, allowing engines to scan only 2 columns.",
+      "C": "CSV cannot hold more than 1 million rows.",
+      "D": "Parquet automatically builds B-tree indexes on every string."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Parquet is a binary columnar format.",
+      "B": "Correct: Column pruning + dictionary/RLE compression cuts I/O by 90%+.",
+      "C": "Incorrect: Excel has a 1M row limit, not CSV itself.",
+      "D": "Incorrect: Parquet stores min/max row-group zone maps, not B-trees."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M11-02",
+    "lesson_id": "M11-C53-L53",
+    "difficulty": "Advanced",
+    "learning_objective": "Design idempotent pipelines",
+    "prompt": "What guarantees that retrying a failed nightly pipeline will NOT double-count Tuesday's orders?",
+    "options": {
+      "A": "Scheduling with cron.",
+      "B": "Idempotent partition overwrite / MERGE (DELETE + INSERT for Tuesday's partition).",
+      "C": "Using plain INSERT INTO without keys.",
+      "D": "Turning off dbt tests."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Cron has no awareness of partial loads.",
+      "B": "Correct: Idempotency ensures repeated runs converge to the exact same state.",
+      "C": "Incorrect: Plain INSERT INTO creates duplicate rows on retry.",
+      "D": "Incorrect: Removing tests hides corruption."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M11-03",
+    "lesson_id": "M11-C54-L54",
+    "difficulty": "Advanced",
+    "learning_objective": "Control cloud warehouse cost",
+    "prompt": "On a partitioned columnar cloud warehouse, which habit cuts query scan cost most effectively?",
+    "options": {
+      "A": "Running SELECT * ... LIMIT 10 without a date filter.",
+      "B": "Selecting only required columns and filtering explicitly on the partition date column.",
+      "C": "Using CROSS JOIN before WHERE.",
+      "D": "Storing all dates as unindexed VARCHAR."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: SELECT * scans every column and LIMIT often does not prune partitions.",
+      "B": "Correct: Combines column pruning + partition pruning.",
+      "C": "Incorrect: Explodes compute cost.",
+      "D": "Incorrect: Prevents partition pruning."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M12-01",
+    "lesson_id": "M12-C56-L56",
+    "difficulty": "Advanced",
+    "learning_objective": "Prevent re-identification",
+    "prompt": "Why is dropping only Name and Email insufficient to anonymize a customer table before external sharing?",
+    "options": {
+      "A": "SQL requires Name to be a Primary Key.",
+      "B": "Quasi-identifiers (PIN code + DOB + gender) can uniquely re-identify individuals.",
+      "C": "Parquet restores deleted columns.",
+      "D": "Anonymization only requires hashing the filename."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Surrogate integer keys are standard PKs.",
+      "B": "Correct: Quasi-identifier linkage attacks routinely re-identify individuals; generalize & check k-anonymity.",
+      "C": "Incorrect: Dropped columns are not stored.",
+      "D": "Incorrect: Filename has no effect on row privacy."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M12-02",
+    "lesson_id": "M12-C57-L57",
+    "difficulty": "Advanced",
+    "learning_objective": "Verify AI-generated SQL",
+    "prompt": "An AI writes a clean PostgreSQL query that runs with zero errors. What MUST the analyst do before sending results?",
+    "options": {
+      "A": "Send immediately since zero syntax errors means correct logic.",
+      "B": "Audit join cardinality/grain, NULL logic, status filters, and reconcile totals against a trusted source.",
+      "C": "Paste the full production customer PII table back into the AI to double-check.",
+      "D": "Remove all CTEs."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Fan-out joins and NULL exclusions run with zero syntax errors!",
+      "B": "Correct: The 4-Step Human Verification Protocol catches silent logical bugs.",
+      "C": "Incorrect: Uploading raw PII to external AI tools violates privacy & security policy.",
+      "D": "Incorrect: CTEs improve auditability."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  },
+  {
+    "question_id": "MCQ-M12-03",
+    "lesson_id": "M12-C58-L58",
+    "difficulty": "Advanced",
+    "learning_objective": "Defend against prompt injection",
+    "prompt": "How should an analyst protect an automated LLM support-ticket classifier from Indirect Prompt Injection?",
+    "options": {
+      "A": "Grant the LLM write access to the database so it can fix bad tickets.",
+      "B": "Isolate untrusted text strictly as data, restrict output to a fixed enum JSON schema, disable write tools, and audit a random human sample.",
+      "C": "Ask the user politely not to inject prompts.",
+      "D": "Disable logging."
+    },
+    "correct_answer": "B",
+    "option_rationales": {
+      "A": "Incorrect: Giving write tools amplifies injection blast radius catastrophically.",
+      "B": "Correct: Defense-in-depth neutralizes hijacked instructions and validates accuracy.",
+      "C": "Incorrect: Adversaries ignore polite requests.",
+      "D": "Incorrect: Disabling logging removes auditability."
+    },
+    "source_designation": "original",
+    "verification_status": "verified"
+  }
+]

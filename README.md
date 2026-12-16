@@ -25,3 +25,7 @@
 - [references/source_registry.md](references/source_registry.md) — Verified primary sources & licenses
 - [verification/AUDIT_REPORT.md](verification/AUDIT_REPORT.md) — Independent verification & actual-vs-target metrics
 - [HANDOFF_GUIDE.md](HANDOFF_GUIDE.md) — Implementation handoff specification for engineering agents
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Multi-platform production deployment guide (Netlify, Vercel, Render)
+
+## Multi-Platform Production Deployment
+This repository builds cleanly from the root (`npm run build`) and supports zero-config static deployment on **Netlify** (`netlify.toml`), **Vercel** (`vercel.json`), and **Render** (`render.yaml`). See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for exact dashboard settings and Android-friendly step-by-step instructions.

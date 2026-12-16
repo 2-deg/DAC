@@ -1,0 +1,43 @@
+name: Production Build & Content Verification
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Clean install frontend dependencies
+        run: npm --prefix web ci
+
+      - name: TypeScript type check
+        run: cd web && npx tsc --noEmit
+
+      - name: Verify all 60 lessons & regression fixtures
+        run: node scripts/verify_all_60_lessons.mjs
+
+      - name: Run production Vite build
+        run: npm --prefix web run build
+
+      - name: Verify critical production output assets
+        run: |
+          test -f web/dist/index.html
+          test -f web/dist/sql-wasm.wasm
+          test -f web/dist/manifest.json
+          test -f web/dist/assets/BazaarPulse_Excel_Practice.xlsx
+          test -f web/dist/assets/bazaarpulse.db
+          test -f web/dist/assets/datasets/bazaarpulse_orders_clean.csv
+          echo "All critical production assets verified!"

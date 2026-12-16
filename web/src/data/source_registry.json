@@ -1,0 +1,241 @@
+[
+  {
+    "source_id": "SRC-001",
+    "title": "PostgreSQL Current Documentation: 7.8. WITH Queries (Common Table Expressions)",
+    "author_org": "PostgreSQL Global Development Group",
+    "url": "https://www.postgresql.org/docs/current/queries-with.html",
+    "access_date": "2026-12-16",
+    "license": "PostgreSQL License (open-source)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Recursive CTE evaluation semantics",
+      "SEARCH and CYCLE clauses",
+      "CTE materialization behavior"
+    ]
+  },
+  {
+    "source_id": "SRC-002",
+    "title": "PostgreSQL Current Documentation: 7.2. Table Expressions",
+    "author_org": "PostgreSQL Global Development Group",
+    "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+    "access_date": "2026-12-16",
+    "license": "PostgreSQL License (open-source)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "FROM/JOIN evaluation order",
+      "WHERE three-valued logic filtering",
+      "GROUP BY and HAVING semantics"
+    ]
+  },
+  {
+    "source_id": "SRC-003",
+    "title": "SQLite Documentation: Window Functions",
+    "author_org": "SQLite Development Team",
+    "url": "https://www.sqlite.org/windowfunctions.html",
+    "access_date": "2026-12-16",
+    "license": "Public Domain",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "SQLite 11 built-in window functions",
+      "RANGE vs ROWS frame boundaries",
+      "FILTER clause on window functions"
+    ]
+  },
+  {
+    "source_id": "SRC-004",
+    "title": "SQLite Documentation: Recursive Common Table Expressions",
+    "author_org": "SQLite Development Team",
+    "url": "https://www.sqlite.org/lang_with.html",
+    "access_date": "2026-12-16",
+    "license": "Public Domain",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "SQLite recursive CTE queue execution model",
+      "Restrictions on aggregates/windows inside recursive term"
+    ]
+  },
+  {
+    "source_id": "SRC-005",
+    "title": "DuckDB Documentation: QUALIFY & WINDOW Clauses",
+    "author_org": "DuckDB Foundation",
+    "url": "https://duckdb.org/docs/2.0/sql/query_syntax/qualify",
+    "access_date": "2026-12-16",
+    "license": "MIT License",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "QUALIFY clause filtering window function outputs directly in DuckDB/BigQuery vs CTE wrapping in PostgreSQL/SQLite"
+    ]
+  },
+  {
+    "source_id": "SRC-006",
+    "title": "pandas Documentation: Group by: split-apply-combine & Indexing",
+    "author_org": "pandas Development Team (NumFOCUS)",
+    "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+    "access_date": "2026-12-16",
+    "license": "BSD 3-Clause License",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "split-apply-combine semantics",
+      "dropna behavior in groupby",
+      "label-based inclusive slicing in .loc vs exclusive in .iloc"
+    ]
+  },
+  {
+    "source_id": "SRC-007",
+    "title": "Polars User Guide: Lazy API",
+    "author_org": "Polars Contributors",
+    "url": "https://docs.pola.rs/user-guide/lazy/",
+    "access_date": "2026-12-16",
+    "license": "MIT License",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "LazyFrame query optimization and streaming execution in Polars"
+    ]
+  },
+  {
+    "source_id": "SRC-008",
+    "title": "NIST/SEMATECH e-Handbook of Statistical Methods (Handbook 151)",
+    "author_org": "National Institute of Standards and Technology (NIST)",
+    "url": "https://www.itl.nist.gov/div898/handbook/",
+    "access_date": "2026-12-16",
+    "license": "US Government Public Domain",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Exploratory data analysis principles",
+      "Statistical intervals and process control",
+      "Experimental design foundations"
+    ]
+  },
+  {
+    "source_id": "SRC-009",
+    "title": "OpenIntro Statistics Textbook Options",
+    "author_org": "OpenIntro (Diez, Cetinkaya-Rundel, Barr)",
+    "url": "https://www.openintro.org/stat/",
+    "access_date": "2026-12-16",
+    "license": "CC BY-SA 3.0",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Open-access introductory statistics curriculum structure and pedagogical progression"
+    ]
+  },
+  {
+    "source_id": "SRC-010",
+    "title": "Microsoft Support: XLOOKUP & Dynamic Array Formulas",
+    "author_org": "Microsoft",
+    "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
+    "access_date": "2026-12-16",
+    "license": "Proprietary Documentation (referenced for factual syntax)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "XLOOKUP syntax and default exact match",
+      "Not available in Excel 2016/2019",
+      "Dynamic array spilling and #SPILL! errors"
+    ]
+  },
+  {
+    "source_id": "SRC-011",
+    "title": "Microsoft Learn: Understand Star Schema and the Importance for Power BI",
+    "author_org": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+    "access_date": "2026-12-16",
+    "license": "CC BY 4.0 (Microsoft Learn Docs)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Fact vs Dimension table roles",
+      "Why star schema outperforms snowflake in VertiPaq",
+      "SCD Type 1 and Type 2",
+      "Role-playing dimensions and USERELATIONSHIP"
+    ]
+  },
+  {
+    "source_id": "SRC-012",
+    "title": "Tableau Help: Level of Detail Expressions",
+    "author_org": "Salesforce / Tableau",
+    "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm",
+    "access_date": "2026-12-16",
+    "license": "Proprietary Documentation (referenced for factual syntax)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "FIXED, INCLUDE, EXCLUDE LOD syntax",
+      "Order of operations: FIXED ignores dimension filters unless promoted to Context Filter"
+    ]
+  },
+  {
+    "source_id": "SRC-013",
+    "title": "Matplotlib Quick Start & Figures/Axes Guide",
+    "author_org": "Matplotlib Development Team",
+    "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+    "access_date": "2026-12-16",
+    "license": "PSF-based Matplotlib License",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Object-oriented Figure/Axes API vs pyplot",
+      "Artist hierarchy",
+      "Log scales and constrained layout"
+    ]
+  },
+  {
+    "source_id": "SRC-014",
+    "title": "Seaborn User Guide & Tutorial (v0.13.2)",
+    "author_org": "Michael Waskom / Seaborn Contributors",
+    "url": "https://seaborn.pydata.org/tutorial.html",
+    "access_date": "2026-12-16",
+    "license": "BSD 3-Clause License",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Figure-level vs axes-level functions",
+      "Long-form vs wide-form data",
+      "Statistical estimation and bootstrapped CIs"
+    ]
+  },
+  {
+    "source_id": "SRC-015",
+    "title": "Netflix TechBlog: What is an A/B Test?",
+    "author_org": "Netflix Technology Blog (Tingley, Zheng, Ejdemyr, Lane, McFarland)",
+    "url": "https://netflixtechblog.com/what-is-an-a-b-test-b08cc1b57962",
+    "access_date": "2026-12-16",
+    "license": "Public Engineering Blog (cited for documented industry practice)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Randomized assignment for causal claims in product UI changes",
+      "Guardrail metrics such as customer service contacts"
+    ]
+  },
+  {
+    "source_id": "SRC-016",
+    "title": "Airbnb Engineering: Data Quality Score & Wall Framework",
+    "author_org": "Airbnb Engineering & Data Science",
+    "url": "https://medium.com/airbnb-engineering/data-quality-score-the-next-chapter-of-data-quality-at-airbnb-851dccda19c3",
+    "access_date": "2026-12-16",
+    "license": "Public Engineering Blog (cited for documented industry practice)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Multi-dimensional automated Data Quality Score (0-100)",
+      "Decoupled YAML-configured offline data quality checks (Wall)"
+    ]
+  },
+  {
+    "source_id": "SRC-017",
+    "title": "Airbnb Engineering: Experimentation & Measurement for SEO (Difference-in-Differences)",
+    "author_org": "Airbnb Engineering & Data Science",
+    "url": "https://medium.com/airbnb-engineering/experimentation-measurement-for-search-engine-optimization-b64136629760",
+    "access_date": "2026-12-16",
+    "license": "Public Engineering Blog (cited for documented industry practice)",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Market/page-level Difference-in-Differences with log-transformed outcomes and fixed effects when user-level randomization is infeasible"
+    ]
+  },
+  {
+    "source_id": "SRC-018",
+    "title": "World Bank Open Data \u2014 Summary Terms of Use",
+    "author_org": "World Bank Group",
+    "url": "https://data.worldbank.org/summary-terms-of-use",
+    "access_date": "2026-12-16",
+    "license": "CC BY 4.0",
+    "verification_status": "verified_via_search",
+    "claims_supported": [
+      "Public development indicators available under CC BY 4.0 license"
+    ]
+  }
+]

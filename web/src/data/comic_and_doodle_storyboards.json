@@ -1,0 +1,91 @@
+[
+  {
+    "storyboard_id": "SB-01",
+    "lesson_id": "M01-C03-L03",
+    "scene": "BazaarPulse War Room Whiteboard",
+    "characters": [
+      "Mira",
+      "Arjun",
+      "Pixel"
+    ],
+    "dialogue": "Mira: 'Mumbai is 92% and Pune is 70%, so average is 81%!' Arjun: 'Check the denominators, Mira\u2014Mumbai has 10x more orders!' Pixel holds up a giant 10,000-weight vs 1,000-weight balance scale.",
+    "data_state": "Mumbai: 9,200/10,000 (92%) | Pune: 700/1,000 (70%) -> Combined: 9,900/11,000 = 90.0%",
+    "visual_focus": "Asymmetric balance beam tipping heavily toward Mumbai's 10,000 order volume.",
+    "caption": "Never average percentages across unequal denominators\u2014sum numerators and denominators first.",
+    "alt_text": "Three-panel stick-figure comic showing Mira averaging 92% and 70% to 81%, Arjun pointing to order volumes, and Pixel balancing a 10,000-order weight against a 1,000-order weight to reveal the true 90.0% rate."
+  },
+  {
+    "storyboard_id": "SB-02",
+    "lesson_id": "M02-C11-L11",
+    "scene": "Ops Review Desk During Monsoon Rain",
+    "characters": [
+      "Tara",
+      "Mira",
+      "Pixel"
+    ],
+    "dialogue": "Tara: 'Express is 67% vs Standard 78%\u2014shut Express down!' Mira flips a transparency sheet splitting Clear vs Heavy Rain. Pixel points at two green checkmarks: 'Express wins in BOTH!'",
+    "data_state": "Clear: Express 95% > Standard 90% | Rain: Express 60% > Standard 55% | Overall: 67% < 78.3%",
+    "visual_focus": "Layered rain-cloud overlay revealing 80% of Express orders occurred during heavy rain.",
+    "caption": "Simpson's Paradox: A confounder with unequal group sizes can reverse overall rankings.",
+    "alt_text": "Comic storyboard where Tara sees Express trailing overall at 67% vs 78%, then Mira stratifies by Clear and Heavy Rain weather to prove Express outperforms Standard by 5 percentage points in both strata."
+  },
+  {
+    "storyboard_id": "SB-03",
+    "lesson_id": "M04-C18-L18",
+    "scene": "SQL Query Terminal with Pixel Holding a Sealed Envelope",
+    "characters": [
+      "Mira",
+      "Pixel"
+    ],
+    "dialogue": "Mira: 'WHERE coupon_code != WELCOME10 returned only 1 row instead of 5!' Pixel taps a sealed envelope labeled NULL: 'You asked if Unknown != WELCOME10. SQL answered UNKNOWN\u2014and WHERE only keeps TRUE!'",
+    "data_state": "8 orders: 3 WELCOME10, 1 SAVE5, 4 NULL -> naive != returns 1; COALESCE returns 5.",
+    "visual_focus": "Three-door gate labeled TRUE (open), FALSE (locked), UNKNOWN (locked).",
+    "caption": "SQL Three-Valued Logic drops NULL rows on != comparisons unless handled with COALESCE or IS DISTINCT FROM.",
+    "alt_text": "Stick-figure doodle showing Pixel at a SQL WHERE gate where only TRUE passes through while FALSE and UNKNOWN (from NULL != WELCOME10) are blocked."
+  },
+  {
+    "storyboard_id": "SB-04",
+    "lesson_id": "M06-C30-L30",
+    "scene": "Cleaning Pipeline Audit Screen",
+    "characters": [
+      "Mira",
+      "Dev",
+      "Pixel"
+    ],
+    "dialogue": "Pixel grabs a giant eraser hovering over two \u20b950,000 rows: 'IQR says delete these outliers!' Dev shouts 'WAIT! Those are verified B2B Corporate pantry invoices\u2014flag them, don't erase \u20b9100,900 of revenue!'",
+    "data_state": "497 clean orders: 495 B2C (median ~\u20b9550) + 2 B2B_Corporate (\u20b948,500 & \u20b952,400).",
+    "visual_focus": "Emerald 'RETAIN & FLAG: B2B_Corporate' stamp replacing a red trash can icon.",
+    "caption": "An outlier is an investigation trigger, never an automatic delete command.",
+    "alt_text": "Comic panel showing Pixel stopping an automated IQR delete script from erasing two legitimate \u20b950,000 B2B bulk orders and stamping them with a B2B_Corporate segment flag instead."
+  },
+  {
+    "storyboard_id": "SB-05",
+    "lesson_id": "M07-C35-L35",
+    "scene": "Boardroom Projector Showing Before/After Bar Charts",
+    "characters": [
+      "Tara",
+      "Mira",
+      "Pixel"
+    ],
+    "dialogue": "Tara gasps at a truncated chart (88.5%\u201393%): 'Pune collapsed!' Mira clicks Next Slide to the 0%-baseline chart: 'Actually Pune is 89.6%\u2014just 0.4 pp shy of target.' Pixel adds a ruler starting cleanly at 0.",
+    "data_state": "Mumbai 92.4%, Bengaluru 91.8%, Delhi-NCR 90.9%, Hyderabad 90.2%, Pune 89.6%.",
+    "visual_focus": "Split-screen comparison matching visualization/charts/fig1_before_after_truncated_axis.png.",
+    "caption": "Bar charts encode length\u2014always anchor bar baselines at zero.",
+    "alt_text": "Storyboard contrasting a panic-inducing truncated bar chart with an honest zero-baseline horizontal bar chart showing Pune only 0.4 percentage points below the 90% SLA target."
+  },
+  {
+    "storyboard_id": "SB-06",
+    "lesson_id": "M10-C49-L49",
+    "scene": "Experimentation Review Dashboard",
+    "characters": [
+      "Arjun",
+      "Mira",
+      "Pixel"
+    ],
+    "dialogue": "Mira: 'Treatment won +2.4% with p = 0.002\u2014ready to ship?' Arjun points to the top counter: '51,800 vs 48,200 on a 50/50 split!' Pixel slams a red SRM HALT lever.",
+    "data_state": "Control n=51,800, Treatment n=48,200 -> chi2=129.6, p<1e-29 (Severe SRM).",
+    "visual_focus": "Flashing Amber/Red SRM Gate blocking the 'Ship to 100%' button.",
+    "caption": "Always clear the Sample Ratio Mismatch gate before trusting any A/B test p-value.",
+    "alt_text": "Comic showing Arjun halting a checkout launch after spotting a 51,800 vs 48,200 Sample Ratio Mismatch despite a 0.002 p-value."
+  }
+]

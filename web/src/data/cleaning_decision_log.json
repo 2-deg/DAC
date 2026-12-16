@@ -1,0 +1,45 @@
+{
+  "raw_rows": 512,
+  "clean_rows": 497,
+  "decisions": [
+    {
+      "step": 1,
+      "defect": "Webhook retry duplicates",
+      "action": "drop_duplicates(order_id)",
+      "rows_affected": 12
+    },
+    {
+      "step": 2,
+      "defect": "City casing & 'Bombay' alias",
+      "action": "canonical_alias_map",
+      "rows_affected": "all standardized"
+    },
+    {
+      "step": 3,
+      "defect": "Mixed YYYY-MM-DD / DD/MM/YYYY + 1 future 2029 date",
+      "action": "dual_format_parse + quarantine future date",
+      "rows_affected": 1
+    },
+    {
+      "step": 4,
+      "defect": "Mixed 'INR ' prefix + 2 negative order values",
+      "action": "strip currency + quarantine negative values",
+      "rows_affected": 2
+    },
+    {
+      "step": 5,
+      "defect": "2 B2B_Corporate orders > INR 48,000",
+      "action": "RETAINED & flagged (legitimate bulk orders; dropping would understate revenue by ~INR 100.9k)",
+      "rows_affected": 2
+    },
+    {
+      "step": 6,
+      "defect": "MNAR missing ratings correlated with slow delivery",
+      "action": "RETAINED as NaN + missingness flag (mean imputation would mask dissatisfaction)",
+      "rows_affected": 85
+    }
+  ],
+  "raw_sha256": "1719df5ee9babef5e7c2092c0b9bf0a83a124207d8249a57b2f55c8c67767885",
+  "clean_sha256": "9c7543ffe83db2e277ffa8535bd2b822311141f5faa7deaa25834fc5a3cec54a",
+  "clean_total_revenue_inr": 395143.84
+}

@@ -1,0 +1,100 @@
+import React, { Suspense, lazy, useEffect } from 'react'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { ThemeProvider } from './context/ThemeContext'
+import { ProgressProvider } from './context/ProgressContext'
+import { Navbar } from './components/Navbar'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { LandingPage } from './pages/LandingPage'
+
+const CurriculumPage = lazy(() => import('./pages/CurriculumPage').then((m) => ({ default: m.CurriculumPage })))
+const LessonStudioPage = lazy(() => import('./pages/LessonStudioPage').then((m) => ({ default: m.LessonStudioPage })))
+const StudiosPage = lazy(() => import('./pages/StudiosPage').then((m) => ({ default: m.StudiosPage })))
+const WorkplacePage = lazy(() => import('./pages/WorkplacePage').then((m) => ({ default: m.WorkplacePage })))
+const StoriesPage = lazy(() => import('./pages/StoriesPage').then((m) => ({ default: m.StoriesPage })))
+const AssessmentsPage = lazy(() => import('./pages/AssessmentsPage').then((m) => ({ default: m.AssessmentsPage })))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })))
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const ReferencePage = lazy(() => import('./pages/ReferencePage').then((m) => ({ default: m.ReferencePage })))
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Data Analytics Universe · Interactive Learning Platform',
+  '/curriculum': 'Curriculum · Data Analytics Universe',
+  '/studios': 'Interactive Studios · Data Analytics Universe',
+  '/workplace': 'Virtual Analyst Workplace · Data Analytics Universe',
+  '/stories': 'Comics, Characters & Analogies · Data Analytics Universe',
+  '/assessments': 'Assessments & Mock Exams · Data Analytics Universe',
+  '/portfolio': 'Portfolio Projects · Data Analytics Universe',
+  '/dashboard': 'Learning Dashboard · Data Analytics Universe',
+  '/reference': 'Datasets, Sources & Reference · Data Analytics Universe',
+}
+
+const RouteTitleUpdater: React.FC = () => {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (!pathname.startsWith('/lesson/')) {
+      document.title = ROUTE_TITLES[pathname] || 'Data Analytics Universe'
+    }
+  }, [pathname])
+  return null
+}
+
+const PageLoader = () => (
+  <div className="max-w-4xl mx-auto px-4 py-20 text-center text-sm text-[var(--text-muted)] animate-pulse">
+    Loading studio...
+  </div>
+)
+
+export const App: React.FC = () => {
+  return (
+    <ThemeProvider>
+      <ProgressProvider>
+        <BrowserRouter>
+          <RouteTitleUpdater />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--accent)] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+            <Navbar />
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+              <ErrorBoundary>
+                <Suspense fallback={<PageLoader />}>
+                  <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/curriculum" element={<CurriculumPage />} />
+                    <Route path="/lesson/:id" element={<LessonStudioPage />} />
+                    <Route path="/studios" element={<StudiosPage />} />
+                    <Route path="/workplace" element={<WorkplacePage />} />
+                    <Route path="/stories" element={<StoriesPage />} />
+                    <Route path="/assessments" element={<AssessmentsPage />} />
+                    <Route path="/portfolio" element={<PortfolioPage />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/reference" element={<ReferencePage />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
+            </main>
+            <footer className="border-t border-[var(--border-subtle)] py-8 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="font-editorial text-sm text-[var(--text-primary)] mr-2">Data Analytics Universe</span>
+                  — 60 Lessons · 6 Interactive Studios · BazaarPulse Commerce
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link to="/curriculum" className="hover:text-[var(--text-primary)]">Learn</Link>
+                  <Link to="/studios" className="hover:text-[var(--text-primary)]">Studios</Link>
+                  <Link to="/reference" className="hover:text-[var(--text-primary)]">Datasets & Sources</Link>
+                  <Link to="/dashboard" className="hover:text-[var(--text-primary)]">Progress</Link>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </BrowserRouter>
+      </ProgressProvider>
+    </ThemeProvider>
+  )
+}
+
+export default App

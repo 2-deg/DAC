@@ -1,0 +1,103 @@
+{
+  "lesson_schema": {
+    "required_fields": [
+      "lesson_id",
+      "title",
+      "level",
+      "prerequisites",
+      "learning_outcomes",
+      "estimated_study_time_minutes",
+      "motivating_problem",
+      "intuition",
+      "formal_definitions",
+      "mathematical_derivation",
+      "worked_examples",
+      "real_world_usage",
+      "when_to_use",
+      "when_not_to_use",
+      "alternatives_and_tradeoffs",
+      "common_mistakes",
+      "misconception_checks",
+      "analogy_and_limits",
+      "visual_specification",
+      "practice_questions_with_solutions",
+      "revision_summary",
+      "cited_references"
+    ]
+  },
+  "question_schema": {
+    "required_fields": [
+      "question_id",
+      "lesson_id",
+      "topic",
+      "type",
+      "difficulty",
+      "learning_objective",
+      "prompt",
+      "options",
+      "correct_answer",
+      "option_rationales",
+      "source_designation",
+      "verification_status"
+    ]
+  },
+  "dataset_schema": {
+    "required_fields": [
+      "dataset_id",
+      "name",
+      "provenance",
+      "license",
+      "schema",
+      "units",
+      "row_count",
+      "missingness_summary",
+      "known_biases",
+      "privacy_review",
+      "sha256_checksum",
+      "reproducible_generation_or_acquisition"
+    ]
+  },
+  "project_schema": {
+    "required_fields": [
+      "project_id",
+      "title",
+      "level",
+      "stakeholder_brief",
+      "datasets",
+      "constraints",
+      "milestones",
+      "deliverables",
+      "rubric",
+      "reference_solution_path",
+      "extension_tasks"
+    ]
+  },
+  "storyboard_schema": {
+    "required_fields": [
+      "storyboard_id",
+      "lesson_id",
+      "scene",
+      "characters",
+      "dialogue",
+      "data_state",
+      "visual_focus",
+      "caption",
+      "alt_text"
+    ]
+  },
+  "interactive_lab_schema": {
+    "required_fields": [
+      "lab_id",
+      "lesson_id",
+      "title",
+      "controls",
+      "state_model",
+      "formulas",
+      "sample_inputs",
+      "expected_behavior",
+      "edge_cases",
+      "accessibility_spec",
+      "mobile_layout"
+    ]
+  }
+}

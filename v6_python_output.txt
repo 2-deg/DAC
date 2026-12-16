@@ -1,0 +1,5 @@
+TESTED OK | Vectorization speedup: 25.5x | Delivered Rev: INR 5,650.00
+     city  delivered_orders  total_rev    aov
+   Mumbai                 2     3000.0 1500.0
+     Pune                 1     1600.0 1600.0
+Bengaluru                 2     1050.0  525.0

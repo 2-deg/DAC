@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "weighting": true,
+    "percentage": true,
+    "margin": true,
+    "speed": true,
+    "axe": "not run"
+  }
+]

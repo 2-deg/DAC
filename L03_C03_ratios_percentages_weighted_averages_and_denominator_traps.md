@@ -10,23 +10,23 @@
 BazaarPulse operates in two hubs: **Mumbai** (10,000 orders, 92% on-time) and **Pune** (1,000 orders, 70% on-time). An operations slide averages the two city percentages: $(92\% + 70\%)/2 = 81.0\%$, triggering an emergency escalation from Tara. Mira checks the raw totals and finds the company-wide on-time rate is actually **90.0%**!
 
 ## 2. Intuition First
-A ratio is a compressed fraction: $rac{	ext{Numerator}}{	ext{Denominator}}$. Once you compress two fractions into percentages, you throw away their denominators (weights). Averaging percentages treats a tiny 10-order pilot zone as equally important as a 10,000-order flagship city. **Rule of thumb:** Always sum numerators first, sum denominators first, and divide *last*.
+A ratio is a compressed fraction: $\frac{	ext{Numerator}}{	ext{Denominator}}$. Once you compress two fractions into percentages, you throw away their denominators (weights). Averaging percentages treats a tiny 10-order pilot zone as equally important as a 10,000-order flagship city. **Rule of thumb:** Always sum numerators first, sum denominators first, and divide *last*.
 
 ## 3. Formal Definitions & Mathematical Derivation
 ### Weighted Average
-Given group means $ar{x}_1, \dots, ar{x}_k$ with denominators (weights) $n_1, \dots, n_k$:
-$$ar{x}_{	ext{overall}} = rac{\sum_{i=1}^{k} n_i ar{x}_i}{\sum_{i=1}^{k} n_i} = rac{\sum_{i=1}^{k} 	ext{Numerator}_i}{\sum_{i=1}^{k} 	ext{Denominator}_i}$$
-Notice that $ar{x}_{	ext{overall}} = rac{1}{k}\sum ar{x}_i$ **only** when all $n_i$ are equal (or all $ar{x}_i$ are equal).
+Given group means $\bar{x}_1, \dots, \bar{x}_k$ with denominators (weights) $n_1, \dots, n_k$:
+$$\bar{x}_{	ext{overall}} = \frac{\sum_{i=1}^{k} n_i \bar{x}_i}{\sum_{i=1}^{k} n_i} = \frac{\sum_{i=1}^{k} 	ext{Numerator}_i}{\sum_{i=1}^{k} 	ext{Denominator}_i}$$
+Notice that $\bar{x}_{	ext{overall}} = \frac{1}{k}\sum \bar{x}_i$ **only** when all $n_i$ are equal (or all $\bar{x}_i$ are equal).
 
 ### Percentage Points (pp) vs. Relative Percentage Change (%)
 If conversion rises from $p_1 = 4.0\%$ to $p_2 = 5.0\%$:
 - **Absolute change (percentage points):** $\Delta_{	ext{pp}} = 5.0 - 4.0 = \mathbf{+1.0	ext{ pp}}$ (or $+100	ext{ bps}$, basis points, where $1	ext{ pp} = 100	ext{ bps}$).
-- **Relative change (%):** $\Delta_{\%} = rac{5.0 - 4.0}{4.0} 	imes 100\% = \mathbf{+25.0\%}$.
+- **Relative change (%):** $\Delta_{\%} = \frac{5.0 - 4.0}{4.0} 	imes 100\% = \mathbf{+25.0\%}$.
 
 ### Asymmetry of Percentage Gains and Losses
 A drop of $d$ followed by a rise of $d$ never returns to the original value:
 $$V_0 (1 - d)(1 + d) = V_0 (1 - d^2) < V_0 \quad (	ext{for } d > 0)$$
-To recover from a fractional loss $d$, you need a gain of $g = rac{d}{1 - d}$. For example, a **20% drop** requires a $rac{0.20}{0.80} = \mathbf{25.0\%}$ gain to break even.
+To recover from a fractional loss $d$, you need a gain of $g = \frac{d}{1 - d}$. For example, a **20% drop** requires a $\frac{0.20}{0.80} = \mathbf{25.0\%}$ gain to break even.
 
 ## 4. Worked Examples (Verified Numerically)
 1. **Mumbai + Pune On-Time Rate:**
@@ -40,7 +40,7 @@ To recover from a fractional loss $d$, you need a gain of $g = rac{d}{1 - d}$. 
    - Confusing the two overstates profit margin by 5 percentage points!
 3. **Harmonic Mean for Speed/Rates:**
    - A delivery rider travels 10 km outbound at `20 km/h` (0.50 h) and 10 km back at `30 km/h` (0.3333 h).
-   - Total distance = `20 km`; total time = `0.8333 h`; true average speed = $20 / (5/6) = \mathbf{24.0	ext{ km/h}}$ (Harmonic mean $rac{2}{rac{1}{20}+rac{1}{30}} = 24$, not arithmetic mean `25 km/h`).
+   - Total distance = `20 km`; total time = `0.8333 h`; true average speed = $20 / (5/6) = \mathbf{24.0	ext{ km/h}}$ (Harmonic mean $\frac{2}{\frac{1}{20}+\frac{1}{30}} = 24$, not arithmetic mean `25 km/h`).
 
 ## 5. Real-World Usage, Trade-Offs & Boundaries
 - **When to use weighted averages:** Whenever aggregating rates, margins, conversion percentages, or ARPU across segments of unequal size.
@@ -71,7 +71,7 @@ Sum Denominators: 11,000"]
 1. **Q1:** Conversion rate drops from `2.5%` to `2.0%`. Express the change in both percentage points and relative percentage.
    - **Solution:** Absolute: `-0.5 pp` (`-50 bps`). Relative: `(2.0 - 2.5) / 2.5 = -20.0%`.
 2. **Q2:** A product's revenue falls 40% during a monsoon outage. What percentage increase is needed next week to return to the pre-outage level?
-   - **Solution:** $g = rac{0.40}{1 - 0.40} = rac{0.40}{0.60} = \mathbf{66.67\%}$.
+   - **Solution:** $g = \frac{0.40}{1 - 0.40} = \frac{0.40}{0.60} = \mathbf{66.67\%}$.
 
 ## 10. Revision Summary & References
 - Always specify the exact numerator and denominator, distinguish `%` from `pp`, and sum before dividing.

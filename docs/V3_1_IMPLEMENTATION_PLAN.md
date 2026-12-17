@@ -26,7 +26,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 |---|---|---|
 | M01-C01-L01 | Data Types, Measurement Scales & Representation | Implemented / Tested / Rendered ([evidence](V3_1_C01_MIGRATION.md)) |
 | M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c02/)) |
-| M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Pending / Pending / Pending |
+| M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c03/)) |
 | M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Pending / Pending / Pending |
 | M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Pending / Pending / Pending |
 | M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Pending / Pending / Pending |
@@ -115,6 +115,12 @@ C02’s existing Foundation exhibit distinguishes target, frame and analyzed row
 
 C02 preserves all 11 sections and original diagram and extends the existing target/frame/sample interaction. Browser evidence covers nine width/theme combinations, keyboard interaction, +18 population NPS, lifecycle and quality checks, with zero axe violations in three expanded mobile scans. The mobile exhibit was visually inspected.
 
-### Next task — C03: denominator traps
+### Completed — C03: denominator traps
 
 Compare one vote per order and per city with visible counts, then isolate changes of units/base in percentage points, margin versus markup, and equal-distance speeds. Keep the canonical lesson; add a clarification that weighted and unweighted means can also coincide by cancellation for three or more groups.
+
+C03 verified at 320/390/1440 × three themes. The keyboard-driven bars distinguish the 81% city benchmark from the 90% order rate; the other scenes verify change units, 20% margin, and 24 km/h. Mobile capture inspected; expanded axe scans found zero violations. Repaired damaged TeX commands encountered during the audit and regenerated C03 prose only.
+
+### Next task — C04: growth and logarithms
+
+Build a growth chart with linear versus compound paths, a log-scale view and the GMV/CAGR worked case. Then visualize break-even and elasticity; repair C04’s malformed approximation commands and explicitly distinguish exact ratios from small-change approximations.

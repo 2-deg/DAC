@@ -48,7 +48,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c22/)) |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c23/)) |
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c24/)) |
-| M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending / Pending / Pending |
+| M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c25/)) |
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Pending / Pending / Pending |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending / Pending / Pending |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending / Pending / Pending |
@@ -241,6 +241,12 @@ Use an authored or workbook-backed numeric matrix to visualize broadcasting, sha
 
 C24: genuine NumPy 2.3.5 fixtures from the workbook projection with a labelled pad, broadcast shapes, cell lineage, masks, axes, reshape, views and NaN. Nine browser cells and three clean mobile axe scans after fixing label-in-name mismatches; mobile visual inspected.
 
-### Next task — C25: pandas selection and cleaning
+### Completed — C25: pandas selection and cleaning
 
 Inspect the authored DataFrame example and choose workbook-backed rows where applicable. Build an inspectable selection and cleaning trace, distinguishing labels from positions and unknown values from zero. Verify bounded results in pandas offline; preserve the studio handoff and original theory.
+
+C25: Python 3.11.2/pandas 2.3.3 with Copy-on-Write verified shape/dtype, scalar/Series/DataFrame indexing, duplicate and reordered labels, nullable and misaligned masks, and seven-order ₹10,855 pipeline. Nine browser cells, three clean mobile axe scans and inspected mobile display.
+
+### Next task — C26: pandas grouping, merging, reshaping and time
+
+Build merge validation and group lineage on the shared workbook catalog/orders, along with rollups, reshaping and sparse time-series comparisons.

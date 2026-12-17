@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "frontiers": true,
+    "depthStop": true,
+    "equivalentQueries": true,
+    "axe": "not run"
+  }
+]

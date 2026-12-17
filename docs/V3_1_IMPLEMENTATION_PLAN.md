@@ -43,7 +43,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
 | M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c18/)) |
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c19/)) |
-| M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending / Pending / Pending |
+| M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c20/)) |
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending / Pending / Pending |
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending / Pending / Pending |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending / Pending / Pending |
@@ -211,6 +211,12 @@ Inspect the authored join cases and build an SQLite-backed trace showing which i
 
 C19: reproducible SQLite join and group snapshots, illustrated two-child fanout, ON/WHERE, anti-join, composite and NULL conditions, self-join, conditional counts and group lineage. Nine browser cells and three clean mobile axe scans; mobile audit inspected.
 
-### Next task — C20: subqueries and recursive CTEs
+### Completed — C20: subqueries and recursive CTEs
 
 Use the shipped category adjacency list to step through verified recursive frontiers, compare equivalent subquery and CTE stages, and distinguish logical stages from query plans.
+
+C20: actual SQLite category tree and equivalent CTE/correlated-subquery results. Nine browser cells, three clean mobile axe scans and inspected mobile tree. Guards and logical-versus-physical distinction documented.
+
+### Next task — C21: SQL window functions
+
+Use shipped delivered orders and item revenue to trace partitions, running totals, LAG and frames. Use labelled ties to compare ROW_NUMBER, RANK and DENSE_RANK where the shipped sample does not produce the desired peer group. Verify outputs in SQLite.

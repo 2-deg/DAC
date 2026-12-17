@@ -6,7 +6,7 @@
 
 [Creative Direction V2](docs/FRONTEND_CREATIVE_DIRECTION_V2.md) is the authoritative visual specification and supersedes previous frontend visual plans, design tokens and presentation acceptance criteria. Frontend appearance and presentation architecture may change; educational content and working functionality must be preserved.
 
-**Checkpoint:** Phase 0 accepted; Phase 2 prototype comparison in progress. See the [restriction audit](docs/CREATIVE_RESTRICTION_AUDIT.md) and [persistent implementation plan](docs/FRONTEND_V2_IMPLEMENTATION_PLAN.md).
+**Checkpoint:** Phase 0 accepted; Phase 2 prototypes ready for direction selection at `/concept` ([desktop/mobile evidence](docs/visual-v2/README.md)). See the [restriction audit](docs/CREATIVE_RESTRICTION_AUDIT.md) and [persistent implementation plan](docs/FRONTEND_V2_IMPLEMENTATION_PLAN.md).
 
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map

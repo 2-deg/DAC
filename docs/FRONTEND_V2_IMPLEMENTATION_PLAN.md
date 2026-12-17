@@ -1,6 +1,6 @@
 # V2 implementation checkpoint
 
-Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: isolated working prototypes and rendered comparison. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
+Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three working prototypes rendered and tested; awaiting direction selection before Phase 3. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
 
 | Phase | Exit evidence |
 |---|---|
@@ -16,6 +16,8 @@ Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: isolat
 | 9. Release review | Rendered comparisons, regression suite, deploy preview and review PR only |
 
 ## Exact continuation checkpoint
+
+Preview selector: `/concept`; prototypes: `/concept/a`, `/concept/b`, `/concept/c`. See [visual review and captures](visual-v2/README.md). Signal Atlas is recommended for landing, pending selection. Do not replace `/` until the direction is selected.
 
 Fanout text extraction showed a short proposition before pathway selection; no rendered Fanout inspection. Codrops' public index provided editorial typography and interaction case-study context through its article summaries and thumbnail descriptions, not a rendered-site comparison. Neither reference is a dependency. Own desktop/mobile renders, baseline comparison and interaction review remain mandatory.
 

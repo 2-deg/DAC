@@ -17,7 +17,16 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then((m) => ({ 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
 const ReferencePage = lazy(() => import('./pages/ReferencePage').then((m) => ({ default: m.ReferencePage })))
 
+const ConceptIndex = lazy(() => import('./concepts/ConceptIndex'))
+const SignalAtlas = lazy(() => import('./concepts/SignalAtlas'))
+const DecisionLedger = lazy(() => import('./concepts/DecisionLedger'))
+const Workbench = lazy(() => import('./concepts/Workbench'))
+
 const ROUTE_TITLES: Record<string, string> = {
+  '/concept': 'V2 Concept Selection · Data Analytics Universe',
+  '/concept/a': 'Signal Atlas · Data Analytics Universe',
+  '/concept/b': 'Decision Ledger · Data Analytics Universe',
+  '/concept/c': 'Workbench · Data Analytics Universe',
   '/': 'Data Analytics Universe · Interactive Learning Platform',
   '/curriculum': 'Curriculum · Data Analytics Universe',
   '/studios': 'Interactive Studios · Data Analytics Universe',
@@ -57,6 +66,19 @@ export const App: React.FC = () => {
           >
             Skip to main content
           </a>
+          <Routes>
+            <Route path="/concept/*" element={
+              <main id="main-content" tabIndex={-1}>
+                <ErrorBoundary><Suspense fallback={<PageLoader />}><Routes>
+                  <Route index element={<ConceptIndex />} />
+                  <Route path="a" element={<SignalAtlas />} />
+                  <Route path="b" element={<DecisionLedger />} />
+                  <Route path="c" element={<Workbench />} />
+                  <Route path="*" element={<ConceptIndex />} />
+                </Routes></Suspense></ErrorBoundary>
+              </main>
+            } />
+            <Route path="*" element={
           <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] pb-14 md:pb-0">
             <Navbar />
             <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
@@ -139,6 +161,8 @@ export const App: React.FC = () => {
             </footer>
             <MobileBottomNav />
           </div>
+            } />
+          </Routes>
         </BrowserRouter>
       </ProgressProvider>
     </ThemeProvider>

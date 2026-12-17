@@ -73,6 +73,7 @@ const records = Object.fromEntries(Object.entries(lessonLoaders).map(([key, load
     'M01-C05-L05': () => import('./C05Reader'),
     'M02-C06-L06': () => import('./C06Reader'),
     'M02-C07-L07': () => import('./C07Reader'),
+    'M02-C08-L08': () => import('./C08Reader'),
   }
   const reader = readerLoaders[key]
   if (reader) {

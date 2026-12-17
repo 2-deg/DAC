@@ -158,7 +158,7 @@ export const StoriesPage: React.FC = () => {
     return (
       <div
         key={sb.storyboard_id || idx}
-        className="premium-card rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 space-y-6"
+        className="premium-card rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 space-y-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -278,7 +278,7 @@ export const StoriesPage: React.FC = () => {
         <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
           Visual Storytelling & Intuition
         </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
           Comics, Characters & Analogies
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
@@ -446,7 +446,7 @@ export const StoriesPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
             {activeCharSec === 'all' ? (
               <RichMarkdown content={docs['character_bible_and_story_arcs.md'] || ''} />
             ) : (

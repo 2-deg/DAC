@@ -60,7 +60,7 @@ export const ReferencePage: React.FC = () => {
         <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
           Reference & Traceability Library
         </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
           Datasets, Lab Specs, DAG & Verified Sources
         </h1>
       </div>
@@ -200,13 +200,13 @@ export const ReferencePage: React.FC = () => {
       )}
 
       {tab === 'dag' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['prerequisite_dag.md'] || ''} />
         </div>
       )}
 
       {tab === 'glossary' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['glossary.md'] || ''} />
         </div>
       )}
@@ -233,7 +233,7 @@ export const ReferencePage: React.FC = () => {
       )}
 
       {tab === 'audit' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['AUDIT_REPORT.md'] || ''} />
         </div>
       )}

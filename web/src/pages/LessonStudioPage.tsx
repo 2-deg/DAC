@@ -274,6 +274,12 @@ export const LessonStudioPage: React.FC = () => {
       if (e.key === 'Escape') {
         setTocOpen(false)
         setMenuOpen(false)
+        return
+      }
+      const tag = (e.target as HTMLElement)?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === 'f') {
+        setFocusMode((v) => !v)
       }
     }
     window.addEventListener('keydown', onKey)

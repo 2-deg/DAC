@@ -1,0 +1,83 @@
+[
+  {
+    "path": "/",
+    "attempt": 0,
+    "lcp": 604,
+    "cls": 0.11492890995260663,
+    "blocking": 55,
+    "jsBytes": 102528,
+    "requests": 4
+  },
+  {
+    "path": "/",
+    "attempt": 1,
+    "lcp": 656,
+    "cls": 0.11492890995260663,
+    "blocking": 96,
+    "jsBytes": 102528,
+    "requests": 4
+  },
+  {
+    "path": "/",
+    "attempt": 2,
+    "lcp": 616,
+    "cls": 0.11492890995260663,
+    "blocking": 70,
+    "jsBytes": 102528,
+    "requests": 4
+  },
+  {
+    "path": "/studios?tab=spreadsheet",
+    "attempt": 0,
+    "lcp": 604,
+    "cls": 0.0407919331607556,
+    "blocking": 88,
+    "jsBytes": 105034,
+    "requests": 9
+  },
+  {
+    "path": "/studios?tab=spreadsheet",
+    "attempt": 1,
+    "lcp": 692,
+    "cls": 0.0407919331607556,
+    "blocking": 157,
+    "jsBytes": 105034,
+    "requests": 9
+  },
+  {
+    "path": "/studios?tab=spreadsheet",
+    "attempt": 2,
+    "lcp": 676,
+    "cls": 0.0407919331607556,
+    "blocking": 191,
+    "jsBytes": 105034,
+    "requests": 9
+  },
+  {
+    "path": "/lesson/M11-C53-L53",
+    "attempt": 0,
+    "lcp": 1156,
+    "cls": 0.11492890995260663,
+    "blocking": 1190,
+    "jsBytes": 1083963,
+    "requests": 30
+  },
+  {
+    "path": "/lesson/M11-C53-L53",
+    "attempt": 1,
+    "lcp": 1016,
+    "cls": 0.11492890995260663,
+    "blocking": 1274,
+    "jsBytes": 1083963,
+    "requests": 30
+  },
+  {
+    "path": "/lesson/M11-C53-L53",
+    "attempt": 2,
+    "lcp": 1156,
+    "cls": 0.11492890995260663,
+    "blocking": 1253,
+    "jsBytes": 1083963,
+    "requests": 30
+  }
+]

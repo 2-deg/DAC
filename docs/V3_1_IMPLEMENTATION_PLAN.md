@@ -33,7 +33,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c07/)) |
 | M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c08/)) |
 | M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c09/)) |
-| M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Pending / Pending / Pending |
+| M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c10/)) |
 | M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Pending / Pending / Pending |
 | M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Pending / Pending / Pending |
 | M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Pending / Pending / Pending |
@@ -157,6 +157,12 @@ Contrast individual exponential waits and averages of repeated samples with a sh
 
 C09: 600 reproducible draws, sample-size and histogram toggles, theoretical SE and the authored 95% interval. Nine viewport/theme cells verified, three mobile axe scans clean, mobile plot inspected.
 
-### Next task — C10: hypothesis testing
+### Completed — C10: hypothesis testing
 
 Inspect the authored hypothesis test and worked decision. Build an interactive exhibit that separates the observed statistic, null distribution, p-value, practical impact and uncertainty. Then run M02 module regression across C06–C10.
+
+C10 uses a Welch t distribution for the synthetic checkout scenario and a distinct known-SD normal model for power. Nine width/theme cells and three clean mobile axe scans; mobile rendering inspected. Baseline t = 2.222 and p = 0.0268 match the authored values; one-sided tails, simulated rejection counts, ROI and feedback verified. C06–C10 requested regression passed: deep links, 11 sections, practice solutions and persisted completion. M02 also contains C11; run a final M02 sweep after C11.
+
+### Next task — C11: confounding and Simpson’s paradox
+
+Reconstruct the fleet and weather counts, compare aggregate and stratified rates, and allow standardization to a shared weather mix. Add an independent rank/correlation comparison and keep authored nonparametric practice.

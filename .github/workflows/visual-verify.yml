@@ -27,7 +27,7 @@ jobs:
       - name: Verify All 15 Routes x 9 Viewports, Console Errors & Capture Diagnostic Report
         run: |
           mkdir -p visual-artifacts
-          npx --prefix web vite preview --host 127.0.0.1 --port 4173 &
+          (cd web && npx vite preview --host 127.0.0.1 --port 4173) &
           SERVER_PID=$!
           sleep 3
           node -e "

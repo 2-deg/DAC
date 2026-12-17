@@ -4,8 +4,8 @@ Statuses: `Pending` | `In progress` | `Implemented` | `Functionally verified` | 
 
 | Task ID | Target | Status | Modified Files | Functional Evidence | Visual Evidence | Commit Hash | Remaining Limitations |
 |---|---|---|---|---|---|---|---|
-| **A01** | `MathStatsStudio.tsx` | `Functionally verified` | `web/src/studios/MathStatsStudio.tsx` | 7-lab numbered experiment rail + dynamic formula/takeaway banner + theme-adaptive `var(--accent)` charts; `tsc` & `vite build` pass | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
-| **A02** | `SpreadsheetStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A01** | `MathStatsStudio.tsx` | `Functionally verified` | `web/src/studios/MathStatsStudio.tsx` | 7-lab numbered experiment rail + dynamic formula/takeaway banner + theme-adaptive `var(--accent)` charts; `tsc` & `vite build` pass | Pending headless browser | `3ae58f0` | Headless screenshot blocked (no Chromium) |
+| **A02** | `SpreadsheetStudio.tsx` | `Functionally verified` | `web/src/studios/SpreadsheetStudio.tsx` | Live reactive 4-metric KPI telemetry strip (`Delivered Orders`, `SUMIFS Net Revenue`, `Blended AOV`, `Cancelled Excluded`) updating in real time on cell edits | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
 | **A03** | `SqlLabStudio.tsx` | `Pending` | — | — | — | — | — |
 | **A04** | `PythonStudio.tsx` | `Pending` | — | — | — | — | — |
 | **A05** | `CleaningEdaStudio.tsx` | `Pending` | — | — | — | — | — |

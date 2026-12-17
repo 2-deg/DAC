@@ -47,7 +47,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c21/)) |
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c22/)) |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c23/)) |
-| M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending / Pending / Pending |
+| M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c24/)) |
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending / Pending / Pending |
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Pending / Pending / Pending |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending / Pending / Pending |
@@ -235,6 +235,12 @@ Inspect the authored Python lesson and existing notebook handoff. Build a subjec
 
 C23: fixed CPython execution, exception and output snapshots; alias, shallow and deep-copy identity; illustrative pinned environments. Existing Python studio remains a guided simulation, with no runtime added. Nine browser cells, three clean mobile axe scans and inspected mobile trace. Fixture regeneration verified.
 
-### Next task — C24: NumPy broadcasting and vectorization
+### Completed — C24: NumPy broadcasting and vectorization
 
 Use an authored or workbook-backed numeric matrix to visualize broadcasting, shape errors, masking and axis reductions. Verify fixed results using NumPy without introducing a browser runtime.
+
+C24: genuine NumPy 2.3.5 fixtures from the workbook projection with a labelled pad, broadcast shapes, cell lineage, masks, axes, reshape, views and NaN. Nine browser cells and three clean mobile axe scans after fixing label-in-name mismatches; mobile visual inspected.
+
+### Next task — C25: pandas selection and cleaning
+
+Inspect the authored DataFrame example and choose workbook-backed rows where applicable. Build an inspectable selection and cleaning trace, distinguishing labels from positions and unknown values from zero. Verify bounded results in pandas offline; preserve the studio handoff and original theory.

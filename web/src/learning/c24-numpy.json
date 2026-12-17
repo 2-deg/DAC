@@ -1,0 +1,361 @@
+{
+  "base": [
+    [
+      1080,
+      3040,
+      2025
+    ],
+    [
+      450,
+      1900,
+      0
+    ]
+  ],
+  "variants": [
+    {
+      "name": "Column factors",
+      "shape": [
+        3
+      ],
+      "operand": [
+        100,
+        90,
+        80
+      ],
+      "values": [
+        [
+          108000,
+          273600,
+          162000
+        ],
+        [
+          45000,
+          171000,
+          0
+        ]
+      ],
+      "cols": [
+        153000,
+        444600,
+        162000
+      ],
+      "rows": [
+        543600,
+        216000
+      ],
+      "flat": [
+        [
+          108000,
+          273600
+        ],
+        [
+          162000,
+          45000
+        ],
+        [
+          171000,
+          0
+        ]
+      ],
+      "thresholds": {
+        "0": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "500": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "1000": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "2000": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "3000": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Row factors",
+      "shape": [
+        2,
+        1
+      ],
+      "operand": [
+        [
+          100
+        ],
+        [
+          80
+        ]
+      ],
+      "values": [
+        [
+          108000,
+          304000,
+          202500
+        ],
+        [
+          36000,
+          152000,
+          0
+        ]
+      ],
+      "cols": [
+        144000,
+        456000,
+        202500
+      ],
+      "rows": [
+        614500,
+        188000
+      ],
+      "flat": [
+        [
+          108000,
+          304000
+        ],
+        [
+          202500,
+          36000
+        ],
+        [
+          152000,
+          0
+        ]
+      ],
+      "thresholds": {
+        "0": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "500": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "1000": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "2000": [
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "3000": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Scalar factor",
+      "shape": [],
+      "operand": 90,
+      "values": [
+        [
+          97200,
+          273600,
+          182250
+        ],
+        [
+          40500,
+          171000,
+          0
+        ]
+      ],
+      "cols": [
+        137700,
+        444600,
+        182250
+      ],
+      "rows": [
+        553050,
+        211500
+      ],
+      "flat": [
+        [
+          97200,
+          273600
+        ],
+        [
+          182250,
+          40500
+        ],
+        [
+          171000,
+          0
+        ]
+      ],
+      "thresholds": {
+        "0": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "500": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "1000": [
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "2000": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "3000": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Incompatible shape",
+      "shape": [
+        2
+      ],
+      "operand": [
+        100,
+        80
+      ],
+      "error": "ValueError"
+    }
+  ],
+  "sliceView": [
+    999,
+    3040,
+    2025
+  ],
+  "sliceCopy": [
+    1080,
+    3040,
+    2025
+  ],
+  "mean": "nan",
+  "nanmean": 15.0
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "broadcast": true,
+    "shapeError": true,
+    "axes": true,
+    "reshape": true,
+    "mask": true,
+    "copy": true,
+    "axe": "not run"
+  }
+]

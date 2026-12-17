@@ -25,7 +25,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | Lesson | Subject | Implementation / tests / render |
 |---|---|---|
 | M01-C01-L01 | Data Types, Measurement Scales & Representation | Implemented / Tested / Rendered ([evidence](V3_1_C01_MIGRATION.md)) |
-| M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Pending / Pending / Pending |
+| M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c02/)) |
 | M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Pending / Pending / Pending |
 | M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Pending / Pending / Pending |
 | M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Pending / Pending / Pending |
@@ -109,6 +109,12 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 
 Inspect the full C01 lesson and its Foundation, scales inspector and measurement decision tree interactions. Reuse the V3 reader shell, with a subject-specific instrument: classify fields, compare permissible operations, show Celsius/Kelvin conversion and expose distributions hidden by an identical mean. Keep the original theory and original interactive controls available. The authored 45-minute estimate agrees with its index.
 
-### Next task — C02: lifecycle, sampling and quality
+### Completed — C02: lifecycle, sampling and quality
 
 C02’s existing Foundation exhibit distinguishes target, frame and analyzed rows. Build a sampling scene that keeps coverage and nonresponse distinct, ties the 60/40 NPS calculation to the original worked example, and gives learners an inspectable lifecycle and quality audit. Retain the original 11 sections, diagram and solutions; label any simulated data explicitly.
+
+C02 preserves all 11 sections and original diagram and extends the existing target/frame/sample interaction. Browser evidence covers nine width/theme combinations, keyboard interaction, +18 population NPS, lifecycle and quality checks, with zero axe violations in three expanded mobile scans. The mobile exhibit was visually inspected.
+
+### Next task — C03: denominator traps
+
+Compare one vote per order and per city with visible counts, then isolate changes of units/base in percentage points, margin versus markup, and equal-distance speeds. Keep the canonical lesson; add a clarification that weighted and unweighted means can also coincide by cancellation for three or more groups.

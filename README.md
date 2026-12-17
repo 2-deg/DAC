@@ -12,7 +12,7 @@
 
 ## V3.1 — Visual learning experience
 
-The C17 foundation is approved. The [C17 visual-learning reference](docs/V3_1_C17_REFERENCE.md) is in place. The [C01 migration](docs/V3_1_C01_MIGRATION.md) is verified. The next task is **C02: data lifecycle, sampling frames and quality**. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
+The C17 foundation is approved. The [C17 visual-learning reference](docs/V3_1_C17_REFERENCE.md) is in place. The [C01 migration](docs/V3_1_C01_MIGRATION.md) is verified. C02’s sampling and quality audit is verified. The next task is **C03: denominator traps**. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
 
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map

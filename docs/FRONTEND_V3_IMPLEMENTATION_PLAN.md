@@ -1,12 +1,14 @@
 # V3 implementation plan — Signal Field
 
+**Historical plan.** The C17 approval is complete. The [V3.1 queue](V3_1_IMPLEMENTATION_PLAN.md) governs automatic execution; there are no per-lesson approval stops.
+
 Baseline: `40f9415`; homepage direction approved. This plan supersedes earlier visual rollout plans, not their functional, accessibility, educational, security or performance gates.
 
 | Phase | Scope | Gate |
 |---|---|---|
 | 1 | Signal Field design system: typography, semantic theme tokens, reusable controls, focus and readable data surfaces | Verify shared shell and representative routes in all themes |
-| 2 | C17 lesson prototype and normalization exhibit; no structural migration of other lessons | Render and inspect desktop and mobile; stop for explicit approval |
-| 3 | All 60 lessons; review each exhibit and improve the teaching mechanism, including SQL execution order | After C17 approval; individual evidence per lesson |
+| 2 | C17 lesson prototype and normalization exhibit; no structural migration of other lessons | Render and inspect desktop and mobile; completed and approved |
+| 3 | All 60 lessons; review each exhibit and improve the teaching mechanism, including SQL execution order | Under the V3.1 queue; individual evidence per lesson |
 | 4 | Six subject-specific studios | Preserve and exercise each engine |
 | 5 | Curriculum, workplace, assessments, portfolio, dashboard, stories, reference, and search | Distinct layouts and realistic workflow checks |
 | 6 | Homepage constellation, artwork and scene transitions | Compare renders with approved baseline |
@@ -22,6 +24,6 @@ Replace inherited appearance tokens with cool white, midnight, and warm low-glar
 
 ## Current task — Phase 2: C17 only
 
-Build a compact, responsive reader for `M04-C17-L17`. Keep authored sections, alias links and section anchors intact. Put the interactive exhibit early; use actual flat/related tables and a controlled write to demonstrate update anomalies and join-time propagation. Retain reading tools, learner progress and the SQLite lab handoff. No lesson rollout or SQL execution-order exhibit rewrite in this phase. Render and review C17, then stop for approval.
+Build a compact, responsive reader for `M04-C17-L17`. Keep authored sections, alias links and section anchors intact. Put the interactive exhibit early; use actual flat/related tables and a controlled write to demonstrate update anomalies and join-time propagation. Retain reading tools, learner progress and the SQLite lab handoff. No lesson rollout or SQL execution-order exhibit rewrite in this phase. C17 was rendered, reviewed and approved.
 
-**Phase 2 checkpoint:** [C17 visual and functional review](V3_C17_REVIEW.md), including before/after screenshots, the three theme states, focus mode and a fresh performance smoke sample. Awaiting human visual approval. No Phase 3–7 work started.
+**Phase 2 checkpoint:** [C17 visual and functional review](V3_C17_REVIEW.md), including before/after screenshots, the three theme states, focus mode and a fresh performance smoke sample. The approval was granted; subsequent work is tracked in the V3.1 queue.

@@ -49,11 +49,11 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M09-C43-L43 | Retail, Operations & Supply Chain Analytics: Inventory & Demand | Reveal stockout censoring | BusinessExhibits.tsx · [mobile](visual-v2/implementation/C43-390.jpg) · [desktop](visual-v2/implementation/C43-1440.jpg) · Chromium control exercised |
 | M09-C44-L44 | Finance, Healthcare, HR & Public-Sector Analytics (India & Global) | Align lending vintages by observation age | BusinessExhibits.tsx · [mobile](visual-v2/implementation/C44-390.jpg) · [desktop](visual-v2/implementation/C44-1440.jpg) · Chromium control exercised |
 | M09-C45-L45 | Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices | Compare competing churn definitions | BusinessExhibits.tsx · [mobile](visual-v2/implementation/C45-390.jpg) · [desktop](visual-v2/implementation/C45-1440.jpg) · Chromium control exercised |
-| M10-C46-L46 | Linear & Logistic Regression for Analysts: Diagnostics & Inference | Pending individualized treatment | Not yet verified |
-| M10-C47-L47 | Time-Series Decomposition, Seasonality & Practical Forecasting | Pending individualized treatment | Not yet verified |
-| M10-C48-L48 | Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection | Pending individualized treatment | Not yet verified |
-| M10-C49-L49 | A/B Testing at Scale: Power, SRM, Peeking & CUPED | Pending individualized treatment | Not yet verified |
-| M10-C50-L50 | Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation | Pending individualized treatment | Not yet verified |
+| M10-C46-L46 | Linear & Logistic Regression for Analysts: Diagnostics & Inference | Inspect a fitted ETA along the regression line | ModelExhibits.tsx · [mobile](visual-v2/implementation/C46-390.jpg) · [desktop](visual-v2/implementation/C46-1440.jpg) · Chromium control exercised |
+| M10-C47-L47 | Time-Series Decomposition, Seasonality & Practical Forecasting | Recompute MAPE and WAPE from the stated arrays | ModelExhibits.tsx · [mobile](visual-v2/implementation/C47-390.jpg) · [desktop](visual-v2/implementation/C47-1440.jpg) · Chromium control exercised |
+| M10-C48-L48 | Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection | Compare distances before and after scaling | ModelExhibits.tsx · [mobile](visual-v2/implementation/C48-390.jpg) · [desktop](visual-v2/implementation/C48-1440.jpg) · Chromium control exercised |
+| M10-C49-L49 | A/B Testing at Scale: Power, SRM, Peeking & CUPED | Check exposure imbalance before interpreting lift | ModelExhibits.tsx · [mobile](visual-v2/implementation/C49-390.jpg) · [desktop](visual-v2/implementation/C49-1440.jpg) · Chromium control exercised |
+| M10-C50-L50 | Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation | Compare pre/post rise with difference-in-differences | ModelExhibits.tsx · [mobile](visual-v2/implementation/C50-390.jpg) · [desktop](visual-v2/implementation/C50-1440.jpg) · Chromium control exercised |
 | M11-C51-L51 | Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts | Pending individualized treatment | Not yet verified |
 | M11-C52-L52 | ETL vs ELT, Warehouses, Data Lakes & Lakehouses | Pending individualized treatment | Not yet verified |
 | M11-C53-L53 | Pipelines, Orchestration & dbt Transformation Concepts | Pending individualized treatment | Not yet verified |

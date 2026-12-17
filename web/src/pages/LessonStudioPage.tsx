@@ -352,6 +352,13 @@ export const LessonStudioPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {meta && (
+              <span className="hidden md:inline-block text-[11px] font-mono-code text-[var(--text-muted)] mr-1">
+                {scrollPct >= 95
+                  ? 'Done reading'
+                  : `~${Math.max(1, Math.round(meta.estimated_minutes * (1 - scrollPct / 100)))} min left`}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => {

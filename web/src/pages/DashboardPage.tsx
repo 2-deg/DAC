@@ -4,6 +4,7 @@ import { ArrowRight, Bookmark, Download, RotateCcw, Upload } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import curriculum from '../data/curriculum.json'
 import { useProgress } from '../context/ProgressContext'
+import { ConceptFlashcardStrip } from '../components/ConceptFlashcardStrip'
 
 export const DashboardPage: React.FC = () => {
   const { state, exportProgress, importProgress, resetProgress } = useProgress()
@@ -184,6 +185,8 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      <ConceptFlashcardStrip />
     </div>
   )
 }

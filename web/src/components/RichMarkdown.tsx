@@ -83,7 +83,7 @@ const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => 
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className="p-3.5 overflow-x-auto font-mono-code text-[13px] leading-relaxed">
+      <pre tabIndex={0} aria-label="Scrollable code sample" className="p-3.5 overflow-x-auto font-mono-code text-[13px] leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>

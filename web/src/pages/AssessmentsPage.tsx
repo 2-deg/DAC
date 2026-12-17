@@ -150,7 +150,7 @@ export const AssessmentsPage: React.FC = () => {
                       {q.difficulty}
                     </span>
                   </div>
-                  <h3 className="challenge-prompt">{q.prompt}</h3>
+                  <h2 className="challenge-prompt">{q.prompt}</h2>
 
                   <div className="challenge-options">
                     {Object.entries(q.options).map(([key, label]) => {

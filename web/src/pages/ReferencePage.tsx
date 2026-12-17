@@ -163,7 +163,7 @@ export const ReferencePage: React.FC = () => {
                     <span className="font-mono-code text-xs font-semibold text-[var(--accent)]">{d.dataset_id}</span>
                     <span className="text-xs text-[var(--text-muted)]">{d.row_count} rows</span>
                   </div>
-                  <h3 className="font-semibold text-[var(--text-primary)]">{d.name}</h3>
+                  <h2 className="archive-record-title">{d.name}</h2>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{d.missingness_summary}</p>
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     <strong>Known biases:</strong> {d.known_biases}
@@ -207,7 +207,7 @@ export const ReferencePage: React.FC = () => {
                 </span>
                 {lab.lesson_id && <span className="font-mono-code text-xs text-[var(--text-muted)]">{lab.lesson_id}</span>}
               </div>
-              <h3 className="font-semibold text-[var(--text-primary)]">{lab.title}</h3>
+              <h2 className="font-semibold text-[var(--text-primary)]">{lab.title}</h2>
               {lab.learning_objective && (
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{lab.learning_objective}</p>
               )}

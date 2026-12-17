@@ -1,0 +1,58 @@
+[
+  {
+    "order": "BP-1001",
+    "date": "2026-10-01",
+    "city": "Mumbai",
+    "status": "Delivered",
+    "netPaise": 108000
+  },
+  {
+    "order": "BP-1002",
+    "date": "2026-10-02",
+    "city": "Bengaluru",
+    "status": "Delivered",
+    "netPaise": 45000
+  },
+  {
+    "order": "BP-1003",
+    "date": "2026-10-03",
+    "city": "Mumbai",
+    "status": "Delivered",
+    "netPaise": 304000
+  },
+  {
+    "order": "BP-1004",
+    "date": "2026-10-04",
+    "city": "Delhi-NCR",
+    "status": "Cancelled",
+    "netPaise": 0
+  },
+  {
+    "order": "BP-1005",
+    "date": "2026-10-05",
+    "city": "Bengaluru",
+    "status": "Delivered",
+    "netPaise": 190000
+  },
+  {
+    "order": "BP-1006",
+    "date": "2026-10-06",
+    "city": "Mumbai",
+    "status": "Delivered",
+    "netPaise": 202500
+  },
+  {
+    "order": "BP-1007",
+    "date": "2026-10-07",
+    "city": "Pune",
+    "status": "Delivered",
+    "netPaise": 160000
+  },
+  {
+    "order": "BP-1008",
+    "date": "2026-10-08",
+    "city": "Delhi-NCR",
+    "status": "Delivered",
+    "netPaise": 76000
+  }
+]

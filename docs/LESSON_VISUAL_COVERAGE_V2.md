@@ -20,12 +20,12 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Follow an exact SKU match or a not-found result | WorkbookExhibits.tsx · [mobile](visual-v2/implementation/C14-390.jpg) · [desktop](visual-v2/implementation/C14-1440.jpg) · Chromium control exercised |
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Change the threshold and inspect the sorted spill | WorkbookExhibits.tsx · [mobile](visual-v2/implementation/C15-390.jpg) · [desktop](visual-v2/implementation/C15-1440.jpg) · Chromium control exercised |
 | M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Compare wide and city-month layouts while preserving totals | WorkbookExhibits.tsx · [mobile](visual-v2/implementation/C16-390.jpg) · [desktop](visual-v2/implementation/C16-1440.jpg) · Chromium control exercised |
-| M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Pending individualized treatment | Not yet verified |
-| M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Pending individualized treatment | Not yet verified |
-| M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending individualized treatment | Not yet verified |
-| M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending individualized treatment | Not yet verified |
-| M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending individualized treatment | Not yet verified |
-| M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending individualized treatment | Not yet verified |
+| M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Compare duplicated city values with a keyed customer record | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C17-390.jpg) · [desktop](visual-v2/implementation/C17-1440.jpg) · Chromium control exercised |
+| M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Include NULL explicitly and count resulting orders | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C18-390.jpg) · [desktop](visual-v2/implementation/C18-1440.jpg) · Chromium control exercised |
+| M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Move the joined-table filter between ON and WHERE | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C19-390.jpg) · [desktop](visual-v2/implementation/C19-1440.jpg) · Chromium control exercised |
+| M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Reveal recursive traversal one frontier at a time | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C20-390.jpg) · [desktop](visual-v2/implementation/C20-1440.jpg) · Chromium control exercised |
+| M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Compare grouping with cumulative and lag values on preserved order rows | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C21-390.jpg) · [desktop](visual-v2/implementation/C21-1440.jpg) · Chromium control exercised |
+| M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Compare cohort retention with fixed original denominator | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C22-390.jpg) · [desktop](visual-v2/implementation/C22-1440.jpg) · Chromium control exercised |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending individualized treatment | Not yet verified |
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending individualized treatment | Not yet verified |
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending individualized treatment | Not yet verified |

@@ -1,3 +1,4 @@
+import { RelationalExhibits } from '../lesson-visuals/RelationalExhibits'
 import { WorkbookExhibits } from '../lesson-visuals/WorkbookExhibits'
 import { InferenceExhibits } from '../lesson-visuals/InferenceExhibits'
 import { Foundation } from '../lesson-visuals/Foundation'
@@ -583,6 +584,8 @@ export const LessonStudioPage: React.FC = () => {
         {lesson.module_id === 'M02' && <InferenceExhibits key={lesson.lesson_id} chapter={idx + 1} />}
 
         {lesson.module_id === 'M03' && <WorkbookExhibits key={lesson.lesson_id} chapter={idx + 1} />}
+
+        {lesson.module_id === 'M04' && <RelationalExhibits key={lesson.lesson_id} chapter={idx + 1} />}
 
         {/* Personal Notes Drawer */}
         {notesOpen && (

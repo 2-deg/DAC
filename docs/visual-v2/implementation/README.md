@@ -25,3 +25,7 @@ The lesson foundation affects all lesson routes; it does not claim individually 
 Visual inspection caught an existing field-name mismatch in the cleaning lab: previews use `order_value`, which the mean, median and high-value filter previously skipped. The lab now reads that field and uses the midpoint of the two middle values for an even-sized median. These are mixed interaction smoke tests, not comprehensive feature verification.
 
 Phase 7 checkpoint: the BazaarPulse case desk was rendered at [390 px](workplace-390.jpg) and [1440 px](workplace-1440.jpg); Chromium exercised ticket selection, resolution, and persistence after reload. The other application routes and individualized story treatments are not complete. The 60-lesson integrity suite does not replace the required per-lesson visual review, and the nine-width, three-theme release verification remains pending.
+
+### Individual lesson exhibits
+
+The [lesson coverage matrix](../../LESSON_VISUAL_COVERAGE_V2.md) links 390 px and 1440 px Chromium captures for each of C01–C22. Tests opened canonical lesson routes, changed a control in each exhibit, checked that its output changed, and checked document width. Representative screenshots were inspected for model readability and compact reflow. C23–C60 are explicitly pending; application-page and full release verification have not been substituted by these focused tests.

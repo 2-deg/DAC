@@ -1,32 +1,14 @@
-# React + TypeScript + Vite
+# Data Analytics Universe — Web Application (`web/`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite + Tailwind CSS v4 single-page application for Data Analytics Universe.
 
-Currently, two official plugins are available:
+## Key Commands
+- `npm run dev` — Start local Vite dev server
+- `npm run build` — Type-check (`tsc -b`) and build production bundle to `web/dist/`
+- `npm run verify` (from repo root) — Run TypeScript check + 60-lesson AST/math/table regression suite
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Architecture
+- `src/pages/` — 10 primary routes (`LandingPage`, `CurriculumPage`, `LessonStudioPage`, `StudiosPage`, `WorkplacePage`, `StoriesPage`, `AssessmentsPage`, `PortfolioPage`, `DashboardPage`, `ReferencePage`)
+- `src/components/` — Global shell (`Navbar`, `MobileBottomNav`), AST Markdown engine (`RichMarkdown`), interactive visual concept explorers, Mermaid diagrams, and flashcards
+- `src/studios/` — 6 specialized interactive analytics studios
+- `src/index.css` — Fanout/Linear-inspired Dark, Light, and Sepia design tokens

@@ -21,8 +21,9 @@ jobs:
           npm --prefix web run build
       - name: Install Playwright Chromium
         run: npx --yes playwright install chromium
-      - name: Verify Routes & Zero Horizontal Overflow (320px - 1920px)
+      - name: Verify All Routes, 6 Studios, 9 Viewports, Console Errors & Capture Screenshots
         run: |
+          mkdir -p visual-artifacts
           npx --prefix web vite preview --host 127.0.0.1 --port 4173 &
           SERVER_PID=$!
           sleep 3
@@ -30,19 +31,42 @@ jobs:
             const { chromium } = require('playwright');
             (async () => {
               const browser = await chromium.launch();
-              const routes = ['/', '/curriculum', '/lesson/L01_C01', '/studios', '/workplace', '/assessments', '/portfolio', '/dashboard', '/stories', '/reference'];
-              const widths = [320, 375, 768, 1024, 1440, 1920];
+              const routes = [
+                '/', '/curriculum', '/lesson/L01_C01',
+                '/studios?tab=math-stats', '/studios?tab=spreadsheet', '/studios?tab=sql',
+                '/studios?tab=python', '/studios?tab=cleaning-eda', '/studios?tab=viz-bi',
+                '/workplace', '/assessments', '/portfolio', '/dashboard', '/stories', '/reference'
+              ];
+              const widths = [320, 360, 375, 390, 412, 768, 1024, 1440, 1920];
+              const errors = [];
               for (const width of widths) {
                 const page = await browser.newPage({ viewport: { width, height: 900 } });
+                page.on('console', (msg) => { if (msg.type() === 'error') errors.push(width + 'px console: ' + msg.text()); });
+                page.on('pageerror', (err) => errors.push(width + 'px pageerror: ' + err.message));
                 for (const route of routes) {
                   await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'networkidle' });
                   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
-                  if (overflow) throw new Error('Horizontal overflow on ' + route + ' at ' + width + 'px');
+                  if (overflow) errors.push('Overflow on ' + route + ' at ' + width + 'px');
+                  if (width === 375 || width === 1440) {
+                    const slug = (route === '/' ? 'home' : route.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, ''));
+                    await page.screenshot({ path: 'visual-artifacts/' + slug + '_' + width + 'px.png', fullPage: false });
+                  }
                 }
                 await page.close();
               }
               await browser.close();
-              console.log('ALL ROUTES & VIEWPORTS VERIFIED: 0 OVERFLOWS');
+              if (errors.length) {
+                console.error('VISUAL CHECK ERRORS:\n' + errors.join('\n'));
+                process.exit(1);
+              }
+              console.log('ALL 15 ROUTES x 9 VIEWPORTS VERIFIED: 0 OVERFLOWS, 0 CONSOLE ERRORS');
             })().catch(e => { console.error(e); process.exit(1); });
           "
           kill $SERVER_PID || true
+      - name: Upload Visual Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-verification-screenshots
+          path: visual-artifacts/
+          retention-days: 14

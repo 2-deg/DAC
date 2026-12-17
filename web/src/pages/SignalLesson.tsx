@@ -59,13 +59,16 @@ const AuthoredSections = memo(function AuthoredSections({ lesson, design }: { le
     const name = label(design,heading,i)
     // The canonical title and metadata are already presented by the reader.
     const prose = i===0 ? body.replace(/^# .*\r?\n/m,'').replace(/^\s*- \*\*Level:\*\*.*$/m,'').replace(/^\s*- \*\*Learning Outcomes:\*\*.*$/m,'').replace(/^ {2}(?=\d+\. )/gm,'').trim() : body
+    const isPractice = /practice questions/i.test(heading)
+    const isRevision = /revision summary/i.test(heading)
+    const isWorked = /worked examples?/i.test(heading)
     const solutionLine = /^\s*- \*\*Solution:\*\*/
-    const questions = i===9 ? prose.split('\n').filter(line=>!solutionLine.test(line)).map(line=>line.replace(/^(\d+\. )\*\*Q\d+:\*\*\s*/, '$1')).join('\n') : prose
-    const solutions = i===9 ? prose.split('\n').filter(line=>solutionLine.test(line)).map((line,n)=>line.replace(solutionLine,`**Q${n+1} solution:**`)).join('\n\n') : undefined
+    const questions = isPractice ? prose.split('\n').filter(line=>!solutionLine.test(line)).map(line=>line.replace(/^(\d+\. )\*\*Q\d+:\*\*\s*/, '$1')).join('\n') : prose
+    const solutions = isPractice ? prose.split('\n').filter(line=>solutionLine.test(line)).map((line,n)=>line.replace(solutionLine,`**Q${n+1} solution:**`)).join('\n\n') : undefined
     return <section className="reader-section" id={`sec-${i}`} key={heading} tabIndex={-1}>
       <span className="reader-section-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
       <div className="reader-section-body">
-        {i===4 ? <WorkedExampleCard heading={name} body={prose}/> : i===9 ? <PracticeChallengeCard heading={name} body={questions} solutions={solutions}/> : i===10 ? <RevisionSummaryCard heading={name} body={prose}/> : <><h2>{name}</h2>{design.replaceBody?.(i,prose) ?? <RichMarkdown content={prose}/>}</>}
+        {isWorked ? <WorkedExampleCard heading={name} body={prose}/> : isPractice ? <PracticeChallengeCard heading={name} body={questions} solutions={solutions}/> : isRevision ? <RevisionSummaryCard heading={name} body={prose}/> : <><h2>{name}</h2>{design.replaceBody?.(i,prose) ?? <RichMarkdown content={prose}/>}</>}
         {design.afterSection?.(i)}
       </div>
     </section>

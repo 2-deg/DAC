@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "cohort": true,
+    "orderedFunnel": true,
+    "physicalPlan": true,
+    "solutions": true,
+    "axe": "not run"
+  }
+]

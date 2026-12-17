@@ -45,7 +45,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c19/)) |
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c20/)) |
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c21/)) |
-| M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending / Pending / Pending |
+| M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c22/)) |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending / Pending / Pending |
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending / Pending / Pending |
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending / Pending / Pending |
@@ -223,6 +223,12 @@ Use shipped delivered orders and item revenue to trace partitions, running total
 
 C21: SQLite-verified ledger frames, rank variants and peer demonstrations. Nine browser cells, three clean mobile axe scans and mobile visual inspection.
 
-### Next task — C22: cohorts, funnels and physical plans
+### Completed — C22: cohorts, funnels and physical plans
 
 Use authored cohort/funnel queries and the shipped SQLite index, contrast descriptive reach with ordered funnel conversion, then run M04 regression including database bytes and SQL lab execution.
+
+C22: actual cohorts, session-ordered funnel, and captured SQLite index plan comparisons. Nine viewport/theme cells and three clean mobile axe scans; inspected mobile rendering. The reader now selects practice/revision components by authored headings so C22’s ten sections retain solution reveal. M04 regression passed 36 browser reader cells, all C17–C22 fixture checks, byte-identical SQLite download, and SQL-WASM order count 8. Production build and 60-lesson content checks passed.
+
+### Next task — C23: Python data structures and analytical primitives
+
+Inspect the authored Python lesson and existing notebook handoff. Build a subject-specific view of data structure behavior and its workplace tradeoffs, with the original examples and solutions retained. Start the M05 module queue.

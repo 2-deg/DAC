@@ -26,11 +26,11 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Reveal recursive traversal one frontier at a time | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C20-390.jpg) · [desktop](visual-v2/implementation/C20-1440.jpg) · Chromium control exercised |
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Compare grouping with cumulative and lag values on preserved order rows | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C21-390.jpg) · [desktop](visual-v2/implementation/C21-1440.jpg) · Chromium control exercised |
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Compare cohort retention with fixed original denominator | RelationalExhibits.tsx · [mobile](visual-v2/implementation/C22-390.jpg) · [desktop](visual-v2/implementation/C22-1440.jpg) · Chromium control exercised |
-| M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending individualized treatment | Not yet verified |
-| M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending individualized treatment | Not yet verified |
-| M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending individualized treatment | Not yet verified |
-| M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Pending individualized treatment | Not yet verified |
-| M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending individualized treatment | Not yet verified |
+| M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Parse or quarantine malformed logs | PythonExhibits.tsx · [mobile](visual-v2/implementation/C23-390.jpg) · [desktop](visual-v2/implementation/C23-1440.jpg) · Chromium control exercised |
+| M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Linewise array calculation | PythonExhibits.tsx · [mobile](visual-v2/implementation/C24-390.jpg) · [desktop](visual-v2/implementation/C24-1440.jpg) · Chromium control exercised |
+| M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Trace an explicit filtered copy | PythonExhibits.tsx · [mobile](visual-v2/implementation/C25-390.jpg) · [desktop](visual-v2/implementation/C25-1440.jpg) · Chromium control exercised |
+| M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Duplicate-key merge validation | PythonExhibits.tsx · [mobile](visual-v2/implementation/C26-390.jpg) · [desktop](visual-v2/implementation/C26-1440.jpg) · Chromium control exercised |
+| M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Compare full materialization with scan pushdown | PythonExhibits.tsx · [mobile](visual-v2/implementation/C27-390.jpg) · [desktop](visual-v2/implementation/C27-1440.jpg) · Chromium control exercised |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending individualized treatment | Not yet verified |
 | M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending individualized treatment | Not yet verified |
 | M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending individualized treatment | Not yet verified |

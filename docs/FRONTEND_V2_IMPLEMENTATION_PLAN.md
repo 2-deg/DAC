@@ -1,6 +1,6 @@
 # V2 implementation checkpoint
 
-Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; waiting for visual approval before Phase 3. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
+Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell and design system underway. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
 
 | Phase | Exit evidence |
 |---|---|
@@ -17,7 +17,7 @@ Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three 
 
 ## Exact continuation checkpoint
 
-Preview selector: `/concept`; independent prototypes: `/concept/a`, `/concept/b`, `/concept/c`. Unified direction: `/concept/unified`, with one synthetic checkout investigation and shared state across Discovery (Atlas), Understanding (Ledger), and Experimentation (Workbench). See the [captured visual review](visual-v2/README.md). Wait for visual approval before changing `/` or redesigning internal routes. After approval, extend Atlas to discovery and knowledge navigation, Ledger to lesson/case reasoning, and Workbench to subject-specific studio and workplace compositions.
+Preview selector: `/concept`; independent prototypes: `/concept/a`, `/concept/b`, `/concept/c`. Unified direction: `/concept/unified`, with one synthetic checkout investigation and shared state across Discovery (Atlas), Understanding (Ledger), and Experimentation (Workbench). See the [captured visual review](visual-v2/README.md). User approved the unified direction for implementation. After approval, extend Atlas to discovery and knowledge navigation, Ledger to lesson/case reasoning, and Workbench to subject-specific studio and workplace compositions.
 
 Fanout text extraction showed a short proposition before pathway selection; no rendered Fanout inspection. Codrops' public index provided editorial typography and interaction case-study context through its article summaries and thumbnail descriptions, not a rendered-site comparison. Neither reference is a dependency. Own desktop/mobile renders, baseline comparison and interaction review remain mandatory.
 

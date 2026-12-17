@@ -7,7 +7,7 @@ Baseline: `baac13d` and `82ee2c8`. Signal Field and the compact C17 reader are a
 | Phase | Task | Status |
 |---|---|---|
 | 1 | Composable learning scene primitives: SVG/illustration, accessible tables, step sequencing and motion; no mandatory presentation template | Implemented; exercised during C17 integration |
-| 2 | Complete C17: generated schema map, verified SQL stages, normal forms and grain, anomalies, transactional snapshots and analytical schemas, original workplace story, metadata and heading cleanup | In progress |
+| 2 | Complete C17: generated schema map, verified SQL stages, normal forms and grain, anomalies, transactional snapshots and analytical schemas, original workplace story, metadata and heading cleanup | Implemented / Tested / Rendered |
 | 3 | Individually migrate the remaining lessons in curriculum order; audit each visual explanation and its correctness | Queued |
 | 4 | Specialized environments for all six studios, preserving engine interactions | Queued |
 | 5 | Internal applications and global navigation/search | Queued |
@@ -40,7 +40,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Pending / Pending / Pending |
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Pending / Pending / Pending |
 | M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Pending / Pending / Pending |
-| M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Pending / Pending / Pending |
+| M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
 | M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Pending / Pending / Pending |
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending / Pending / Pending |
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending / Pending / Pending |
@@ -104,3 +104,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | /reference | References and datasets | Pending / Pending / Pending |
 | Global shell | Search and navigation | Pending / Pending / Pending |
 | / | Signal Field refinement | Pending / Pending / Pending |
+
+### Next task — C01: measurement scales and representation
+
+Inspect the full C01 lesson and its Foundation, scales inspector and measurement decision tree interactions. Reuse the V3 reader shell, with a subject-specific instrument: classify fields, compare permissible operations, show Celsius/Kelvin conversion and expose distributions hidden by an identical mean. Keep the original theory and original interactive controls available. The authored 45-minute estimate agrees with its index.

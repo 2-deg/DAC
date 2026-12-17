@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, FlaskConical, List, Maximize2, Minimize2, SlidersHorizontal } from 'lucide-react'
 import type { LessonRecord } from './LessonStudioPage'
@@ -7,12 +7,25 @@ import { useProgress } from '../context/ProgressContext'
 import { RichMarkdown } from '../components/RichMarkdown'
 import { extractCitedSources } from '../components/CitationBadge'
 import { PracticeChallengeCard, RevisionSummaryCard, WorkedExampleCard } from '../components/LessonBlocks'
-import { ModuleInteractiveExplorer } from '../components/VisualConceptExplorers'
 import { QuickKnowledgeCheck } from '../components/QuickKnowledgeCheck'
 import { NormalizationField } from '../lesson-visuals/NormalizationField'
+import '../learning/c17-learning.css'
 import './signal-lesson.css'
 
-const sectionNames = ['Learning outcomes','The update anomaly','Give each fact a home','Keys & normal forms','Worked example','When to normalize','Common mistakes','Analogy & its limits','Entity relationship diagram','Practice & solutions','Revision & references']
+const SchemaExplorer = lazy(()=>import('../learning/C17Schema').then(module=>({default:module.RelationshipExplorer})))
+const SqlTrace = lazy(()=>import('../learning/C17Schema').then(module=>({default:module.SqlExecutionTrace})))
+const WorkplaceScene = lazy(()=>import('../learning/C17ConceptScenes').then(module=>({default:module.WorkplaceScene})))
+const NormalFormsField = lazy(()=>import('../learning/C17ConceptScenes').then(module=>({default:module.NormalFormsField})))
+const GrainAndSnapshot = lazy(()=>import('../learning/C17ConceptScenes').then(module=>({default:module.GrainAndSnapshot})))
+
+function SceneDisclosure({ label, children }: {label:string;children:React.ReactNode}) {
+  const [visited,setVisited] = useState(false)
+  return <details className="reader-disclosure" onToggle={event=>{if(event.currentTarget.open)setVisited(true)}}><summary>{label} <ChevronDown aria-hidden="true"/></summary>
+    {visited&&<Suspense fallback={<p role="status">Loading visual explanation…</p>}>{children}</Suspense>}
+  </details>
+}
+
+const sectionNames = ['Learning outcomes','The update anomaly','Give each fact a home','Keys & normal forms','Worked example','When to normalize','Common mistakes','Analogy & its limits','Relationship explorer','Practice & solutions','Revision & references']
 const label = (heading: string, i: number) => sectionNames[i] ?? heading.replace(/^\d+\.\s*/, '')
 const sectionItems = (lesson: LessonRecord) => lesson.sections.map((section,i)=><li key={section.heading}><a href={`#sec-${i}`}><span>{String(i+1).padStart(2,'0')}</span>{label(section.heading,i)}</a></li>)
 
@@ -40,15 +53,18 @@ const AuthoredSections = memo(function AuthoredSections({ lesson }: { lesson: Le
   return lesson.sections.map(({heading,body},i)=>{
     const name = label(heading,i)
     // The canonical title and metadata are already presented by the reader.
-    const prose = i===0 ? body.replace(/^# .*\r?\n/m,'').replace(/^\s*- \*\*Level:\*\*.*$/m,'').trim() : body
+    const prose = i===0 ? body.replace(/^# .*\r?\n/m,'').replace(/^\s*- \*\*Level:\*\*.*$/m,'').replace(/^\s*- \*\*Learning Outcomes:\*\*.*$/m,'').replace(/^ {2}(?=\d+\. )/gm,'').trim() : body
     const solutionLine = /^\s*- \*\*Solution:\*\*/
-    const questions = i===9 ? prose.split('\n').filter(line=>!solutionLine.test(line)).join('\n') : prose
+    const questions = i===9 ? prose.split('\n').filter(line=>!solutionLine.test(line)).map(line=>line.replace(/^(\d+\. )\*\*Q\d+:\*\*\s*/, '$1')).join('\n') : prose
     const solutions = i===9 ? prose.split('\n').filter(line=>solutionLine.test(line)).map((line,n)=>line.replace(solutionLine,`**Q${n+1} solution:**`)).join('\n\n') : undefined
     return <section className="reader-section" id={`sec-${i}`} key={heading} tabIndex={-1}>
       <span className="reader-section-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
       <div className="reader-section-body">
-        {i===4 ? <WorkedExampleCard heading={name} body={prose}/> : i===9 ? <PracticeChallengeCard heading={name} body={questions} solutions={solutions}/> : i===10 ? <RevisionSummaryCard heading={name} body={prose}/> : <><h2>{name}</h2><RichMarkdown content={prose}/></>}
-        {i===1 && <details className="reader-disclosure"><summary>SQL execution-order explorer <ChevronDown aria-hidden="true"/></summary><ModuleInteractiveExplorer moduleId={lesson.module_id} lessonId={lesson.lesson_id}/></details>}
+        {i===4 ? <WorkedExampleCard heading={name} body={prose}/> : i===9 ? <PracticeChallengeCard heading={name} body={questions} solutions={solutions}/> : i===10 ? <RevisionSummaryCard heading={name} body={prose}/> : <><h2>{name}</h2>{i===8 ? <><SceneDisclosure label="Explore the actual database tables"><SchemaExplorer/></SceneDisclosure><SceneDisclosure label="Original authored ER diagram and description"><RichMarkdown content={prose}/></SceneDisclosure></> : <RichMarkdown content={prose}/>}</>}
+        {i===1 && <SceneDisclosure label="Open the illustrated BazaarPulse case"><WorkplaceScene/></SceneDisclosure>}
+        {i===3 && <SceneDisclosure label="Transform a table through 1NF, 2NF and 3NF"><NormalFormsField/></SceneDisclosure>}
+        {i===5 && <SceneDisclosure label="Compare workloads and test a price change"><GrainAndSnapshot/></SceneDisclosure>}
+        {i===8 && <SceneDisclosure label="Trace SQL execution through real rows"><SqlTrace/></SceneDisclosure>}
       </div>
     </section>
   })

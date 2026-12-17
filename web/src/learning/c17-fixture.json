@@ -1,0 +1,451 @@
+{
+  "databaseSha256": "5f8e8eec5f270a3465da7c92151fa47efb0cc83aea0dbff8e9b31823648f126f",
+  "tables": [
+    {
+      "name": "customers",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "full_name",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "signup_date",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "referral_code",
+          "type": "TEXT",
+          "required": false,
+          "pk": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "name": "orders",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "order_date",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "coupon_code",
+          "type": "TEXT",
+          "required": false,
+          "pk": 0
+        }
+      ],
+      "links": [
+        {
+          "field": "customer_id",
+          "target": "customers",
+          "key": "customer_id"
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "fields": [
+        {
+          "name": "order_item_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "unit_price_paid",
+          "type": "NUMERIC",
+          "required": true,
+          "pk": 0
+        }
+      ],
+      "links": [
+        {
+          "field": "product_id",
+          "target": "products",
+          "key": "product_id"
+        },
+        {
+          "field": "order_id",
+          "target": "orders",
+          "key": "order_id"
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "fields": [
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "product_name",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "category_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "unit_price",
+          "type": "NUMERIC",
+          "required": true,
+          "pk": 0
+        }
+      ],
+      "links": [
+        {
+          "field": "category_id",
+          "target": "category_hierarchy",
+          "key": "category_id"
+        }
+      ]
+    },
+    {
+      "name": "category_hierarchy",
+      "fields": [
+        {
+          "name": "category_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "category_name",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "parent_category_id",
+          "type": "INTEGER",
+          "required": false,
+          "pk": 0
+        }
+      ],
+      "links": [
+        {
+          "field": "parent_category_id",
+          "target": "category_hierarchy",
+          "key": "category_id"
+        }
+      ]
+    },
+    {
+      "name": "app_events",
+      "fields": [
+        {
+          "name": "event_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "session_id",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "event_name",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        },
+        {
+          "name": "event_ts",
+          "type": "TEXT",
+          "required": true,
+          "pk": 0
+        }
+      ],
+      "links": []
+    }
+  ],
+  "sql": {
+    "query": "SELECT c.city, COUNT(*) AS delivered_orders\nFROM orders AS o\nJOIN customers AS c ON c.customer_id = o.customer_id\nWHERE o.status = 'Delivered'\nGROUP BY c.city\nHAVING COUNT(*) >= 2\nORDER BY delivered_orders DESC, c.city\nLIMIT 1;",
+    "stages": [
+      {
+        "name": "FROM / JOIN",
+        "description": "Join each order to its customer. The working rows now include the city.",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "status"
+        ],
+        "rows": [
+          [
+            1001,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1002,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1003,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1004,
+            2,
+            "Bengaluru",
+            "Delivered"
+          ],
+          [
+            1005,
+            2,
+            "Bengaluru",
+            "Cancelled"
+          ],
+          [
+            1006,
+            3,
+            "Delhi-NCR",
+            "Delivered"
+          ],
+          [
+            1007,
+            3,
+            "Delhi-NCR",
+            "Delivered"
+          ],
+          [
+            1008,
+            4,
+            "Pune",
+            "Delivered"
+          ]
+        ]
+      },
+      {
+        "name": "WHERE",
+        "description": "Remove orders that are not delivered, before grouping.",
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "status"
+        ],
+        "rows": [
+          [
+            1001,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1002,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1003,
+            1,
+            "Mumbai",
+            "Delivered"
+          ],
+          [
+            1004,
+            2,
+            "Bengaluru",
+            "Delivered"
+          ],
+          [
+            1006,
+            3,
+            "Delhi-NCR",
+            "Delivered"
+          ],
+          [
+            1007,
+            3,
+            "Delhi-NCR",
+            "Delivered"
+          ],
+          [
+            1008,
+            4,
+            "Pune",
+            "Delivered"
+          ]
+        ]
+      },
+      {
+        "name": "GROUP BY",
+        "description": "The grain changes: the preview shows each city group as one row and counts its member orders.",
+        "columns": [
+          "city",
+          "group_size"
+        ],
+        "rows": [
+          [
+            "Bengaluru",
+            1
+          ],
+          [
+            "Delhi-NCR",
+            2
+          ],
+          [
+            "Mumbai",
+            3
+          ],
+          [
+            "Pune",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "HAVING",
+        "description": "Keep only city groups containing at least two delivered orders.",
+        "columns": [
+          "city",
+          "group_size"
+        ],
+        "rows": [
+          [
+            "Delhi-NCR",
+            2
+          ],
+          [
+            "Mumbai",
+            3
+          ]
+        ]
+      },
+      {
+        "name": "SELECT",
+        "description": "Project just the requested output columns and name the count delivered_orders.",
+        "columns": [
+          "city",
+          "delivered_orders"
+        ],
+        "rows": [
+          [
+            "Delhi-NCR",
+            2
+          ],
+          [
+            "Mumbai",
+            3
+          ]
+        ]
+      },
+      {
+        "name": "ORDER BY",
+        "description": "Sort the result by delivered order count, largest first; ties use city.",
+        "columns": [
+          "city",
+          "delivered_orders"
+        ],
+        "rows": [
+          [
+            "Mumbai",
+            3
+          ],
+          [
+            "Delhi-NCR",
+            2
+          ]
+        ]
+      },
+      {
+        "name": "LIMIT",
+        "description": "Return only the first city from the sorted result.",
+        "columns": [
+          "city",
+          "delivered_orders"
+        ],
+        "rows": [
+          [
+            "Mumbai",
+            3
+          ]
+        ]
+      }
+    ]
+  }
+}

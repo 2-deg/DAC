@@ -24,7 +24,7 @@ export function NormalizationField() {
         <div className="norm-actions"><button type="button" className="signal-control signal-control--primary" aria-disabled={moved} onClick={()=>{if(!moved)setMoved(true)}}>Apply move <ArrowRight aria-hidden="true"/></button><button type="button" className="signal-control norm-reset" aria-label="Reset address simulation" onClick={()=>setMoved(false)}><RotateCcw aria-hidden="true"/></button></div>
       </div>
       <div key={String(normalized)} className="norm-model">
-        {normalized ? <div className="norm-schema">
+        {normalized ? <div className="norm-schema" data-updated={moved}>
           <div className="norm-table">
             <table className="signal-data"><caption><code>customers</code><span>01 ROW</span></caption>
               <thead><tr><th scope="col"><abbr title="Primary key">PK</abbr> ID</th><th scope="col">Name</th><th scope="col">Current city</th></tr></thead>

@@ -36,3 +36,5 @@ body:has(.signal-reader[data-focus=true]) .field-nav{display:none}.signal-reader
 @media(max-width:850px){.reader-mobile-progress{display:block;padding:0 .45rem}.reader-mobile-progress .reader-progress{margin:.4rem 0}}
 @media(max-width:540px){.reader-toolbar .signal-control{white-space:nowrap}.norm-connector span{transform:rotate(-90deg)}}
 @media(max-width:355px){.reader-lab-link{min-width:44px}.reader-lab-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.reader-contents summary svg:first-child{display:none}}
+/* A lesson anchor must never sit beneath the site header. Focus mode retains only its own toolbar. */
+body:has(.signal-reader) .field-nav{position:relative;top:auto}

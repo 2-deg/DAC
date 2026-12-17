@@ -12,7 +12,7 @@
 
 ## V3.1 — Visual learning experience
 
-The C17 foundation is approved. The active work is the reusable visual-learning architecture, then the complete C17 reference implementation. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
+The C17 foundation is approved. The [C17 visual-learning reference](docs/V3_1_C17_REFERENCE.md) is in place. The active task is **C01: measurement scales and representation**, the first individual migration. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
 
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map

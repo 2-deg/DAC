@@ -31,10 +31,10 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Trace an explicit filtered copy | PythonExhibits.tsx · [mobile](visual-v2/implementation/C25-390.jpg) · [desktop](visual-v2/implementation/C25-1440.jpg) · Chromium control exercised |
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Duplicate-key merge validation | PythonExhibits.tsx · [mobile](visual-v2/implementation/C26-390.jpg) · [desktop](visual-v2/implementation/C26-1440.jpg) · Chromium control exercised |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Compare full materialization with scan pushdown | PythonExhibits.tsx · [mobile](visual-v2/implementation/C27-390.jpg) · [desktop](visual-v2/implementation/C27-1440.jpg) · Chromium control exercised |
-| M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending individualized treatment | Not yet verified |
-| M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending individualized treatment | Not yet verified |
-| M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending individualized treatment | Not yet verified |
-| M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Pending individualized treatment | Not yet verified |
+| M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Compare missingness before and after mean fill | QualityExhibits.tsx · [mobile](visual-v2/implementation/C28-390.jpg) · [desktop](visual-v2/implementation/C28-1440.jpg) · Chromium control exercised |
+| M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Normalize conflicting labels independently of deduplication | QualityExhibits.tsx · [mobile](visual-v2/implementation/C29-390.jpg) · [desktop](visual-v2/implementation/C29-1440.jpg) · Chromium control exercised |
+| M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Reconcile genuine flagged B2B sales | QualityExhibits.tsx · [mobile](visual-v2/implementation/C30-390.jpg) · [desktop](visual-v2/implementation/C30-1440.jpg) · Chromium control exercised |
+| M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Step through a segmented EDA investigation | QualityExhibits.tsx · [mobile](visual-v2/implementation/C31-390.jpg) · [desktop](visual-v2/implementation/C31-1440.jpg) · Chromium control exercised |
 | M07-C32-L32 | Visual Perception, Preattentive Attributes & Chart Selection | Pending individualized treatment | Not yet verified |
 | M07-C33-L33 | Visualizing Distributions, Comparisons, Relationships & Time Series | Pending individualized treatment | Not yet verified |
 | M07-C34-L34 | Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns | Pending individualized treatment | Not yet verified |

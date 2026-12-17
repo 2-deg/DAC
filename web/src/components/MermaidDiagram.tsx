@@ -31,15 +31,19 @@ export const MermaidDiagram: React.FC<{ code: string }> = ({ code }) => {
     })
 
     ;(async () => {
+      const renderId = `mmd-${reactId}-${theme}`
       try {
         const cleanCode = code.trim()
-        const { svg: rendered } = await mermaid.render(`mmd-${reactId}-${theme}`, cleanCode)
+        const { svg: rendered } = await mermaid.render(renderId, cleanCode)
         if (active) {
           setSvg(rendered)
           setFailed(false)
         }
       } catch {
         if (active) setFailed(true)
+      } finally {
+        // Prevent Mermaid from leaving orphan temporary containers below the footer
+        document.getElementById(`d${renderId}`)?.remove()
       }
     })()
 

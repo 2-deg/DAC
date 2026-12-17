@@ -69,7 +69,7 @@ export const CurriculumPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] min-w-[220px]">
+        <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] w-full sm:w-auto sm:min-w-[220px]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>Your Progress</span>
             <span className="font-mono-code font-semibold text-[var(--accent)]">{pct}%</span>
@@ -118,8 +118,8 @@ export const CurriculumPage: React.FC = () => {
       </section>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-        <div className="relative flex-1 min-w-[220px]">
+      <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+        <div className="relative flex-1 min-w-0 w-full sm:min-w-[220px]">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             value={search}

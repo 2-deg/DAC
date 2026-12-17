@@ -624,7 +624,7 @@ export const LessonStudioPage: React.FC = () => {
               <ArrowLeft className="w-4 h-4 text-[var(--accent)] shrink-0" />
               <div className="min-w-0">
                 <div className="text-[11px] text-[var(--text-muted)]">Previous Lesson</div>
-                <div className="font-medium text-[var(--text-primary)] truncate">{prevLesson.title}</div>
+                <div className="font-medium text-[var(--text-primary)] line-clamp-2 break-words">{prevLesson.title}</div>
               </div>
             </Link>
           ) : (
@@ -637,7 +637,7 @@ export const LessonStudioPage: React.FC = () => {
             >
               <div className="min-w-0">
                 <div className="text-[11px] text-[var(--text-muted)]">Next Lesson</div>
-                <div className="font-medium text-[var(--text-primary)] truncate">{nextLesson.title}</div>
+                <div className="font-medium text-[var(--text-primary)] line-clamp-2 break-words">{nextLesson.title}</div>
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--accent)] shrink-0" />
             </Link>

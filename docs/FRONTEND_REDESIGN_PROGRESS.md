@@ -9,5 +9,5 @@
 | **Phase 4 — Curriculum & Lessons** | ✅ Baseline / Refining | `CurriculumPage.tsx` 12-module jump-index, `LessonStudioPage.tsx` Focus Mode (`f`) | Fixing mobile next-lesson title wrap in Phase 7 |
 | **Phase 5 — Interactive Studios** | ⏳ Pending | Specialized studio workspace framing | — |
 | **Phase 6 — Remaining Routes** | ✅ Unified | All 8 internal pages unified to hairline editorial system | — |
-| **Phase 7 — Responsive Defect Fixes** | ⏳ Pending | Fix mobile card overflow, SVG diagram containment, next-lesson title wrapping | Test 320px–1920px |
-| **Phase 8 — Final Build & Verification** | ⏳ Pending | `npm run verify`, `npm --prefix web run build`, live preview check | — |
+| **Phase 7 — Responsive Defect Fixes** | ✅ Complete | Fixed Mermaid orphan `#d*` fragment below footer (`MermaidDiagram.tsx`), unwrapped Prev/Next lesson titles (`LessonStudioPage.tsx`), fixed mobile `min-w` overflow (`CurriculumPage.tsx`) | Verified in production build |
+| **Phase 8 — Final Build & Verification** | ✅ Complete | `npm run verify` (60/60 lessons + `tsc --noEmit`), `npm --prefix web run build` (0 errors), live preview running | Verified |

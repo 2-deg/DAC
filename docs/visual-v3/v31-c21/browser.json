@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "frameAndPartitions": true,
+    "ordering": true,
+    "rankTies": true,
+    "calendarVsRows": true,
+    "axe": "not run"
+  }
+]

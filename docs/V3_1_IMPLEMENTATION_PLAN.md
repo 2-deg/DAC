@@ -44,7 +44,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c18/)) |
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c19/)) |
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c20/)) |
-| M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending / Pending / Pending |
+| M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c21/)) |
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending / Pending / Pending |
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending / Pending / Pending |
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending / Pending / Pending |
@@ -217,6 +217,12 @@ Use the shipped category adjacency list to step through verified recursive front
 
 C20: actual SQLite category tree and equivalent CTE/correlated-subquery results. Nine browser cells, three clean mobile axe scans and inspected mobile tree. Guards and logical-versus-physical distinction documented.
 
-### Next task — C21: SQL window functions
+### Completed — C21: SQL window functions
 
 Use shipped delivered orders and item revenue to trace partitions, running totals, LAG and frames. Use labelled ties to compare ROW_NUMBER, RANK and DENSE_RANK where the shipped sample does not produce the desired peer group. Verify outputs in SQLite.
+
+C21: SQLite-verified ledger frames, rank variants and peer demonstrations. Nine browser cells, three clean mobile axe scans and mobile visual inspection.
+
+### Next task — C22: cohorts, funnels and physical plans
+
+Use authored cohort/funnel queries and the shipped SQLite index, contrast descriptive reach with ordered funnel conversion, then run M04 regression including database bytes and SQL lab execution.

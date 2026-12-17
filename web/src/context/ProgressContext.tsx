@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 export interface ProgressState {
   completedLessons: string[]
@@ -104,17 +104,17 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }))
   }
 
-  const markStudioVisited = (studioId: string) => {
+  const markStudioVisited = useCallback((studioId: string) => {
     setState((s) =>
       s.visitedStudios.includes(studioId)
         ? s
         : { ...s, visitedStudios: [...s.visitedStudios, studioId] }
     )
-  }
+  }, [])
 
-  const setLastVisitedLesson = (id: string) => {
+  const setLastVisitedLesson = useCallback((id: string) => {
     setState((s) => (s.lastVisitedLesson === id ? s : { ...s, lastVisitedLesson: id }))
-  }
+  }, [])
 
   const exportProgress = () => JSON.stringify(state, null, 2)
 

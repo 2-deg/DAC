@@ -46,6 +46,11 @@ jobs:
               for (const width of widths) {
                 const page = await browser.newPage({ viewport: { width, height: 900 } });
                 let currentRoute = '';
+                page.on('response', (res) => {
+                  if (res.status() === 404) {
+                    failures.push({ type: '404', route: currentRoute, width, message: res.url() });
+                  }
+                });
                 page.on('console', (msg) => {
                   if (msg.type() === 'error') {
                     failures.push({ type: 'console', route: currentRoute, width, message: msg.text() });

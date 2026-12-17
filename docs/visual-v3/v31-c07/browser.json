@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "posterior": true,
+    "reversedCondition": true,
+    "zeroBaseRate": true,
+    "axe": "not run"
+  }
+]

@@ -30,7 +30,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c04/)) |
 | M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c05/)) |
 | M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c06/)) |
-| M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Pending / Pending / Pending |
+| M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c07/)) |
 | M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Pending / Pending / Pending |
 | M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Pending / Pending / Pending |
 | M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Pending / Pending / Pending |
@@ -139,6 +139,12 @@ Inspect C06 and the existing statistics exhibit. Build an interactive sample com
 
 C06: nine viewport/theme cells, baseline quantities cross-checked independently, sample editing and reset, model picker and original whale-order explorer verified; three mobile axe scans clean. Mobile histogram/box plot and readouts inspected.
 
-### Next task — C07: conditional probability
+### Completed — C07: conditional probability
 
 Use the authored 10,000-order scenario to compare the fraud and flagged denominators, with adjustable base rate and an auditable frequency table.
+
+C07 passed nine viewport/theme cells, keyboard conditioning, 15.38% versus 90%, the zero-denominator edge case, and three clean mobile axe scans. Mobile visual inspected; the frequency table scrolls in its labelled region.
+
+### Next task — C08: random variables, expectation and covariance
+
+Use the authored on-time guarantee to compare expected refund, revenue after refund, and variance. Then compare the spread of combined payoffs under different covariance assumptions while holding the marginal distributions fixed. Preserve existing theory and the original explorer.

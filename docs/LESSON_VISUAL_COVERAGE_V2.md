@@ -39,11 +39,11 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M07-C33-L33 | Visualizing Distributions, Comparisons, Relationships & Time Series | Reveal original distribution research figure | VisualExhibits.tsx · [mobile](visual-v2/implementation/C33-390.jpg) · [desktop](visual-v2/implementation/C33-1440.jpg) · Chromium control exercised |
 | M07-C34-L34 | Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns | Choose export versus interactive exploration | VisualExhibits.tsx · [mobile](visual-v2/implementation/C34-390.jpg) · [desktop](visual-v2/implementation/C34-1440.jpg) · Chromium control exercised |
 | M07-C35-L35 | Uncertainty, Accessibility, Misleading Charts & Executive Narrative | Rewrite an unsupported pilot headline | VisualExhibits.tsx · [mobile](visual-v2/implementation/C35-390.jpg) · [desktop](visual-v2/implementation/C35-1440.jpg) · Chromium control exercised |
-| M08-C36-L36 | Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas | Pending individualized treatment | Not yet verified |
-| M08-C37-L37 | Power BI Semantic Models, Filter Context & DAX Fundamentals | Pending individualized treatment | Not yet verified |
-| M08-C38-L38 | Measures vs Calculated Columns, Time Intelligence & Power Query | Pending individualized treatment | Not yet verified |
-| M08-C39-L39 | Tableau Calculated Fields, Table Calcs & LOD Expressions | Pending individualized treatment | Not yet verified |
-| M08-C40-L40 | Dashboard Interaction, Refresh, Row-Level Security & BI Governance | Pending individualized treatment | Not yet verified |
+| M08-C36-L36 | Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas | Trace dimension-to-fact paths | BIExhibits.tsx · [mobile](visual-v2/implementation/C36-390.jpg) · [desktop](visual-v2/implementation/C36-1440.jpg) · Chromium control exercised |
+| M08-C37-L37 | Power BI Semantic Models, Filter Context & DAX Fundamentals | Compare filtered and city-unfiltered denominators | BIExhibits.tsx · [mobile](visual-v2/implementation/C37-390.jpg) · [desktop](visual-v2/implementation/C37-1440.jpg) · Chromium control exercised |
+| M08-C38-L38 | Measures vs Calculated Columns, Time Intelligence & Power Query | Compare ratio of totals with average row ratios | BIExhibits.tsx · [mobile](visual-v2/implementation/C38-390.jpg) · [desktop](visual-v2/implementation/C38-1440.jpg) · Chromium control exercised |
+| M08-C39-L39 | Tableau Calculated Fields, Table Calcs & LOD Expressions | Compute average at customer or line grain | BIExhibits.tsx · [mobile](visual-v2/implementation/C39-390.jpg) · [desktop](visual-v2/implementation/C39-1440.jpg) · Chromium control exercised |
+| M08-C40-L40 | Dashboard Interaction, Refresh, Row-Level Security & BI Governance | Trace role filters against shared KPI logic | BIExhibits.tsx · [mobile](visual-v2/implementation/C40-390.jpg) · [desktop](visual-v2/implementation/C40-1440.jpg) · Chromium control exercised |
 | M09-C41-L41 | KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin) | Pending individualized treatment | Not yet verified |
 | M09-C42-L42 | Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn | Pending individualized treatment | Not yet verified |
 | M09-C43-L43 | Retail, Operations & Supply Chain Analytics: Inventory & Demand | Pending individualized treatment | Not yet verified |

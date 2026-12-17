@@ -157,6 +157,7 @@ export const LandingPage: React.FC = () => {
   const selectedLessons = curriculum.lessons.filter((l) => l.module_id === selectedModId)
   const activePrereqs = new Set(MODULE_DEPS[selectedModId] || [])
   const completedSet = new Set(state.completedLessons)
+  const totalPct = Math.round((state.completedLessons.length / curriculum.lessons.length) * 100)
 
   return (
     <div className="overflow-x-clip">
@@ -232,6 +233,17 @@ export const LandingPage: React.FC = () => {
               <p className="text-sm text-[var(--text-secondary)] max-w-xl">
                 Select any module node to highlight its prerequisites and inspect its chapters.
               </p>
+              <div className="flex items-center gap-3 pt-1 max-w-xs">
+                <div className="flex-1 h-1.5 rounded-full bg-[var(--border-subtle)] overflow-hidden">
+                  <div
+                    className="h-full bg-[var(--accent)] transition-all duration-300"
+                    style={{ width: `${totalPct}%` }}
+                  />
+                </div>
+                <span className="text-[11px] font-mono-code text-[var(--text-muted)] shrink-0">
+                  {state.completedLessons.length}/{curriculum.lessons.length} ({totalPct}%)
+                </span>
+              </div>
             </div>
             <div className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1 text-xs">
               <button

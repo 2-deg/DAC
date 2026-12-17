@@ -20,6 +20,7 @@ const SignalAtlas = lazy(() => import('./concepts/SignalAtlas'))
 const DecisionLedger = lazy(() => import('./concepts/DecisionLedger'))
 const UnifiedUniverse = lazy(() => import('./concepts/UnifiedUniverse'))
 const Workbench = lazy(() => import('./concepts/Workbench'))
+const SignalHome = lazy(() => import("./pages/SignalHome"))
 
 const ROUTE_TITLES: Record<string, string> = {
   '/concept': 'V2 Concept Selection · Data Analytics Universe',
@@ -86,7 +87,7 @@ export const App: React.FC = () => {
               <Suspense fallback={<main id="main-content" tabIndex={-1} className="flex-1"><PageLoader /></main>}>
                 <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
                   <Routes>
-                    <Route path="/" element={<UnifiedUniverse landing />} />
+                    <Route path="/" element={<SignalHome />} />
                     <Route path="/curriculum" element={<CurriculumPage />} />
                     <Route path="/lesson/:id" element={<LessonStudioPage />} />
                     <Route path="/studios" element={<StudiosPage />} />
@@ -117,7 +118,7 @@ export const App: React.FC = () => {
                     />
                   </Routes>
                 </main>
-                <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets ↗</Link></footer>
+                <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></Link></footer>
               </Suspense>
             </ErrorBoundary>
           </div>

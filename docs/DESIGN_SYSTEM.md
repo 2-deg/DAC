@@ -1,5 +1,7 @@
 # Data Analytics Universe — Design System (Fanout.sh-Inspired)
 
+> **Historical visual guidance.** [V3 art direction](FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes this document’s visual prescriptions for the V3 initiative. Functional and accessibility safeguards remain.
+
 > Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
 
 ## Color Tokens

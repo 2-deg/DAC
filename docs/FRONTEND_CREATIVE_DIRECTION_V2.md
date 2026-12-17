@@ -1,5 +1,7 @@
 # Data Analytics Universe — Creative Direction V2
 
+> **Historical visual guidance.** [V3 art direction](FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes this document’s visual prescriptions for the V3 initiative. Functional and accessibility safeguards remain.
+
 This document governs frontend design and visual acceptance. V1 specifications and verification reports are historical; neither appearance nor component structure is a compatibility contract.
 
 **Design objective:** Make the learner see raw events become a decision before asking them to read a pitch. Lead with one original visual experience, a short editorial headline and an obvious learning action. Treat type, artwork and whitespace as composition, not decoration; avoid default SaaS surfaces, gratuitous glow and ornamental motion. Derive a coherent identity from the selected prototype rather than inheriting a palette or copying Fanout.

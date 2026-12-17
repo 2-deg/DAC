@@ -1,5 +1,7 @@
 # V2 implementation checkpoint
 
+> **Historical visual guidance.** [V3 art direction](FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes this document’s visual prescriptions for the V3 initiative. Functional and accessibility safeguards remain.
+
 Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell implemented and rendered; Phase 4 landing implemented and rendered; Phase 5 knowledge atlas and shared case-file foundation rendered; Phase 6: inference laboratory rendered; workbook dependency inspection and shared lab navigation implemented; all six studios have targeted V2 workspaces; Phase 7 case desk implemented; M01–M04 exhibits implemented (22 of 60 lessons); All 60 lessons have exhibits; all five application routes have V2 treatments; immutable RC2 automated matrix passed; RC3 addresses footer movement and lesson main-thread cost. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
 
 | Phase | Exit evidence |

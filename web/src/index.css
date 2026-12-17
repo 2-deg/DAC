@@ -18,8 +18,8 @@
   --code-bg: #192F26;
   --code-text: #E2E8F0;
   --font-display: Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .dark {
@@ -194,3 +194,6 @@ body {
 }
 /* State labels on the paper reading surface. */
 .case-file .text-rose-600{color:#a51f43}.case-file .text-amber-600{color:#844006}.case-file .text-emerald-600{color:#176548}.dark .case-file .text-rose-600{color:#fda4af}.dark .case-file .text-amber-600{color:#fbd58a}.dark .case-file .text-emerald-600{color:#a7ebbf}pre[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Accent surfaces use ink in dark mode, where the accent is pale mint. */
+.dark .bg-\[var\(--accent\)\].text-white{color:#12231d}.dark .case-file .text-indigo-600{color:#d3c3ff}

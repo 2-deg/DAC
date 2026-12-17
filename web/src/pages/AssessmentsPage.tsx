@@ -28,7 +28,8 @@ export const AssessmentsPage: React.FC = () => {
   const [tab, setTab] = useState<'mcq' | 'exam' | 'flashcards' | 'diagnostic' | 'interviews' | 'practical'>('mcq')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [diffFilter, setDiffFilter] = useState('All')
-  const [weakOnly, setWeakOnly] = useState(false)
+  const [weakIds, setWeakIds] = useState<Set<string> | null>(null)
+  const weakOnly = weakIds !== null
   const [cardIdx, setCardIdx] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [examQuestions, setExamQuestions] = useState<McqItem[]>([])
@@ -63,13 +64,10 @@ export const AssessmentsPage: React.FC = () => {
     () =>
       mcqs.filter((q) => {
         if (diffFilter !== 'All' && q.difficulty !== diffFilter) return false
-        if (weakOnly) {
-          const ans = state.mcqAnswers[q.question_id]
-          if (ans && ans.correct) return false
-        }
+        if (weakIds && !weakIds.has(q.question_id)) return false
         return true
       }),
-    [diffFilter, weakOnly, state.mcqAnswers]
+    [diffFilter, weakIds]
   )
 
   const answeredCount = Object.keys(state.mcqAnswers).length
@@ -105,26 +103,9 @@ export const AssessmentsPage: React.FC = () => {
 
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {[
-          { id: 'mcq', label: `Interactive MCQ Bank (${mcqs.length})` },
-          { id: 'exam', label: 'Timed Mock Exam (15m)' },
-          { id: 'flashcards', label: `Revision Flashcards (${flashcards.length})` },
-          { id: 'diagnostic', label: 'Diagnostic Assessment (12 Qs)' },
-          { id: 'interviews', label: 'Case & SQL Interviews' },
-          { id: 'practical', label: 'Solved Practical Exercises' },
-        ].map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id as typeof tab)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
-              tab === t.id ? 'bg-[var(--accent)] text-white' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <div className="challenge-mode"><label htmlFor="challenge-mode">Practice mode</label><select id="challenge-mode" value={tab} onChange={e=>setTab(e.target.value as typeof tab)}>
+        <option value="mcq">Interactive MCQ Bank ({mcqs.length})</option><option value="exam">Timed Mock Exam (15m)</option><option value="flashcards">Revision Flashcards ({flashcards.length})</option><option value="diagnostic">Diagnostic Assessment (12 Qs)</option><option value="interviews">Case & SQL Interviews</option><option value="practical">Solved Practical Exercises</option>
+      </select></div>
 
       {tab === 'mcq' && (
         <div className="space-y-6">
@@ -143,7 +124,7 @@ export const AssessmentsPage: React.FC = () => {
               </button>
             ))}
             <button
-              onClick={() => { setWeakOnly(w => !w); setQuestionIndex(0) }}
+              onClick={() => { setWeakIds(weakIds ? null : new Set(mcqs.filter(q=>!state.mcqAnswers[q.question_id]?.correct).map(q=>q.question_id))); setQuestionIndex(0) }}
               className={`ml-auto px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                 weakOnly ? 'bg-amber-500 text-white' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
               }`}

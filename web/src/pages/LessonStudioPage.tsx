@@ -64,9 +64,10 @@ const Exhibit11 = lazy(() => import('../lesson-visuals/EngineeringExhibits').the
 const Exhibit12 = lazy(() => import('../lesson-visuals/CapstoneExhibits').then(m => ({ default: m.CapstoneExhibits })))
 const exhibits = [Exhibit01, Exhibit02, Exhibit03, Exhibit04, Exhibit05, Exhibit06, Exhibit07, Exhibit08, Exhibit09, Exhibit10, Exhibit11, Exhibit12]
 const records = Object.fromEntries(Object.entries(lessonLoaders).map(([key, load]) => [key, lazy(async () => {
-  if (key === 'M04-C17-L17') {
-    const [{ default: lesson }, { default: SignalLesson }] = await Promise.all([load(), import('./SignalLesson')])
-    return { default: () => <SignalLesson key={key} lesson={lesson as LessonRecord} /> }
+  if (key === 'M04-C17-L17' || key === 'M01-C01-L01') {
+    const reader = key === 'M04-C17-L17' ? import('./C17Reader') : import('./C01Reader')
+    const [{ default: lesson }, { default: Reader }] = await Promise.all([load(), reader])
+    return { default: () => <Reader key={key} lesson={lesson as LessonRecord} /> }
   }
   const { default: lesson } = await load()
   return { default: () => <LessonReader key={key} lesson={lesson as LessonRecord} lessonId={key} /> }

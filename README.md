@@ -4,7 +4,7 @@
 
 ## Frontend V3 — Signal Field
 
-[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. The homepage direction is approved. The [shared design system](docs/V3_DESIGN_SYSTEM.md) is in place. The [C17 lesson prototype](docs/V3_C17_REVIEW.md) is ready for **visual approval** before the other lessons are redesigned. See the [persistent implementation plan](docs/FRONTEND_V3_IMPLEMENTATION_PLAN.md). The 60 lessons, six studios, datasets and application workflows remain in place; this is not a production release.
+[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. The homepage direction is approved. The [shared design system](docs/V3_DESIGN_SYSTEM.md) is in place. The [C17 lesson prototype](docs/V3_C17_REVIEW.md) was approved as the foundation for V3.1. See the [persistent implementation plan](docs/FRONTEND_V3_IMPLEMENTATION_PLAN.md). The 60 lessons, six studios, datasets and application workflows remain in place; this is not a production release.
 
 - [Desktop capture](docs/visual-v3/homepage-1440.jpg) · [mobile capture](docs/visual-v3/homepage-390.jpg) · [short interaction recording](docs/visual-v3/homepage-motion.mp4)
 - Preview locally: `npm --prefix web ci`, then `npm --prefix web run dev`.
@@ -12,7 +12,7 @@
 
 ## V3.1 — Visual learning experience
 
-The C17 foundation is approved. The [C17 visual-learning reference](docs/V3_1_C17_REFERENCE.md) is in place. The active task is **C01: measurement scales and representation**, the first individual migration. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
+The C17 foundation is approved. The [C17 visual-learning reference](docs/V3_1_C17_REFERENCE.md) is in place. The [C01 migration](docs/V3_1_C01_MIGRATION.md) is verified. The next task is **C02: data lifecycle, sampling frames and quality**. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
 
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map

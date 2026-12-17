@@ -24,7 +24,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 
 | Lesson | Subject | Implementation / tests / render |
 |---|---|---|
-| M01-C01-L01 | Data Types, Measurement Scales & Representation | Pending / Pending / Pending |
+| M01-C01-L01 | Data Types, Measurement Scales & Representation | Implemented / Tested / Rendered ([evidence](V3_1_C01_MIGRATION.md)) |
 | M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Pending / Pending / Pending |
 | M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Pending / Pending / Pending |
 | M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Pending / Pending / Pending |
@@ -105,6 +105,10 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | Global shell | Search and navigation | Pending / Pending / Pending |
 | / | Signal Field refinement | Pending / Pending / Pending |
 
-### Next task — C01: measurement scales and representation
+### Completed — C01: measurement scales and representation
 
 Inspect the full C01 lesson and its Foundation, scales inspector and measurement decision tree interactions. Reuse the V3 reader shell, with a subject-specific instrument: classify fields, compare permissible operations, show Celsius/Kelvin conversion and expose distributions hidden by an identical mean. Keep the original theory and original interactive controls available. The authored 45-minute estimate agrees with its index.
+
+### Next task — C02: lifecycle, sampling and quality
+
+C02’s existing Foundation exhibit distinguishes target, frame and analyzed rows. Build a sampling scene that keeps coverage and nonresponse distinct, ties the 60/40 NPS calculation to the original worked example, and gives learners an inspectable lifecycle and quality audit. Retain the original 11 sections, diagram and solutions; label any simulated data explicitly.

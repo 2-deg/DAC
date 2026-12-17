@@ -15,6 +15,7 @@ export const SqlLabStudio: React.FC = () => {
     sqlBundle.templates[0]?.sql || 'SELECT * FROM orders LIMIT 10;'
   )
   const [results, setResults] = useState<QueryResult[]>([])
+  const [execMs, setExecMs] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tables, setTables] = useState<string[]>([])
   const [joinType, setJoinType] = useState<'INNER' | 'LEFT' | 'LEFT ANTI' | 'FULL OUTER'>('LEFT')
@@ -138,12 +139,20 @@ export const SqlLabStudio: React.FC = () => {
     if (!dbRef.current) return
     setError(null)
     try {
+      const t0 = performance.now()
       const res = dbRef.current.exec(q)
+      setExecMs(Number((performance.now() - t0).toFixed(2)))
       setResults(res)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setResults([])
+      setExecMs(null)
     }
+  }
+
+  const runExplainPlan = () => {
+    const cleaned = query.trim().replace(/^EXPLAIN\s+QUERY\s+PLAN\s+/i, '')
+    runQuery(`EXPLAIN QUERY PLAN ${cleaned}`)
   }
 
   return (
@@ -152,8 +161,21 @@ export const SqlLabStudio: React.FC = () => {
         <div className="flex items-center gap-2 text-xs">
           <span className={`w-2.5 h-2.5 rounded-full ${ready ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
           <span className="font-mono-code text-[var(--text-secondary)]">
-            {ready ? 'SQLite-Wasm Ready · bazaarpulse.db (in-memory)' : 'Loading SQLite-Wasm engine...'}
+            {ready ? 'SQLite-Wasm Ready · bazaarpulse.db' : 'Loading SQLite-Wasm engine...'}
           </span>
+          {execMs !== null && (
+            <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--accent)]">
+              {execMs} ms · {results[0]?.values.length ?? 0} rows
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={runExplainPlan}
+            disabled={!ready}
+            className="font-mono-code text-[11px] px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer disabled:opacity-40"
+          >
+            EXPLAIN QUERY PLAN
+          </button>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {tables.map((t) => (

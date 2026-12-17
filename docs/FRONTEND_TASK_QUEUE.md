@@ -5,9 +5,9 @@ Statuses: `Pending` | `In progress` | `Implemented` | `Functionally verified` | 
 | Task ID | Target | Status | Modified Files | Functional Evidence | Visual Evidence | Commit Hash | Remaining Limitations |
 |---|---|---|---|---|---|---|---|
 | **A01** | `MathStatsStudio.tsx` | `Functionally verified` | `web/src/studios/MathStatsStudio.tsx` | 7-lab numbered experiment rail + dynamic formula/takeaway banner + theme-adaptive `var(--accent)` charts; `tsc` & `vite build` pass | Pending headless browser | `3ae58f0` | Headless screenshot blocked (no Chromium) |
-| **A02** | `SpreadsheetStudio.tsx` | `Functionally verified` | `web/src/studios/SpreadsheetStudio.tsx` | Live reactive 4-metric KPI telemetry strip (`Delivered Orders`, `SUMIFS Net Revenue`, `Blended AOV`, `Cancelled Excluded`) updating in real time on cell edits | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
-| **A03** | `SqlLabStudio.tsx` | `Pending` | — | — | — | — | — |
-| **A04** | `PythonStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A02** | `SpreadsheetStudio.tsx` | `Functionally verified` | `web/src/studios/SpreadsheetStudio.tsx` | Live reactive 4-metric KPI telemetry strip (`Delivered Orders`, `SUMIFS Net Revenue`, `Blended AOV`, `Cancelled Excluded`) updating in real time on cell edits | Pending headless browser | `e412bb9` | Headless screenshot blocked (no Chromium) |
+| **A03** | `SqlLabStudio.tsx` | `Functionally verified` | `web/src/studios/SqlLabStudio.tsx` | Live SQLite-Wasm execution timer (`ms`), returned row count badge, and 1-click real `EXPLAIN QUERY PLAN` execution against `bazaarpulse.db` | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
+| **A04** | `PythonStudio.tsx` | `Functionally verified` | `web/src/studios/PythonStudio.tsx` | Interactive 4-stage DataFrame Shape & Grain Transformation Bar (`6×5 → 5×5 → 5×6 → 3×3`) synchronized with Pandas/Polars step inspector | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
 | **A05** | `CleaningEdaStudio.tsx` | `Pending` | — | — | — | — | — |
 | **A06** | `VizBiStudio.tsx` | `Pending` | — | — | — | — | — |
 | **B01** | `WorkplacePage.tsx` | `Pending` | — | — | — | — | — |

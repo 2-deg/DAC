@@ -1,0 +1,48 @@
+name: Visual & Responsive Verification (Playwright)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - name: Install & Build Web App
+        run: |
+          npm --prefix web ci
+          npm run verify
+          npm --prefix web run build
+      - name: Install Playwright Chromium
+        run: npx --yes playwright install chromium
+      - name: Verify Routes & Zero Horizontal Overflow (320px - 1920px)
+        run: |
+          npx --prefix web vite preview --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          sleep 3
+          node -e "
+            const { chromium } = require('playwright');
+            (async () => {
+              const browser = await chromium.launch();
+              const routes = ['/', '/curriculum', '/lesson/L01_C01', '/studios', '/workplace', '/assessments', '/portfolio', '/dashboard', '/stories', '/reference'];
+              const widths = [320, 375, 768, 1024, 1440, 1920];
+              for (const width of widths) {
+                const page = await browser.newPage({ viewport: { width, height: 900 } });
+                for (const route of routes) {
+                  await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'networkidle' });
+                  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+                  if (overflow) throw new Error('Horizontal overflow on ' + route + ' at ' + width + 'px');
+                }
+                await page.close();
+              }
+              await browser.close();
+              console.log('ALL ROUTES & VIEWPORTS VERIFIED: 0 OVERFLOWS');
+            })().catch(e => { console.error(e); process.exit(1); });
+          "
+          kill $SERVER_PID || true

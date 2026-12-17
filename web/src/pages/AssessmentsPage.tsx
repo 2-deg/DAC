@@ -75,7 +75,7 @@ export const AssessmentsPage: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Assessment & Interview Centre
@@ -83,6 +83,18 @@ export const AssessmentsPage: React.FC = () => {
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
             Practice, Verify & Master
           </h1>
+          <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-mono-code text-[var(--text-muted)]">
+            <span>Bank: <strong className="text-[var(--text-primary)]">{mcqs.length} MCQs</strong></span>
+            <span>·</span>
+            <span>Answered: <strong className="text-[var(--text-primary)]">{answeredCount}</strong></span>
+            <span>·</span>
+            <span>
+              Accuracy:{' '}
+              <strong className="text-[var(--emerald)]">
+                {answeredCount > 0 ? `${Math.round((correctCount / answeredCount) * 100)}%` : '—'}
+              </strong>
+            </span>
+          </div>
           <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
             Every MCQ includes 4 per-option rationales explaining both why the right answer works and why each distractor fails.
           </p>

@@ -358,6 +358,9 @@ export const LessonStudioPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <span className="hidden lg:inline-block text-[11px] font-mono-code text-[var(--text-muted)] mr-1">
+              f Focus
+            </span>
             {meta && (
               <span className="hidden md:inline-block text-[11px] font-mono-code text-[var(--text-muted)] mr-1">
                 {scrollPct >= 95
@@ -531,6 +534,37 @@ export const LessonStudioPage: React.FC = () => {
                 ))}
               </div>
             )}
+
+            {/* BazaarPulse Commerce Character Continuity Guide */}
+            {(() => {
+              const guides: Record<string, { name: string; role: string; focus: string }> = {
+                M01: { name: 'Mira Nair', role: 'Junior Analyst', focus: 'Questioning denominators, measurement scales & metric definitions.' },
+                M02: { name: 'Arjun Mehta', role: 'Principal Mentor', focus: 'Checking statistical assumptions, base rates & confidence intervals.' },
+                M03: { name: 'Mira Nair', role: 'Junior Analyst', focus: 'Building audit-ready spreadsheet models without fragile formulas.' },
+                M04: { name: 'Dev Sharma', role: 'Senior Data Engineer', focus: 'Writing grain-safe SQL joins, CTEs & window functions on bazaarpulse.db.' },
+                M05: { name: 'Dev Sharma', role: 'Senior Data Engineer', focus: 'Vectorizing Python & Pandas transformations into reproducible scripts.' },
+                M06: { name: 'Mira Nair', role: 'Junior Analyst', focus: 'Auditing messy raw orders, MNAR bias & schema drift before modeling.' },
+                M07: { name: 'Tara Kapoor', role: 'VP of Growth', focus: 'Designing honest, preattentive visual narratives for executive review.' },
+                M08: { name: 'Tara Kapoor', role: 'VP of Growth', focus: 'Governing Star Schemas, DAX filter context & self-serve BI metrics.' },
+                M09: { name: 'Tara Kapoor', role: 'VP of Growth', focus: 'Connecting KPI trees & unit economics to commercial decisions.' },
+                M10: { name: 'Arjun Mehta', role: 'Principal Mentor', focus: 'Isolating causal lift via CUPED, SRM checks & Difference-in-Differences.' },
+                M11: { name: 'Dev Sharma', role: 'Senior Data Engineer', focus: 'Scaling ELT pipelines, dbt contracts & warehouse cost hygiene.' },
+                M12: { name: 'Arjun Mehta', role: 'Principal Mentor', focus: 'Enforcing DPDP/GDPR privacy, AI verification & senior analyst craft.' },
+              }
+              const g = guides[lesson.module_id] || guides.M01
+              return (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-mono-code text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shrink-0">
+                      BazaarPulse Guide
+                    </span>
+                    <span className="font-semibold text-[var(--text-primary)] shrink-0">{g.name}</span>
+                    <span className="text-[var(--text-muted)] hidden sm:inline">· {g.role}</span>
+                  </div>
+                  <span className="text-[var(--text-secondary)] text-[11px]">{g.focus}</span>
+                </div>
+              )
+            })()}
           </div>
         </header>
 
@@ -624,7 +658,7 @@ export const LessonStudioPage: React.FC = () => {
               <ArrowLeft className="w-4 h-4 text-[var(--accent)] shrink-0" />
               <div className="min-w-0">
                 <div className="text-[11px] text-[var(--text-muted)]">Previous Lesson</div>
-                <div className="font-medium text-[var(--text-primary)] truncate">{prevLesson.title}</div>
+                <div className="font-medium text-[var(--text-primary)] line-clamp-2 break-words">{prevLesson.title}</div>
               </div>
             </Link>
           ) : (
@@ -637,7 +671,7 @@ export const LessonStudioPage: React.FC = () => {
             >
               <div className="min-w-0">
                 <div className="text-[11px] text-[var(--text-muted)]">Next Lesson</div>
-                <div className="font-medium text-[var(--text-primary)] truncate">{nextLesson.title}</div>
+                <div className="font-medium text-[var(--text-primary)] line-clamp-2 break-words">{nextLesson.title}</div>
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--accent)] shrink-0" />
             </Link>

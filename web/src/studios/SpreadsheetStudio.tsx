@@ -89,6 +89,28 @@ export const SpreadsheetStudio: React.FC = () => {
         </div>
       </div>
 
+      {/* Live Reactive Workbook KPI Telemetry */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+          <div className="text-[10px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">Delivered Orders</div>
+          <div className="font-mono-code text-lg font-bold text-[var(--text-primary)] mt-0.5">{kpiSummary.totalCount}</div>
+        </div>
+        <div className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+          <div className="text-[10px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">Net Revenue (SUMIFS)</div>
+          <div className="font-mono-code text-lg font-bold text-[var(--emerald)] mt-0.5">₹{kpiSummary.totalRev.toLocaleString('en-IN')}</div>
+        </div>
+        <div className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+          <div className="text-[10px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">Blended AOV</div>
+          <div className="font-mono-code text-lg font-bold text-[var(--accent)] mt-0.5">₹{Math.round(kpiSummary.totalAov).toLocaleString('en-IN')}</div>
+        </div>
+        <div className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+          <div className="text-[10px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">Cancelled Excluded</div>
+          <div className="font-mono-code text-lg font-bold text-[var(--amber)] mt-0.5">
+            {orders.filter((o) => o.status !== 'Delivered').length}
+          </div>
+        </div>
+      </div>
+
       {/* Formula Bar */}
       <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono-code text-xs">
         <span className="font-bold text-[var(--emerald)]">fx</span>

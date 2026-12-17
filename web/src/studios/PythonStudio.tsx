@@ -61,6 +61,33 @@ export const PythonStudio: React.FC = () => {
 
   return (
     <div className="space-y-5">
+      {/* DataFrame Shape & Grain Transformation Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {[
+          { idx: 0, shape: '6 rows × 5 cols', grain: 'Raw order export' },
+          { idx: 1, shape: '5 rows × 5 cols', grain: '-1 Cancelled row' },
+          { idx: 2, shape: '5 rows × 6 cols', grain: '+1 net_rev column' },
+          { idx: 3, shape: '3 rows × 3 cols', grain: 'City-level grain' },
+        ].map((m) => (
+          <button
+            key={m.idx}
+            type="button"
+            onClick={() => setStep(m.idx)}
+            className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
+              step === m.idx
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)]'
+            }`}
+          >
+            <div className="text-[10px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">
+              Step 0{m.idx + 1}
+            </div>
+            <div className="font-mono-code text-xs font-semibold text-[var(--text-primary)] mt-0.5">{m.shape}</div>
+            <div className="text-[11px] text-[var(--text-secondary)] mt-0.5">{m.grain}</div>
+          </button>
+        ))}
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {STEPS.map((s) => (

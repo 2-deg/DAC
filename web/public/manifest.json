@@ -1,9 +1,9 @@
 {
   "name": "Data Analytics Universe",
-  "short_name": "DAU Studio",
-  "description": "60 interactive visual lessons and 6 live browser studios for Data Analytics.",
+  "short_name": "DAU",
+  "description": "60 interactive visual lessons, 6 hands-on studios, and real BazaarPulse Commerce datasets.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0D11",
-  "theme_color": "#4F46E5"
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10"
 }

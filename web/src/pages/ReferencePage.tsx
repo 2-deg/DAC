@@ -51,23 +51,40 @@ export const ReferencePage: React.FC = () => {
   const [params, setParams] = useSearchParams()
   const tab = params.get('tab') || 'datasets'
   const [previewFile, setPreviewFile] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
 
+  const q = query.trim().toLowerCase()
+  const filteredDatasets = datasetList.filter(
+    (d) => !q || `${d.dataset_id} ${d.name} ${d.file} ${d.known_biases}`.toLowerCase().includes(q)
+  )
+  const filteredSources = sourceList.filter(
+    (s) => !q || `${s.source_id} ${s.title} ${s.url}`.toLowerCase().includes(q)
+  )
   const activePreview = previewFile ? previews[previewFile] : null
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div>
-        <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
-          Reference & Traceability Library
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
+        <div>
+          <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
+            Reference & Traceability Library
+          </div>
+          <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
+            Datasets, Lab Specs, DAG & Verified Sources
+          </h1>
         </div>
-        <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-          Datasets, Lab Specs, DAG & Verified Sources
-        </h1>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Filter datasets or sources (e.g. orders, SRC-001)..."
+          className="w-full md:w-80 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+        />
       </div>
 
       <div className="flex flex-wrap gap-2">
         {[
-          { id: 'datasets', label: `Dataset Catalog (${datasetList.length})` },
+          { id: 'datasets', label: `Dataset Catalog (${filteredDatasets.length})` },
           { id: 'labs', label: `Lab Specs (${labSpecs.length})` },
           { id: 'dag', label: 'Prerequisite DAG' },
           { id: 'glossary', label: 'Analytics Glossary' },
@@ -213,7 +230,7 @@ export const ReferencePage: React.FC = () => {
 
       {tab === 'sources' && (
         <div className="grid sm:grid-cols-2 gap-4">
-          {sourceList.map((s) => (
+          {filteredSources.map((s) => (
             <a
               key={s.source_id}
               href={s.url}

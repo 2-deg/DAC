@@ -39,10 +39,25 @@ export const Navbar: React.FC = () => {
       <header className="sticky top-0 z-40 h-14 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-7 h-7 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center font-mono-code text-xs font-bold shadow-xs">
-              DA
-            </div>
-            <span className="font-editorial text-[15px] tracking-tight text-[var(--text-primary)]">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className="text-[var(--accent)] shrink-0"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="8" cy="15" r="1.75" fill="currentColor" />
+              <circle cx="12" cy="9" r="1.75" fill="currentColor" />
+              <circle cx="16.5" cy="13" r="1.75" fill="currentColor" />
+              <path d="M9.2 13.8L11 10.4M13.3 10.2L15.3 11.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <span className="font-mono-code text-xs font-semibold tracking-wider uppercase text-[var(--text-primary)]">
+              DAU
+            </span>
+            <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
+            <span className="hidden sm:inline text-[13px] font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
               Data Analytics Universe
             </span>
           </Link>
@@ -81,10 +96,11 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               title={`Switch theme (${lastEffectName})`}
-              aria-label="Toggle light and dark theme"
-              className="p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              aria-label="Cycle theme (Dark, Light, Sepia)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              <span className="hidden lg:inline font-mono-code text-[11px] capitalize">{theme}</span>
             </button>
 
             <button

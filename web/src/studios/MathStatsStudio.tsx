@@ -132,30 +132,54 @@ export const MathStatsStudio: React.FC = () => {
     return { b0, b1, r2, chartData }
   }, [trueSlope, noise, addOutlier])
 
+  const LAB_META: Record<typeof lab, { num: string; label: string; formula: string; takeaway: string }> = {
+    clt: { num: '01', label: 'Central Limit Theorem', formula: 'SE = σ / √n', takeaway: 'Sample means converge to Normal as n grows, regardless of population skew.' },
+    bayes: { num: '02', label: 'Bayes Base-Rate Lab', formula: 'P(D|+) = P(+|D)P(D) / P(+)', takeaway: 'Rare events produce high false-positive rates even with 95% test sensitivity.' },
+    ab: { num: '03', label: 'A/B Test & p-Value', formula: 'z = (p̂₂ − p̂₁) / SE_pooled', takeaway: 'Statistical significance depends on both effect size and per-arm sample size.' },
+    regression: { num: '04', label: 'OLS Regression', formula: 'ŷ = β₀ + β₁x + ε', takeaway: 'A single high-leverage outlier can violently tilt an ordinary least squares slope.' },
+    simpson: { num: '05', label: "Simpson's Paradox", formula: 'E[Y|X] ≠ Σ E[Y|X,Z]P(Z)', takeaway: 'Aggregated conversion trends can reverse completely once stratified by confounder Z.' },
+    ci: { num: '06', label: '95% CI Coverage', formula: 'CI = x̄ ± 1.96 · (s / √n)', takeaway: '95% of repeated intervals capture the true mean μ — not a 95% probability on μ.' },
+    ts: { num: '07', label: 'Time-Series & Rolling Avg', formula: 'SMA_k(t) = (1/k) Σ y_{t−i}', takeaway: 'Moving averages smooth short-term noise to expose underlying trend and seasonality.' },
+  }
+  const activeMeta = LAB_META[lab]
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
-        {[
-          { id: 'clt', label: '1. Central Limit Theorem' },
-          { id: 'bayes', label: '2. Bayes Base-Rate Lab' },
-          { id: 'ab', label: '3. A/B Test & p-Value' },
-          { id: 'regression', label: '4. OLS Regression' },
-          { id: 'simpson', label: "5. Simpson's Paradox" },
-          { id: 'ci', label: '6. 95% CI Coverage' },
-          { id: 'ts', label: '7. Time-Series & Rolling Avg' },
-        ].map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setLab(t.id as typeof lab)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-              lab === t.id
-                ? 'bg-[var(--accent)] text-white'
-                : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+    <div className="space-y-5">
+      {/* Numbered Scientific Experiment Selector */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        {(Object.keys(LAB_META) as Array<typeof lab>).map((id) => {
+          const item = LAB_META[id]
+          const active = lab === id
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setLab(id)}
+              className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                active
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 hover:border-[var(--border-strong)]'
+              }`}
+            >
+              <div className={`text-[10px] font-mono-code font-semibold ${active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}`}>
+                LAB {item.num}
+              </div>
+              <div className="text-xs font-semibold text-[var(--text-primary)] line-clamp-1 mt-0.5">
+                {item.label}
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Live Governing Formula & Takeaway Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="font-mono-code text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+            {activeMeta.formula}
+          </span>
+          <span className="text-xs text-[var(--text-secondary)]">{activeMeta.takeaway}</span>
+        </div>
       </div>
 
       {lab === 'clt' && (
@@ -213,7 +237,7 @@ export const MathStatsStudio: React.FC = () => {
                 <XAxis dataKey="bin" tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
                 <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
                 <Tooltip contentStyle={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }} />
-                <Bar dataKey="count" fill="#0284c7" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="var(--accent)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

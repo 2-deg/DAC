@@ -56,6 +56,27 @@ export const CleaningEdaStudio: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* Live Schema Contract & Bias Alert Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs">
+        <div className="flex flex-wrap items-center gap-3 font-mono-code">
+          <span className="text-[var(--text-primary)] font-semibold">
+            Retained: {processed.rows.length}/{raw.length} rows ({raw.length ? Math.round((processed.rows.length / raw.length) * 100) : 0}%)
+          </span>
+          <span className="text-[var(--text-muted)]">·</span>
+          <span className="text-[var(--accent)]">Mean ₹{Math.round(processed.mean).toLocaleString('en-IN')}</span>
+          <span className="text-[var(--emerald)]">Median ₹{Math.round(processed.median).toLocaleString('en-IN')}</span>
+        </div>
+        {dropMissingRatings ? (
+          <span className="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-400 font-mono-code text-[11px] font-semibold">
+            ⚠ MNAR Survivorship Bias Active
+          </span>
+        ) : (
+          <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-[var(--emerald)] font-mono-code text-[11px]">
+            Missing Ratings Preserved ({processed.missingRatings})
+          </span>
+        )}
+      </div>
+
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: '1. Remove Duplicates', checked: dedup, set: setDedup, note: 'Drops duplicate order_id rows' },

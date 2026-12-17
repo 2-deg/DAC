@@ -20,7 +20,7 @@ with ZipFile(ROOT / 'web/public/assets/BazaarPulse_Excel_Practice.xlsx') as work
     orders = []
     for row in sheet(1):
         net = Decimal(row['E']) * prices[row['D']] * (1 - Decimal(row['F'])) if row['G'] == 'Delivered' else 0
-        orders.append(dict(order=row['A'], date=row['B'], city=row['C'], status=row['G'], netPaise=int(net*100)))
+        orders.append(dict(order=row['A'], date=row['B'], sku=row['D'], city=row['C'], status=row['G'], netPaise=int(net*100)))
     assert len(orders) == 8 and sum(r['netPaise'] for r in orders) == 1085500
     assert sum(r['netPaise'] for r in orders if r['city'] == 'Mumbai') == 614500
 result = json.dumps(orders, indent=2) + '\n'

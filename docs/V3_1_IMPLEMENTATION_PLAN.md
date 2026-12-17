@@ -37,7 +37,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c11/)) |
 | M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c12/)) |
 | M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c13/)) |
-| M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Pending / Pending / Pending |
+| M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c14/)) |
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Pending / Pending / Pending |
 | M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Pending / Pending / Pending |
 | M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
@@ -181,6 +181,12 @@ Extract the actual eight workbook orders, reconstruct revenue from the shipped f
 
 C13: regenerated eight order records from shipped XLSX XML with exact integer paise, verified ₹6,145 Mumbai and ₹10,855 overall. Nine criteria/empty-group browser cells and three clean mobile axe scans; mobile table inspected in its scroll region.
 
-### Next task — C14: lookup mastery
+### Completed — C14: lookup mastery
 
 Read the actual Product_Catalog and expose how a key resolves to a matching row and return column. Separate exact matching from approximate brackets; demonstrate unsorted failure only with a clearly labelled reordered example, since shipped SKUs are sorted. Add leftward/duplicate or two-axis lookup behavior where appropriate.
+
+C14: verified shipped catalog fixture and actual order–SKU links. Nine browser cells exercised repaired ₹800 return, missing/zero/blank, reverse search, brackets, matrix lookup and enrichment; three clean axe scans. Mobile audit inspected.
+
+### Next task — C15: dynamic arrays and spills
+
+Use the eight shipped order rows to expose FILTER, SORT and UNIQUE, then show editable spill obstructions and the effect of LET. Preserve the original Excel lesson and source workbook.

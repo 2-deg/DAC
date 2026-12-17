@@ -1,0 +1,30 @@
+[
+  {
+    "sku": "SKU-101",
+    "name": "Cold-Pressed Almond Oil 1L",
+    "price": 600,
+    "category": "Grocery",
+    "row": 2
+  },
+  {
+    "sku": "SKU-102",
+    "name": "Artisan Arabica Coffee 500g",
+    "price": 450,
+    "category": "Beverages",
+    "row": 3
+  },
+  {
+    "sku": "SKU-103",
+    "name": "Organic Basmati Rice 5kg",
+    "price": 800,
+    "category": "Grocery",
+    "row": 4
+  },
+  {
+    "sku": "SKU-104",
+    "name": "Stainless Insulated Flask",
+    "price": 950,
+    "category": "Home",
+    "row": 5
+  }
+]

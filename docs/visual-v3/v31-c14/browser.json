@@ -1,0 +1,101 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "lookupRepair": true,
+    "missingZeroBlank": true,
+    "reverse": true,
+    "threshold": true,
+    "matrix": true,
+    "enrichment": true,
+    "axe": "not run"
+  }
+]

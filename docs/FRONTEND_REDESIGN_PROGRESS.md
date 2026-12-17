@@ -6,8 +6,8 @@ Status vocabulary: `Completed` | `Partially implemented` | `Not implemented` | `
 |---|---|---|---|
 | **Phase 0 — Exhaustive Audit** | `Verified` | 223-file inventory, constraint audit, updated READMEs (`ed390a4`) | None |
 | **Phase 1 — Design Architecture** | `Completed` | Dark/Light/Sepia Fanout/Linear tokens in `web/src/index.css` (`cfe2b6f`) | Add animated pipeline keyframes |
-| **Phase 2 — Global App Shell** | `Partially implemented` | Rebuilding `Navbar.tsx` + editorial footer in `App.tsx` now | Complete shell rebuild & verify |
-| **Phase 3 — Landing Experience** | `Partially implemented` | Editorial hero + 12-module Knowledge Map (`cfe2b6f`, `a6e4d27`) | Add animated Raw→Decision pipeline SVG, BazaarPulse editorial feature, asymmetric compositions |
+| **Phase 2 — Global App Shell** | `Completed` | Custom DAU SVG monogram, 3-mode Theme pill (`Dark`/`Light`/`Sepia`), 3-column architectural editorial Footer (`App.tsx`, `Navbar.tsx`) | — |
+| **Phase 3 — Landing Experience** | `Completed` | Editorial hero, interactive 4-stage Raw→Decision pipeline (`DataPipelineHero.tsx`), asymmetric BazaarPulse Commerce universe showcase, 12-module Knowledge Map, pathways & 6-studio index | — |
 | **Phase 4 — Curriculum & Lessons** | `Partially implemented` | 12-module jump-index (`9cf0172`), Focus Mode `f` (`a6e4d27`), unwrapped titles (`40913a0`) | Vertical mobile timeline polish & lesson header decluttering |
 | **Phase 5 — Interactive Studios** | `Not implemented` | Hairline styling applied (`70839be`), but studios still share generic wrapper | Give each of the 6 studios a specialized workspace header & subject-specific framing |
 | **Phase 6 — Remaining Routes** | `Partially implemented` | Hairline tokens unified (`70839be`) | Distinct editorial compositions for Assessments, Workplace, Stories, Portfolio, Dashboard, Reference |

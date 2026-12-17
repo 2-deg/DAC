@@ -222,8 +222,55 @@ export const LandingPage: React.FC = () => {
 
       {/* 2. INTERACTIVE KNOWLEDGE ECOSYSTEM MAP */}
       {/* Interactive Raw Data -> Executive Decision Pipeline */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 space-y-8">
         <DataPipelineHero />
+
+        {/* Asymmetric BazaarPulse Commerce Universe Strip */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-[var(--border-subtle)]">
+          <div className="lg:col-span-5 space-y-3">
+            <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--accent)]">
+              One Cohesive Business Universe
+            </div>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+              Built around BazaarPulse Commerce.
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              No disconnected toy iris datasets. Every SQL join, Python cleaning contract, A/B test, and executive memo runs on the same realistic Indian e-commerce &amp; SaaS dataset ecosystem.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link
+                to="/workplace"
+                className="text-xs font-mono-code px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors"
+              >
+                Open Virtual Workplace →
+              </Link>
+              <Link
+                to="/reference"
+                className="text-xs font-mono-code px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                Inspect 7 CSVs + SQLite DB
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {[
+              { name: 'Mira Nair', role: 'Junior Analyst', note: 'Surfaces real learner traps' },
+              { name: 'Arjun Mehta', role: 'Principal Mentor', note: 'Guards denominators & rigor' },
+              { name: 'Tara Kapoor', role: 'VP of Growth', note: 'Urgent executive briefs' },
+              { name: 'Dev Sharma', role: 'Data Engineer', note: 'Schemas, pipelines & SLAs' },
+            ].map((c) => (
+              <div
+                key={c.name}
+                className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-1"
+              >
+                <div className="text-xs font-semibold text-[var(--text-primary)]">{c.name}</div>
+                <div className="text-[11px] font-mono-code text-[var(--accent)]">{c.role}</div>
+                <div className="text-[11px] text-[var(--text-muted)] leading-snug pt-0.5">{c.note}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="knowledge-map" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40">

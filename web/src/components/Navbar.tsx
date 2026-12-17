@@ -96,10 +96,11 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               title={`Switch theme (${lastEffectName})`}
-              aria-label="Toggle light and dark theme"
-              className="p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              aria-label="Cycle theme (Dark, Light, Sepia)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              <span className="hidden lg:inline font-mono-code text-[11px] capitalize">{theme}</span>
             </button>
 
             <button

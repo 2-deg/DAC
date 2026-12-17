@@ -1,3 +1,4 @@
+import './case-file.css'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
@@ -116,7 +117,7 @@ function renderVisualSection(
       <section
         key={idx}
         id={`sec-${idx}`}
-        className="scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-5 space-y-2"
+        className="scroll-mt-28 border-t border-[var(--border-strong)] py-4 space-y-2"
       >
         <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-code uppercase tracking-wider text-[var(--accent)] font-semibold">
           <Target className="w-3.5 h-3.5" /> What You Will Master
@@ -326,7 +327,7 @@ export const LessonStudioPage: React.FC = () => {
   const modTitle = curriculum.modules.find((m) => m.module_id === lesson.module_id)?.title || ''
 
   return (
-    <div className={`overflow-x-clip ${focusMode ? 'fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-primary)]' : ''}`}>
+    <div className={`case-file overflow-x-clip ${focusMode ? 'fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-primary)]' : ''}`}>
       {/* Minimal Contextual Sticky Lesson Bar + 3px Scroll Progress */}
       <div className="sticky top-14 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/92 backdrop-blur-md">
         <div className="h-[3px] w-full bg-[var(--bg-secondary)]">
@@ -517,7 +518,8 @@ export const LessonStudioPage: React.FC = () => {
               )}
             </div>
 
-            <h1 className="text-[26px] sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.2]">
+            <div className="case-file-kicker">BAZAARPULSE FIELD JOURNAL / CASE {String(idx+1).padStart(2,'0')}</div>
+            <h1 className="case-file-title">
               {lesson.title}
             </h1>
 
@@ -567,6 +569,11 @@ export const LessonStudioPage: React.FC = () => {
             })()}
           </div>
         </header>
+
+        <details className="case-file-index" key={lesson.lesson_id}>
+          <summary>Open the investigation index</summary>
+          <ol>{lesson.sections.map((section,i)=><li key={i}><a href={`#sec-${i}`}><span>{String(i+1).padStart(2,'0')}</span>{toLearnerHeading(section.heading)}</a></li>)}</ol>
+        </details>
 
         {/* Personal Notes Drawer */}
         {notesOpen && (

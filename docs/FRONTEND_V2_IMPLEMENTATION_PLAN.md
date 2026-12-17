@@ -1,6 +1,6 @@
 # V2 implementation checkpoint
 
-Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell implemented and rendered; Phase 4 landing underway. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
+Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell implemented and rendered; Phase 4 landing implemented and rendered; Phase 5 knowledge atlas and shared case-file foundation rendered; Phase 6 specialized studios next. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
 
 | Phase | Exit evidence |
 |---|---|
@@ -17,7 +17,7 @@ Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three 
 
 ## Exact continuation checkpoint
 
-Preview selector: `/concept`; independent prototypes: `/concept/a`, `/concept/b`, `/concept/c`. Unified direction: `/concept/unified`, with one synthetic checkout investigation and shared state across Discovery (Atlas), Understanding (Ledger), and Experimentation (Workbench). See the [captured visual review](visual-v2/README.md). User approved the unified direction for implementation. After approval, extend Atlas to discovery and knowledge navigation, Ledger to lesson/case reasoning, and Workbench to subject-specific studio and workplace compositions.
+Preview selector: `/concept`; independent prototypes: `/concept/a`, `/concept/b`, `/concept/c`. Unified direction: `/concept/unified`, with one synthetic checkout investigation and shared state across Discovery (Atlas), Understanding (Ledger), and Experimentation (Workbench). See the [captured visual review](visual-v2/README.md). User approved the unified direction for implementation. The branch now uses Atlas for discovery and knowledge navigation and a shared Ledger foundation for lessons. Next, build subject-specific studio and workplace compositions, deepen lesson art direction, and finish mobile and release review. See [implementation evidence](visual-v2/implementation/README.md).
 
 Fanout text extraction showed a short proposition before pathway selection; no rendered Fanout inspection. Codrops' public index provided editorial typography and interaction case-study context through its article summaries and thumbnail descriptions, not a rendered-site comparison. Neither reference is a dependency. Own desktop/mobile renders, baseline comparison and interaction review remain mandatory.
 

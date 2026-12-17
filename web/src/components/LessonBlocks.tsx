@@ -27,9 +27,9 @@ export const StorySceneCard: React.FC<{ heading: string; body: string }> = ({ he
   const quoteMatch = body.match(/\*?"([^"]{15,})"\*?/)
 
   return (
-    <section className="rounded-2xl border border-sky-500/25 bg-gradient-to-br from-sky-500/[0.06] via-transparent to-emerald-500/[0.04] p-5 sm:p-7 space-y-4">
+    <section className="case-scene border-y border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-5 sm:px-6 sm:py-7 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
           <MessageSquare className="w-4 h-4" />
           BazaarPulse Workplace Scene
         </div>

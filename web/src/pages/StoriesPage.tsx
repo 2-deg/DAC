@@ -16,6 +16,7 @@ import {
 import storyboardsRaw from '../data/comic_and_doodle_storyboards.json'
 import refDocs from '../data/reference_docs.json'
 import { RichMarkdown } from '../components/RichMarkdown'
+import { CharacterAvatar } from '../components/BazaarPulseIllustrations'
 
 interface Storyboard {
   storyboard_id: string
@@ -195,8 +196,9 @@ export const StoriesPage: React.FC = () => {
             {sb.characters.map((ch) => (
               <span
                 key={ch}
-                className="text-xs font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium pl-1 pr-2.5 py-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)]"
               >
+                <CharacterAvatar name={ch} className="w-5 h-5" />
                 {ch}
               </span>
             ))}

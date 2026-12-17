@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { Navbar } from './components/Navbar'
+import { MobileBottomNav } from './components/MobileBottomNav'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LandingPage } from './pages/LandingPage'
 
@@ -56,9 +57,9 @@ export const App: React.FC = () => {
           >
             Skip to main content
           </a>
-          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] pb-14 md:pb-0">
             <Navbar />
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
               <ErrorBoundary>
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
@@ -109,6 +110,7 @@ export const App: React.FC = () => {
                 </div>
               </div>
             </footer>
+            <MobileBottomNav />
           </div>
         </BrowserRouter>
       </ProgressProvider>

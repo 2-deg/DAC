@@ -1,17 +1,5 @@
-import { CapstoneExhibits } from '../lesson-visuals/CapstoneExhibits'
-import { EngineeringExhibits } from '../lesson-visuals/EngineeringExhibits'
-import { ModelExhibits } from '../lesson-visuals/ModelExhibits'
-import { BusinessExhibits } from '../lesson-visuals/BusinessExhibits'
-import { BIExhibits } from '../lesson-visuals/BIExhibits'
-import { VisualExhibits } from '../lesson-visuals/VisualExhibits'
-import { QualityExhibits } from '../lesson-visuals/QualityExhibits'
-import { PythonExhibits } from '../lesson-visuals/PythonExhibits'
-import { RelationalExhibits } from '../lesson-visuals/RelationalExhibits'
-import { WorkbookExhibits } from '../lesson-visuals/WorkbookExhibits'
-import { InferenceExhibits } from '../lesson-visuals/InferenceExhibits'
-import { Foundation } from '../lesson-visuals/Foundation'
 import './case-file.css'
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -31,7 +19,7 @@ import {
   Type,
 } from 'lucide-react'
 import curriculum from '../data/curriculum.json'
-import lessonsContent from '../data/lessons_content.json'
+import lessonLoaders from 'virtual:dau-lesson-records'
 import { RichMarkdown } from '../components/RichMarkdown'
 import { extractCitedSources } from '../components/CitationBadge'
 import {
@@ -62,7 +50,23 @@ type LessonRecord = {
   unlocks: string[]
 }
 
-const LESSONS_MAP = lessonsContent as Record<string, LessonRecord>
+const Exhibit01 = lazy(() => import('../lesson-visuals/Foundation').then(m => ({ default: m.Foundation })))
+const Exhibit02 = lazy(() => import('../lesson-visuals/InferenceExhibits').then(m => ({ default: m.InferenceExhibits })))
+const Exhibit03 = lazy(() => import('../lesson-visuals/WorkbookExhibits').then(m => ({ default: m.WorkbookExhibits })))
+const Exhibit04 = lazy(() => import('../lesson-visuals/RelationalExhibits').then(m => ({ default: m.RelationalExhibits })))
+const Exhibit05 = lazy(() => import('../lesson-visuals/PythonExhibits').then(m => ({ default: m.PythonExhibits })))
+const Exhibit06 = lazy(() => import('../lesson-visuals/QualityExhibits').then(m => ({ default: m.QualityExhibits })))
+const Exhibit07 = lazy(() => import('../lesson-visuals/VisualExhibits').then(m => ({ default: m.VisualExhibits })))
+const Exhibit08 = lazy(() => import('../lesson-visuals/BIExhibits').then(m => ({ default: m.BIExhibits })))
+const Exhibit09 = lazy(() => import('../lesson-visuals/BusinessExhibits').then(m => ({ default: m.BusinessExhibits })))
+const Exhibit10 = lazy(() => import('../lesson-visuals/ModelExhibits').then(m => ({ default: m.ModelExhibits })))
+const Exhibit11 = lazy(() => import('../lesson-visuals/EngineeringExhibits').then(m => ({ default: m.EngineeringExhibits })))
+const Exhibit12 = lazy(() => import('../lesson-visuals/CapstoneExhibits').then(m => ({ default: m.CapstoneExhibits })))
+const exhibits = [Exhibit01, Exhibit02, Exhibit03, Exhibit04, Exhibit05, Exhibit06, Exhibit07, Exhibit08, Exhibit09, Exhibit10, Exhibit11, Exhibit12]
+const records = Object.fromEntries(Object.entries(lessonLoaders).map(([key, load]) => [key, lazy(async () => {
+  const { default: lesson } = await load()
+  return { default: () => <LessonReader key={key} lesson={lesson as LessonRecord} lessonId={key} /> }
+})]))
 
 /**
  * Strip duplicate H1 title (# M01-C01-L01: ...) and duplicate metadata line
@@ -199,14 +203,19 @@ function renderVisualSection(
   )
 }
 
+const LessonSections = React.memo(function LessonSections({ lesson }: { lesson: LessonRecord }) {
+  return lesson.sections.map((sec, idx) => renderVisualSection(lesson.lesson_id, lesson.module_id, sec, idx))
+})
+
 export const LessonStudioPage: React.FC = () => {
   const { id } = useParams<{ id: string }>()
   const rawId = id || 'M01-C01-L01'
-  const lessonId =
-    LESSONS_MAP[rawId]
-      ? rawId
-      : Object.keys(LESSONS_MAP).find((k) => k.endsWith(`-${rawId}`)) || rawId
-  const lesson = LESSONS_MAP[lessonId]
+  const lessonId = Object.hasOwn(records, rawId) ? rawId : Object.keys(records).find(k => k.endsWith(`-${rawId}`))
+  const Record = lessonId ? records[lessonId] : undefined
+  return Record ? <Record /> : <LessonReader lessonId={rawId} />
+}
+
+function LessonReader({ lesson, lessonId }: { lesson?: LessonRecord; lessonId: string }) {
   const meta = curriculum.lessons.find((l) => l.lesson_id === lessonId)
   const { state, toggleLessonComplete, toggleBookmark, saveNote, setLastVisitedLesson } = useProgress()
 
@@ -275,7 +284,9 @@ export const LessonStudioPage: React.FC = () => {
   }, [])
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const section = /^#(sec-\d+)$/.exec(window.location.hash)?.[1]
+    if (section) document.getElementById(section)?.scrollIntoView({ block: 'start' })
+    else if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
     if (lesson) {
       setLastVisitedLesson(lesson.lesson_id)
       document.title = `${lesson.title} · Data Analytics Universe`
@@ -336,6 +347,7 @@ export const LessonStudioPage: React.FC = () => {
   const isCompleted = state.completedLessons.includes(lesson.lesson_id)
   const isBookmarked = state.bookmarkedLessons.includes(lesson.lesson_id)
   const currentNote = state.lessonNotes[lesson.lesson_id] || ''
+  const Exhibit = exhibits[Number(lesson.module_id.slice(1)) - 1]
   const modTitle = curriculum.modules.find((m) => m.module_id === lesson.module_id)?.title || ''
 
   return (
@@ -587,29 +599,9 @@ export const LessonStudioPage: React.FC = () => {
           <ol>{lesson.sections.map((section,i)=><li key={i}><a href={`#sec-${i}`}><span>{String(i+1).padStart(2,'0')}</span>{toLearnerHeading(section.heading)}</a></li>)}</ol>
         </details>
 
-        {lesson.module_id === 'M01' && <Foundation key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M02' && <InferenceExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M03' && <WorkbookExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M04' && <RelationalExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M05' && <PythonExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M06' && <QualityExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M07' && <VisualExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M08' && <BIExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M09' && <BusinessExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M10' && <ModelExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M11' && <EngineeringExhibits key={lesson.lesson_id} chapter={idx + 1} />}
-
-        {lesson.module_id === 'M12' && <CapstoneExhibits key={lesson.lesson_id} chapter={idx + 1} />}
+        {Exhibit && <Suspense fallback={<div className="lesson-exhibit min-h-48" role="status">Loading field exhibit…</div>}>
+          <Exhibit key={lesson.lesson_id} chapter={idx + 1} />
+        </Suspense>}
 
         {/* Personal Notes Drawer */}
         {notesOpen && (
@@ -645,9 +637,7 @@ export const LessonStudioPage: React.FC = () => {
 
         {/* Visual Storyboard Sections */}
         <div className={`space-y-6 ${textSize === 'lg' ? 'text-[17px] leading-relaxed' : ''}`}>
-          {lesson.sections.map((sec, sIdx) =>
-            renderVisualSection(lesson.lesson_id, lesson.module_id, sec, sIdx)
-          )}
+          <LessonSections lesson={lesson} />
         </div>
 
         {/* Embedded Quick Knowledge Check */}

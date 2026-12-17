@@ -82,9 +82,9 @@ export const App: React.FC = () => {
             <Route path="*" element={
           <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
             <Navbar />
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
-              <ErrorBoundary>
-                <Suspense fallback={<PageLoader />}>
+            <ErrorBoundary>
+              <Suspense fallback={<main id="main-content" tabIndex={-1} className="flex-1"><PageLoader /></main>}>
+                <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
                   <Routes>
                     <Route path="/" element={<UnifiedUniverse landing />} />
                     <Route path="/curriculum" element={<CurriculumPage />} />
@@ -116,10 +116,10 @@ export const App: React.FC = () => {
                       }
                     />
                   </Routes>
-                </Suspense>
-              </ErrorBoundary>
-            </main>
-            <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets ↗</Link></footer>
+                </main>
+                <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets ↗</Link></footer>
+              </Suspense>
+            </ErrorBoundary>
           </div>
             } />
           </Routes>

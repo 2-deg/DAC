@@ -5,8 +5,10 @@ import cleaningLog from '../data/cleaning_decision_log.json'
 type RawRow = Record<string, string>
 const previews = datasetPreviews as Record<string, { filename: string; columns: string[]; total_rows: number; sample_rows: RawRow[] }>
 
+const RAW_ORDERS = previews['bazaarpulse_orders_raw.csv']?.sample_rows || []
+
 export const CleaningEdaStudio: React.FC = () => {
-  const raw = previews['bazaarpulse_orders_raw.csv']?.sample_rows || []
+  const raw = RAW_ORDERS
   const [dedup, setDedup] = useState(false)
   const [normalizeCity, setNormalizeCity] = useState(false)
   const [flagOutliers, setFlagOutliers] = useState(false)

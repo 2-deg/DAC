@@ -25,7 +25,7 @@ export const PortfolioPage: React.FC = () => {
         <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
           Portfolio Project Centre
         </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
           Build Proof-of-Work Capstones
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
@@ -81,7 +81,7 @@ export const PortfolioPage: React.FC = () => {
         </button>
       </div>
 
-      <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
         <RichMarkdown content={tab === 'projects' ? docs['portfolio_projects.md'] || '' : docs['role_pathways.md'] || ''} />
       </div>
     </div>

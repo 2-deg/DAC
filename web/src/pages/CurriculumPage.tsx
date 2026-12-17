@@ -61,7 +61,7 @@ export const CurriculumPage: React.FC = () => {
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Complete 12-Module Roadmap
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
             Curriculum & Learning Studio
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">

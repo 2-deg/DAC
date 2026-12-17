@@ -75,7 +75,7 @@ export const StudiosPage: React.FC = () => {
             <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
               Interactive Laboratories
             </div>
-            <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+            <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
               Data Analytics Studios
             </h1>
           </div>
@@ -110,7 +110,7 @@ export const StudiosPage: React.FC = () => {
         </div>
 
         <div
-          className={`rounded-3xl border-2 ${STUDIO_THEMES[activeTab]?.border || 'border-[var(--border-subtle)]'} bg-[var(--bg-elevated)] ${STUDIO_THEMES[activeTab]?.bgClass || ''} p-5 sm:p-7 space-y-5`}
+          className={`rounded-xl border-2 ${STUDIO_THEMES[activeTab]?.border || 'border-[var(--border-subtle)]'} bg-[var(--bg-elevated)] ${STUDIO_THEMES[activeTab]?.bgClass || ''} p-5 sm:p-7 space-y-5`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
             <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">

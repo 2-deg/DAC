@@ -24,7 +24,7 @@ export const ConceptFlashcardStrip: React.FC = () => {
   }
 
   return (
-    <section className="premium-card rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4">
+    <section className="premium-card rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-mono-code uppercase tracking-wider text-[var(--accent)] font-semibold">
           <Sparkles className="w-3.5 h-3.5" /> 30-Second Concept Flashcards

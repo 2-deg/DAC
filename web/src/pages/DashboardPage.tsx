@@ -61,7 +61,7 @@ export const DashboardPage: React.FC = () => {
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Personalized Learning Dashboard
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
             Your Real Analytical Progress
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">

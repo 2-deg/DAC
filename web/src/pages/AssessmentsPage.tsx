@@ -80,7 +80,7 @@ export const AssessmentsPage: React.FC = () => {
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Assessment & Interview Centre
           </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
             Practice, Verify & Master
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
@@ -211,7 +211,7 @@ export const AssessmentsPage: React.FC = () => {
       {tab === 'exam' && (
         <div className="space-y-6">
           {examQuestions.length === 0 ? (
-            <div className="p-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-center space-y-4">
+            <div className="p-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-center space-y-4">
               <Clock className="w-8 h-8 text-[var(--accent)] mx-auto" />
               <h2 className="font-editorial text-2xl text-[var(--text-primary)]">15-Minute Timed Mock Exam</h2>
               <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
@@ -300,7 +300,7 @@ export const AssessmentsPage: React.FC = () => {
             </div>
             <button
               onClick={() => setFlipped((f) => !f)}
-              className="w-full min-h-[240px] p-8 rounded-3xl border-2 border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent)] transition-all text-left flex flex-col justify-between cursor-pointer"
+              className="w-full min-h-[240px] p-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--accent)] transition-all text-left flex flex-col justify-between cursor-pointer"
             >
               <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">
                 {flipped ? 'Answer / Explanation (click to flip back)' : 'Concept Prompt (click to reveal answer)'}
@@ -337,19 +337,19 @@ export const AssessmentsPage: React.FC = () => {
       })()}
 
       {tab === 'diagnostic' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['diagnostic_assessment.md'] || ''} />
         </div>
       )}
 
       {tab === 'interviews' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['case_and_sql_interviews.md'] || ''} />
         </div>
       )}
 
       {tab === 'practical' && (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={docs['practical_exercises.md'] || ''} />
         </div>
       )}

@@ -24,7 +24,7 @@ export const WorkplacePage: React.FC = () => {
         <div className="inline-flex items-center gap-1.5 text-xs font-mono-code uppercase tracking-wider text-[var(--emerald)]">
           <Briefcase className="w-3.5 h-3.5" /> BazaarPulse Commerce HQ
         </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-[var(--text-primary)] mt-1">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
           Virtual Analyst Workplace
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
@@ -124,7 +124,7 @@ export const WorkplacePage: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-9">
           <RichMarkdown content={tab === 'tickets' ? docs['virtual_workplace_tickets.md'] || '' : docs['bazaarpulse_bi_dashboard_spec.md'] || ''} />
         </div>
       )}

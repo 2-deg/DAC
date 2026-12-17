@@ -2,42 +2,42 @@
 @import "katex/dist/katex.min.css";
 
 :root {
-  --bg-primary: #f8f9fc;
-  --bg-secondary: #f0f2f7;
-  --bg-elevated: #ffffff;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text-primary: #0a0d14;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.08);
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F1F3F5;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: #E1E4E8;
+  --border-strong: #CBD2D9;
+  --text-primary: #171717;
+  --text-secondary: #606773;
+  --text-muted: #7B8494;
+  --accent: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.08);
   --emerald: #059669;
-  --amber: #d97706;
-  --coral: #e11d48;
-  --code-bg: #0b0e17;
-  --code-text: #e2e8f0;
+  --amber: #D97706;
+  --coral: #E11D48;
+  --code-bg: #111418;
+  --code-text: #E2E8F0;
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .dark {
-  --bg-primary: #06070a;
-  --bg-secondary: #0d0f14;
-  --bg-elevated: #12151e;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --text-primary: #f8fafc;
-  --text-secondary: #a1a8b8;
-  --text-muted: #6b7280;
-  --accent: #818cf8;
-  --accent-soft: rgba(129, 140, 248, 0.13);
-  --emerald: #34d399;
-  --amber: #fbbf24;
-  --coral: #fb7185;
-  --code-bg: #050609;
-  --code-text: #e2e8f0;
+  --bg-primary: #0B0D10;
+  --bg-secondary: #111418;
+  --bg-elevated: #171B20;
+  --border-subtle: #252A32;
+  --border-strong: #363D49;
+  --text-primary: #F2F4F7;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent: #8AB4F8;
+  --accent-soft: rgba(138, 180, 248, 0.12);
+  --emerald: #34D399;
+  --amber: #FBBF24;
+  --coral: #FB7185;
+  --code-bg: #080A0D;
+  --code-text: #E2E8F0;
 }
 
 html,

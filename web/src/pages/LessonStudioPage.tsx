@@ -1,3 +1,4 @@
+import { VisualExhibits } from '../lesson-visuals/VisualExhibits'
 import { QualityExhibits } from '../lesson-visuals/QualityExhibits'
 import { PythonExhibits } from '../lesson-visuals/PythonExhibits'
 import { RelationalExhibits } from '../lesson-visuals/RelationalExhibits'
@@ -592,6 +593,8 @@ export const LessonStudioPage: React.FC = () => {
         {lesson.module_id === 'M05' && <PythonExhibits key={lesson.lesson_id} chapter={idx + 1} />}
 
         {lesson.module_id === 'M06' && <QualityExhibits key={lesson.lesson_id} chapter={idx + 1} />}
+
+        {lesson.module_id === 'M07' && <VisualExhibits key={lesson.lesson_id} chapter={idx + 1} />}
 
         {/* Personal Notes Drawer */}
         {notesOpen && (

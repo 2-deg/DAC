@@ -1,5 +1,7 @@
 # Data Analytics Universe — Frontend Redesign Master Plan
 
+> Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
+
 ## Architectural Direction
 An original, calm, high-authority **Editorial Engineering** learning platform inspired by Fanout.sh and Linear:
 - **Themes:** Precision Dark (`#0B0D10` / `#111418` / `#171B20` / `#8AB4F8`), Editorial Light (`#FAFAFA` / `#F1F3F5` / `#FFFFFF` / `#2563EB`), and Warm Sepia (`#F8F3E8`).

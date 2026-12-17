@@ -11,4 +11,4 @@ React + TypeScript + Vite + Tailwind CSS v4 single-page application for Data Ana
 - `src/pages/` — 10 primary routes (`LandingPage`, `CurriculumPage`, `LessonStudioPage`, `StudiosPage`, `WorkplacePage`, `StoriesPage`, `AssessmentsPage`, `PortfolioPage`, `DashboardPage`, `ReferencePage`)
 - `src/components/` — Global shell (`Navbar`, `MobileBottomNav`), AST Markdown engine (`RichMarkdown`), interactive visual concept explorers, Mermaid diagrams, and flashcards
 - `src/studios/` — 6 specialized interactive analytics studios
-- `src/index.css` — Fanout/Linear-inspired Dark, Light, and Sepia design tokens
+- `src/index.css` — current baseline design tokens; see [Creative Direction V2](../docs/FRONTEND_CREATIVE_DIRECTION_V2.md) for authoritative direction

@@ -1,5 +1,7 @@
 # Frontend Structural Implementation — Persistent Task Queue
 
+> Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
+
 Statuses: `Pending` | `In progress` | `Implemented` | `Functionally verified` | `Visually verified` | `Blocked`
 
 | Task ID | Target | Status | Modified Files | Functional Evidence | Visual Evidence | Commit Hash | Remaining Limitations |

@@ -1,5 +1,7 @@
 # Data Analytics Universe — Fanout.sh-Inspired Frontend Redesign Plan
 
+> Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
+
 ## Objective
 Redesign the Data Analytics Universe frontend with a calm, intellectually rigorous, editorial engineering aesthetic inspired by `fanout.sh`, while preserving 100% of existing educational content (60 lessons, 6 interactive studios, SQLite-Wasm, datasets, assessments, portfolio projects, and learner progress).
 

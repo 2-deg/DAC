@@ -1,0 +1,13 @@
+# Data Analytics Universe — Creative Direction V2
+
+This document governs frontend design and visual acceptance. V1 specifications and verification reports are historical; neither appearance nor component structure is a compatibility contract.
+
+**Design objective:** Make the learner see raw events become a decision before asking them to read a pitch. Lead with one original visual experience, a short editorial headline and an obvious learning action. Treat type, artwork and whitespace as composition, not decoration; avoid default SaaS surfaces, gratuitous glow and ornamental motion. Derive a coherent identity from the selected prototype rather than inheriting a palette or copying Fanout.
+
+**Pipeline:** Use a visual system with four inspectable states: noisy events, structured rows, evidence with uncertainty, and a decision with a tradeoff. Use motion to indicate transformations; preserve states and explanations without motion, hover or a precision gesture. Label illustrative numbers separately from real computation. Keep additional detail on demand.
+
+**Experience by task:** Knowledge universe and curriculum orient and sequence; lessons prioritize reading, diagrams and practice; studios prioritize manipulation and results. Workplace prioritizes briefs and evidence; assessments prioritize question focus and feedback; portfolio prioritizes deliverables; dashboard prioritizes progress and next actions; stories prioritize pacing; reference prioritizes search and downloads. Share semantic primitives, not page compositions. Design mobile with its own visual crop, interaction controls and reading sequence.
+
+**Invariants:** Preserve 12 modules, 60 lessons, six studios, 66 MCQs, 12 industry cases, six portfolio briefs, datasets, diagrams, references and downloads, SQL execution, spreadsheet operations, statistical simulations and progress. Keep stable deep links or compatible redirects. Preserve keyboard operation, readable contrast, visible focus, comfortable touch targets, and reduced-motion equivalents.
+
+**Review gate:** Render three substantially different landing prototypes on desktop and mobile before selecting a direction. Compare with actual rendered Fanout references and production/baseline captures. Review typography, hierarchy, negative space, transitions, navigation, interaction discoverability and originality. Capture before/after on representative routes; independently verify feature parity and deployment behavior. Passing builds and responsive automation are necessary, not visual approval. No final PR until the transformation is ready for visual review; no merge without authorization.

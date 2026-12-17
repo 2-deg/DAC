@@ -4,7 +4,6 @@ import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { Navbar } from './components/Navbar'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { LandingPage } from './pages/LandingPage'
 
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage').then((m) => ({ default: m.CurriculumPage })))
 const LessonStudioPage = lazy(() => import('./pages/LessonStudioPage').then((m) => ({ default: m.LessonStudioPage })))
@@ -87,7 +86,7 @@ export const App: React.FC = () => {
               <ErrorBoundary>
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
-                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/" element={<UnifiedUniverse landing />} />
                     <Route path="/curriculum" element={<CurriculumPage />} />
                     <Route path="/lesson/:id" element={<LessonStudioPage />} />
                     <Route path="/studios" element={<StudiosPage />} />

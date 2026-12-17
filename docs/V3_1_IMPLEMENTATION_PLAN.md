@@ -29,7 +29,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c03/)) |
 | M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c04/)) |
 | M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c05/)) |
-| M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Pending / Pending / Pending |
+| M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c06/)) |
 | M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Pending / Pending / Pending |
 | M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Pending / Pending / Pending |
 | M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Pending / Pending / Pending |
@@ -133,6 +133,12 @@ Enhance the existing fee slider into a profit and marginal-slope plot, add const
 
 C05 passed nine width/theme cells, three expanded mobile axe scans, exact ₹22,500 peak and 83.0 dot product, and the mobile profit chart was inspected. Repaired canonical TeX escapes. M01 regression passed across all five canonical section deep links, all 11 sections per lesson, solution reveal, persisted completion, and no mobile page overflow; repository content verification passed.
 
-### Next task — C06: descriptive statistics
+### Completed — C06: descriptive statistics
 
 Inspect C06 and the existing statistics exhibit. Build an interactive sample comparison that isolates outlier effects and preserves the worked calculations and original activities. Use the original authored values where available; label new simulations. Continue through M02, then run its module regression.
+
+C06: nine viewport/theme cells, baseline quantities cross-checked independently, sample editing and reset, model picker and original whale-order explorer verified; three mobile axe scans clean. Mobile histogram/box plot and readouts inspected.
+
+### Next task — C07: conditional probability
+
+Use the authored 10,000-order scenario to compare the fraud and flagged denominators, with adjustable base rate and an auditable frequency table.

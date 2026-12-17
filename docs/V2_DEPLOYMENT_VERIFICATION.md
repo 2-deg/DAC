@@ -1,4 +1,4 @@
-# V2 deployment verification — RC3 preview published, hosted access blocked
+# V2 deployment verification — hosted app access blocked
 
 | Provider | Checked-in settings | Status |
 |---|---|---|
@@ -19,3 +19,7 @@ Production Netlify access was protected in the prior audit; RC2 is not deployed 
 - The [immutable local deployment control](release-evidence/rc3-local-deployment-smoke.log) passed the homepage, mobile Explore menu, direct C53 and refresh, six studio routes, real SQLite query, CSV download, theme persistence, global search and monitored browser/network checks. WASM was `application/wasm` (688,280 bytes), clean-orders CSV was `text/csv` (32,912 bytes), and the XLSX asset returned a 7,310-byte ZIP-format workbook (Vite preview did not supply a MIME type). Direct C53 and homepage returned the same local SPA shell. These are not hosted results.
 - **Vercel:** root and web-specific rewrites/configuration reviewed; no hosted test. **Render:** static build, publish path and rewrite configuration reviewed; no hosted test.
 - The [PR visual workflow](https://github.com/2-deg/DAC/actions/runs/50161941482) passed on the same PR head metadata: its 15-route × 9-width smoke check, prototype checks and artifact upload succeeded. It is separate from the 2,133-visit local RC3 matrix. GitHub reported the Node 20 actions-runtime deprecation warning; this did not fail the run.
+
+## RC4 final-review deployment gate
+
+The [RC4 source and artifact identifiers](V2_FINAL_RELEASE_CERTIFICATION.md#rc4-immutable-focus-fix-candidate) supersede RC3 for the focus fix only. Historical Netlify and Actions observations above belong to RC3. The [RC4 local deployment control](release-evidence/rc4-local-deployment-smoke.log) passed, but is not hosted validation. Use [PR #10 checks](https://github.com/2-deg/DAC/pull/10/checks) to distinguish the final head's builds from the historical checks. The [Netlify preview](https://deploy-preview-10--dac-k8us.netlify.app/) requires authorized access for hosted browser sign-off; no account or access settings have been changed. Vercel and Render remain configuration-only. Final human visual approval is required; do not merge.

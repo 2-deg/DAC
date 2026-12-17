@@ -1,4 +1,4 @@
-# V2 release certification — RC3 locally verified, hosted sign-off open
+# V2 release certification — RC3 history and RC4 final review
 
 ## Immutable candidates
 
@@ -40,3 +40,21 @@ A separate Chromium run reached all 60 canonical lessons at 390 px, operated one
 - **Uncontended repeat: 2,133 passed, 0 failed, 0 skipped** ([complete visit ledger](v2-rc3-matrix.json)). The full cross-product used 79 routes, three themes and widths 320/360/375/390/412/768/1024/1440/1920. Neither first-run timeout repeated. The matrix is not exhaustive manual interaction, visual or accessibility coverage.
 - **Review:** [PR #10](https://github.com/2-deg/DAC/pull/10), open and unmerged. The local certified source is the PR head. Netlify published its preview for this SHA, but the private preview prevents app verification; see the [deployment report](V2_DEPLOYMENT_VERIFICATION.md). Local certification is not hosted sign-off.
 - The exact-SHA GitHub push build passed. PR build and visual/prototype checks also passed; the hosted browser gate remains open. Evidence is saved separately from the source candidate to keep the PR head and preview pinned to the certified SHA.
+
+## RC4 immutable focus-fix candidate
+
+| Property | RC4 |
+|---|---|
+| Source commit, clean Git archive | `c7dfaac50cbc5959096bdab19d75bbb37767f58b` |
+| UTC build timestamp | `2026-12-17T21:33:43Z` |
+| Sorted `web/dist` manifest SHA-256 | `09cd5a34ca0544e5e033d0e8c1e9f1b505e531329797f012766f5adf05515a6a` |
+| `web/package-lock.json` SHA-256 | `79148a4bdef6d6090aedfcd800c9a1d74146eb372553d96f50451076fbe1760a` |
+| Runtime and harness | Node 22.22.3, Chromium 141.0.7390.0, Playwright 1.56.1; immutable Vite preview on 4184 |
+
+Clean `npm --prefix web ci`, production build and `npm run verify` (all 60 lessons and regression checks) passed. Source changes are limited to the deferred diagram focus behavior and focus indicator; no redesign or new feature. RC3's source, artifact identifiers, both route runs, reports and captures remain historical evidence; no RC3 pass is used for RC4. See the [keyboard](V2_ACCESSIBILITY_REPORT.md#rc4-deferred-diagram-focus) and [performance](V2_PERFORMANCE_REPORT.md#rc4-focus-fix-fresh-immutable-measurements) results.
+
+- The first unchanged RC4 matrix finished **2,128 passed, 5 failed, 0 skipped**. All failures were 5-second readiness timeouts on sepia lesson visits. The [first ledger](release-evidence/rc4-matrix-run1.json) and [five failure screenshots](release-evidence/rc4-matrix-run1-failures/) are retained; those visits are not counted as passes.
+- [Fresh interaction suite](release-evidence/rc4-interaction-suite.log): all 60 lesson exhibits, six studios, five applications and workplace persistence at 390 and 1440 px; 15 axe scans and five focused functional checks. The mobile deployment control passed locally, including search, theme, navigation, real SQLite query and downloads.
+- [45 RC4 screenshots](release-evidence/rc4-screens/) include the mobile/desktop landing, atlas and lessons, studio/application captures and keyboard-focus states. No rendered Fanout comparison, real Android hardware test or hosted browser sign-off is claimed.
+- **RC4 unchanged repeat: 2,133 passed, 0 failed, 0 skipped** across 79 routes × three themes × nine widths (320, 360, 375, 390, 412, 768, 1024, 1440, 1920). [Complete ledger](v2-rc4-matrix.json). No source, artifact, test or timeout changes between runs. The five first-run timeouts did not repeat; their cause was not established. This automated matrix does not prove usability or visual quality on every visit.
+- [PR #10](https://github.com/2-deg/DAC/pull/10) is the final human visual approval checkpoint. The evidence-only commit following the RC4 source records this exact candidate; it does not change build inputs. Hosted verification remains blocked and nothing is authorized to merge.

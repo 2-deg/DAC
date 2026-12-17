@@ -1,0 +1,93 @@
+[
+  {
+    "port": 4184,
+    "lcp": 3016,
+    "cls": 0,
+    "blocking": 261,
+    "shifts": [],
+    "jsBytes": 281002,
+    "tapWallMs": 174,
+    "top": [
+      {
+        "name": "(idle)",
+        "ms": 3905
+      },
+      {
+        "name": "(program)",
+        "ms": 473
+      },
+      {
+        "name": "/assets/index-CvZ5ZTrl.js",
+        "ms": 253
+      },
+      {
+        "name": "/assets/RichMarkdown-DJzw9tU6.js",
+        "ms": 227
+      },
+      {
+        "name": "(garbage collector)",
+        "ms": 20
+      },
+      {
+        "name": "/assets/LessonStudioPage-oVdEqh-F.js",
+        "ms": 16
+      },
+      {
+        "name": "query",
+        "ms": 13
+      },
+      {
+        "name": "",
+        "ms": 12
+      },
+      {
+        "name": "appendChild",
+        "ms": 7
+      },
+      {
+        "name": "querySelectorAll",
+        "ms": 7
+      },
+      {
+        "name": "createElement",
+        "ms": 5
+      },
+      {
+        "name": "InjectedScript",
+        "ms": 4
+      },
+      {
+        "name": "_queryEngine",
+        "ms": 4
+      },
+      {
+        "name": "serialize",
+        "ms": 3
+      },
+      {
+        "name": "createTextNode",
+        "ms": 3
+      },
+      {
+        "name": "set SharedWorker",
+        "ms": 3
+      },
+      {
+        "name": "innerSerialize",
+        "ms": 2
+      },
+      {
+        "name": "get URL",
+        "ms": 2
+      },
+      {
+        "name": "__toCommonJS",
+        "ms": 2
+      },
+      {
+        "name": "queryAll",
+        "ms": 2
+      }
+    ]
+  }
+]

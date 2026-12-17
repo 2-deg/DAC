@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Search dialog focus, Escape, navigation and history",
+    "passed": true
+  },
+  {
+    "name": "Theme persistence across reload",
+    "passed": true
+  },
+  {
+    "name": "Spreadsheet editing recalculates net revenue",
+    "passed": true
+  },
+  {
+    "name": "SQLite real query executes",
+    "passed": true
+  },
+  {
+    "name": "CSV download contains actual data",
+    "passed": true
+  }
+]

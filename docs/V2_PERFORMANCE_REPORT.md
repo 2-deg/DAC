@@ -1,4 +1,4 @@
-# V2 performance report — RC3 measured comparison
+# V2 performance report — RC3 and RC4 measured comparisons
 
 The production build now lazy-loads each studio independently, avoids unneeded SQL/chart dependencies when opening the workbook, and uses local system font fallbacks without Google Fonts requests. Existing routes remain separately code-split.
 
@@ -48,3 +48,17 @@ Single cold samples per route/candidate under the same Pixel 5 network and CPU s
 | C31 | 1,124 → 1,164 ms | 3,592 → 3,056 ms | .133 → 0 | 624,396 → 281,722 B | 10.6 → 8.1 MB | 6 → 0 |
 
 [Scroll captures](release-evidence/rc3-mobile-scroll.jsonl) show the initial reading experience; drawing a deferred diagram still incurs work, and these are not whole-session savings. A separate [motion probe](release-evidence/rc3-motion.jsonl) found a 240 ms route entry and a visible 550 ms theme transition in the sampled normal-motion run; reduced motion made the route animation effectively instantaneous and hid the theme overlay. Theme switching remained usable by touch. This did not evaluate physical-device GPU use or animation frame pacing.
+
+## RC4: focus fix, fresh immutable measurements
+
+The same uncontended three-cold-context protocol (Chromium 390×844, 4× CPU, reduced motion, 1.6 seconds after heading, no network throttle) was repeated on the [RC4 artifact](V2_FINAL_RELEASE_CERTIFICATION.md#rc4-immutable-focus-fix-candidate). [Raw measurements](release-evidence/performance-rc4.json). RC3 data above remain historical and do not certify RC4.
+
+| Route | LCP RC3 → RC4 | CLS RC3 → RC4 | Observed blocking RC3 → RC4 | Encoded JS RC3 → RC4 | Requests |
+|---|---:|---:|---:|---:|---:|
+| Home | 684 → 604 ms | 0 → 0 | 94 → 65 ms | 102,528 → 102,533 B | 4 → 4 |
+| Workbook | 764 → 684 ms | 0 → 0 | 210 → 120 ms | 105,031 → 105,037 B | 9 → 9 |
+| C53 lesson | 908 → 964 ms | 0 → 0 | 211 → 274 ms | 280,922 → 281,002 B | 18 → 18 |
+
+The C53 blocking sample is higher than RC3 but remains below the RC2 baseline of 1,253 ms. These are small lab samples; do not attribute timing changes to the focus patch alone. The initial C53 JS payload is still about 74% smaller than RC2. The separate [RC4 emulated mobile C53 profile](release-evidence/rc4-android-profile.json) at 150 ms latency, 1.6 Mbps down/0.75 Mbps up and 4× CPU observed 3,016 ms LCP, zero CLS, 261 ms blocking, 281,002 initial JS bytes and 174 ms tap-to-assertion wall time (not INP). Initial Mermaid work was still deferred.
+
+The [simulated mobile scroll and heap samples](release-evidence/rc4-mobile-scroll.jsonl) saw C01/C31 FCP of 1,144/1,100 ms, LCP of 3,224/3,080 ms, initial JS heap of 7.8/8.1 MB and no scripted scroll frame gaps above 50 ms in either run. The [motion probe](release-evidence/rc4-motion.jsonl) observed the same 240 ms route entry and the theme overlay hidden under reduced motion. The scroll samples precede diagram rendering; neither hardware performance nor whole-session memory is certified.

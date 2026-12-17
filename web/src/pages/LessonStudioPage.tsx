@@ -358,6 +358,9 @@ export const LessonStudioPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <span className="hidden lg:inline-block text-[11px] font-mono-code text-[var(--text-muted)] mr-1">
+              f Focus
+            </span>
             {meta && (
               <span className="hidden md:inline-block text-[11px] font-mono-code text-[var(--text-muted)] mr-1">
                 {scrollPct >= 95

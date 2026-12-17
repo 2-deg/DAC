@@ -1,3 +1,4 @@
+import { Foundation } from '../lesson-visuals/Foundation'
 import './case-file.css'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -574,6 +575,8 @@ export const LessonStudioPage: React.FC = () => {
           <summary>Open the investigation index</summary>
           <ol>{lesson.sections.map((section,i)=><li key={i}><a href={`#sec-${i}`}><span>{String(i+1).padStart(2,'0')}</span>{toLearnerHeading(section.heading)}</a></li>)}</ol>
         </details>
+
+        {lesson.module_id === 'M01' && <Foundation key={lesson.lesson_id} chapter={idx + 1} />}
 
         {/* Personal Notes Drawer */}
         {notesOpen && (

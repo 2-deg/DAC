@@ -49,7 +49,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c23/)) |
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c24/)) |
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c25/)) |
-| M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Pending / Pending / Pending |
+| M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c26/)) |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending / Pending / Pending |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending / Pending / Pending |
 | M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending / Pending / Pending |
@@ -247,6 +247,12 @@ Inspect the authored DataFrame example and choose workbook-backed rows where app
 
 C25: Python 3.11.2/pandas 2.3.3 with Copy-on-Write verified shape/dtype, scalar/Series/DataFrame indexing, duplicate and reordered labels, nullable and misaligned masks, and seven-order ₹10,855 pipeline. Nine browser cells, three clean mobile axe scans and inspected mobile display.
 
-### Next task — C26: pandas grouping, merging, reshaping and time
+### Completed — C26: pandas grouping, merging, reshaping and time
 
 Build merge validation and group lineage on the shared workbook catalog/orders, along with rollups, reshaping and sparse time-series comparisons.
+
+C26: pandas-verified workbook joins (merge validation and missing-key behavior), group lineage, pivot/melt, rolling/shift and daily resample. Nine width/theme cells and three clean mobile axe scans; inspected mobile merge audit.
+
+### Next task — C27: Polars, DuckDB and performance
+
+Read the authored engine-comparison lesson. Build a validated pipeline that compares eager and lazy query behavior without inventing timings, plus projection/filter pushdown where observable. Preserve all authored scripts and studio handoffs.

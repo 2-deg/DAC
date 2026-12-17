@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "mergeValidation": true,
+    "missingKeys": true,
+    "groupGrain": true,
+    "reshape": true,
+    "calendarGaps": true,
+    "axe": "not run"
+  }
+]

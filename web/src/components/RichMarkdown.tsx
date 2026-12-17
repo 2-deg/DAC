@@ -50,20 +50,33 @@ function injectCitations(children: React.ReactNode): React.ReactNode {
 
 function DeferredDiagram({ code }: { code: string }) {
   const region = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const nearViewport = useRef(false)
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     if (visible || !region.current) return
     if (!('IntersectionObserver' in window)) { setVisible(true); return }
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) setVisible(true)
+      nearViewport.current = entries.some(entry => entry.isIntersecting)
+      // Tabbing to the trigger can scroll it into view. Keep the trigger in
+      // place until activation or blur, including between Space down and up.
+      if (nearViewport.current && document.activeElement !== trigger.current) setVisible(true)
     }, { rootMargin: '320px 0px' })
     observer.observe(region.current)
     return () => observer.disconnect()
   }, [visible])
-  return <div ref={region} className="diagram-slot">
+  return <div ref={region} className="diagram-slot" role="region" aria-label="Visual diagram" tabIndex={-1}>
     {visible ? <Suspense fallback={<p role="status" className="diagram-placeholder">Loading visual diagram…</p>}>
       <LazyMermaidDiagram code={code} />
-    </Suspense> : <div className="diagram-placeholder"><button type="button" onClick={()=>setVisible(true)}>Load visual diagram</button></div>}
+    </Suspense> : <div className="diagram-placeholder"><button
+      ref={trigger}
+      type="button"
+      onBlur={() => { if (nearViewport.current) setVisible(true) }}
+      onClick={() => {
+        region.current?.focus()
+        setVisible(true)
+      }}
+    >Load visual diagram</button></div>}
   </div>
 }
 

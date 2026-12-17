@@ -1,0 +1,25 @@
+# Frontend Structural Implementation — Persistent Task Queue
+
+Statuses: `Pending` | `In progress` | `Implemented` | `Functionally verified` | `Visually verified` | `Blocked`
+
+| Task ID | Target | Status | Modified Files | Functional Evidence | Visual Evidence | Commit Hash | Remaining Limitations |
+|---|---|---|---|---|---|---|---|
+| **A01** | `MathStatsStudio.tsx` | `Functionally verified` | `web/src/studios/MathStatsStudio.tsx` | 7-lab numbered experiment rail + dynamic formula/takeaway banner + theme-adaptive `var(--accent)` charts; `tsc` & `vite build` pass | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
+| **A02** | `SpreadsheetStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A03** | `SqlLabStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A04** | `PythonStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A05** | `CleaningEdaStudio.tsx` | `Pending` | — | — | — | — | — |
+| **A06** | `VizBiStudio.tsx` | `Pending` | — | — | — | — | — |
+| **B01** | `WorkplacePage.tsx` | `Pending` | — | — | — | — | — |
+| **B02** | `AssessmentsPage.tsx` | `Pending` | — | — | — | — | — |
+| **B03** | `PortfolioPage.tsx` | `Pending` | — | — | — | — | — |
+| **B04** | `DashboardPage.tsx` | `Pending` | — | — | — | — | — |
+| **B05** | `StoriesPage.tsx` | `Pending` | — | — | — | — | — |
+| **B06** | `ReferencePage.tsx` | `Pending` | — | — | — | — | — |
+| **C01** | `CurriculumPage.tsx` | `Pending` | — | — | — | — | — |
+| **C02** | `LessonStudioPage.tsx` | `Pending` | — | — | — | — | — |
+| **D01** | Browser Infrastructure | `Pending` | — | — | — | — | — |
+| **D02** | Responsive Verification | `Pending` | — | — | — | — | — |
+| **D03** | Functional Verification | `Pending` | — | — | — | — | — |
+| **D04** | Visual Evidence | `Pending` | — | — | — | — | — |
+| **D05** | Production Verification | `Pending` | — | — | — | — | — |

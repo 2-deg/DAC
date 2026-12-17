@@ -72,6 +72,25 @@ export const App: React.FC = () => {
                     <Route path="/portfolio" element={<PortfolioPage />} />
                     <Route path="/dashboard" element={<DashboardPage />} />
                     <Route path="/reference" element={<ReferencePage />} />
+                    <Route
+                      path="*"
+                      element={
+                        <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
+                          <h1 className="text-2xl font-bold text-[var(--text-primary)]">Page not found</h1>
+                          <p className="text-sm text-[var(--text-secondary)]">
+                            That route doesn&apos;t exist. Jump back to the homepage or curriculum.
+                          </p>
+                          <div className="flex items-center justify-center gap-3">
+                            <Link to="/" className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent)] text-white">
+                              Go Home
+                            </Link>
+                            <Link to="/curriculum" className="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] text-[var(--text-primary)]">
+                              Browse Curriculum
+                            </Link>
+                          </div>
+                        </div>
+                      }
+                    />
                   </Routes>
                 </Suspense>
               </ErrorBoundary>

@@ -323,7 +323,7 @@ export const LessonStudioPage: React.FC = () => {
   const modTitle = curriculum.modules.find((m) => m.module_id === lesson.module_id)?.title || ''
 
   return (
-    <div className={`overflow-x-hidden ${focusMode ? 'fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-primary)]' : ''}`}>
+    <div className={`overflow-x-clip ${focusMode ? 'fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-primary)]' : ''}`}>
       {/* Minimal Contextual Sticky Lesson Bar + 3px Scroll Progress */}
       <div className="sticky top-14 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/92 backdrop-blur-md">
         <div className="h-[3px] w-full bg-[var(--bg-secondary)]">

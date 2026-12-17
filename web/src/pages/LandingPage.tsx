@@ -44,7 +44,7 @@ export const LandingPage: React.FC = () => {
   const median = sorted[Math.floor(sorted.length / 2)]
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       {/* SECTION 1: Architectural Hero with Ambient Spotlight & Interactive Chaos → Clarity */}
       <section className="relative hero-spotlight border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-12 gap-12 items-center">

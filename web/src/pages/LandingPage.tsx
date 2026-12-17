@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import curriculum from '../data/curriculum.json'
 import { useProgress } from '../context/ProgressContext'
+import { DataPipelineHero } from '../components/DataPipelineHero'
 
 const ROLES = [
   'Senior Data Analyst',
@@ -220,6 +221,11 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 2. INTERACTIVE KNOWLEDGE ECOSYSTEM MAP */}
+      {/* Interactive Raw Data -> Executive Decision Pipeline */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+        <DataPipelineHero />
+      </section>
+
       <section id="knowledge-map" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">

@@ -1,0 +1,106 @@
+# V3.1 execution plan and persistent queue
+
+Baseline: `baac13d` and `82ee2c8`. Signal Field and the compact C17 reader are approved. Keep the assigned development branch and prior commits; do not merge or modify deployment access. V3.1 supersedes obsolete visual prescriptions only, not accessibility, security, correctness, performance or regression gates.
+
+**Workflow:** inspect the source lesson, existing exhibit, dependencies and prior screenshots; implement one pedagogically meaningful task at a time; test, render, inspect, document and commit. Then advance without asking for routine approval. Track implementation, functional verification and rendered inspection separately. No queued lesson is complete merely because it inherits CSS.
+
+| Phase | Task | Status |
+|---|---|---|
+| 1 | Composable learning scene primitives: SVG/illustration, accessible tables, step sequencing and motion; no mandatory presentation template | Implemented; exercised during C17 integration |
+| 2 | Complete C17: generated schema map, verified SQL stages, normal forms and grain, anomalies, transactional snapshots and analytical schemas, original workplace story, metadata and heading cleanup | In progress |
+| 3 | Individually migrate the remaining lessons in curriculum order; audit each visual explanation and its correctness | Queued |
+| 4 | Specialized environments for all six studios, preserving engine interactions | Queued |
+| 5 | Internal applications and global navigation/search | Queued |
+| 6 | Signal Field homepage refinement | Queued |
+| 7 | Fresh immutable release verification, repeatable performance comparison, 320–1920 px, three themes, reduced motion, artifacts and deployment compatibility | Queued |
+
+[Visual architecture](V3_1_VISUAL_ARCHITECTURE.md) records the composable primitives.
+
+## Current inspection
+
+C17 currently uses an illustrative address change, static authored Mermaid ERD, and a text-only SQL logical-order explorer. The shipped `web/public/assets/bazaarpulse.db` includes the five related operational tables and an `app_events` table with no declared FK. C17 Markdown explicitly estimates **50 minutes**; the curriculum projection has **45**. Prefer author metadata and verify the generator before addressing other lessons. Preserve the Markdown, anchors, SQLite engine and drafts. A generated, independently rerunnable SQLite fixture avoids fetching or starting WASM in the reader.
+
+## Lesson-by-lesson queue
+
+| Lesson | Subject | Implementation / tests / render |
+|---|---|---|
+| M01-C01-L01 | Data Types, Measurement Scales & Representation | Pending / Pending / Pending |
+| M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Pending / Pending / Pending |
+| M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Pending / Pending / Pending |
+| M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Pending / Pending / Pending |
+| M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Pending / Pending / Pending |
+| M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Pending / Pending / Pending |
+| M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Pending / Pending / Pending |
+| M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Pending / Pending / Pending |
+| M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Pending / Pending / Pending |
+| M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Pending / Pending / Pending |
+| M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Pending / Pending / Pending |
+| M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Pending / Pending / Pending |
+| M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Pending / Pending / Pending |
+| M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Pending / Pending / Pending |
+| M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Pending / Pending / Pending |
+| M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Pending / Pending / Pending |
+| M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Pending / Pending / Pending |
+| M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Pending / Pending / Pending |
+| M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending / Pending / Pending |
+| M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending / Pending / Pending |
+| M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending / Pending / Pending |
+| M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending / Pending / Pending |
+| M05-C23-L23 | Python Fundamentals, Collections, Files & Environments | Pending / Pending / Pending |
+| M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Pending / Pending / Pending |
+| M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Pending / Pending / Pending |
+| M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Pending / Pending / Pending |
+| M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending / Pending / Pending |
+| M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending / Pending / Pending |
+| M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending / Pending / Pending |
+| M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending / Pending / Pending |
+| M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Pending / Pending / Pending |
+| M07-C32-L32 | Visual Perception, Preattentive Attributes & Chart Selection | Pending / Pending / Pending |
+| M07-C33-L33 | Visualizing Distributions, Comparisons, Relationships & Time Series | Pending / Pending / Pending |
+| M07-C34-L34 | Matplotlib, Seaborn & Plotly: Production-Grade Code Patterns | Pending / Pending / Pending |
+| M07-C35-L35 | Uncertainty, Accessibility, Misleading Charts & Executive Narrative | Pending / Pending / Pending |
+| M08-C36-L36 | Dimensional Modeling: Fact Tables, Dimension Tables & Star Schemas | Pending / Pending / Pending |
+| M08-C37-L37 | Power BI Semantic Models, Filter Context & DAX Fundamentals | Pending / Pending / Pending |
+| M08-C38-L38 | Measures vs Calculated Columns, Time Intelligence & Power Query | Pending / Pending / Pending |
+| M08-C39-L39 | Tableau Calculated Fields, Table Calcs & LOD Expressions | Pending / Pending / Pending |
+| M08-C40-L40 | Dashboard Interaction, Refresh, Row-Level Security & BI Governance | Pending / Pending / Pending |
+| M09-C41-L41 | KPI Trees, Metric Architecture & Unit Economics (CAC, LTV, Margin) | Pending / Pending / Pending |
+| M09-C42-L42 | Product, Marketing & Growth Analytics: Funnels, Cohorts & Churn | Pending / Pending / Pending |
+| M09-C43-L43 | Retail, Operations & Supply Chain Analytics: Inventory & Demand | Pending / Pending / Pending |
+| M09-C44-L44 | Finance, Healthcare, HR & Public-Sector Analytics (India & Global) | Pending / Pending / Pending |
+| M09-C45-L45 | Stakeholder Management, Ambiguous Briefs & Real-World Industry Practices | Pending / Pending / Pending |
+| M10-C46-L46 | Linear & Logistic Regression for Analysts: Diagnostics & Inference | Pending / Pending / Pending |
+| M10-C47-L47 | Time-Series Decomposition, Seasonality & Practical Forecasting | Pending / Pending / Pending |
+| M10-C48-L48 | Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection | Pending / Pending / Pending |
+| M10-C49-L49 | A/B Testing at Scale: Power, SRM, Peeking & CUPED | Pending / Pending / Pending |
+| M10-C50-L50 | Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation | Pending / Pending / Pending |
+| M11-C51-L51 | Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts | Pending / Pending / Pending |
+| M11-C52-L52 | ETL vs ELT, Warehouses, Data Lakes & Lakehouses | Pending / Pending / Pending |
+| M11-C53-L53 | Pipelines, Orchestration & dbt Transformation Concepts | Pending / Pending / Pending |
+| M11-C54-L54 | Git, Reproducibility, Cloud Cost & Vendor Lock-In | Pending / Pending / Pending |
+| M12-C55-L55 | Data Governance, Access Control, Lineage & Quality SLAs | Pending / Pending / Pending |
+| M12-C56-L56 | Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR) | Pending / Pending / Pending |
+| M12-C57-L57 | AI-Assisted SQL, Analysis & Reporting with Human Verification | Pending / Pending / Pending |
+| M12-C58-L58 | Hallucination Audits, Prompt-Injection Defense & Safe AI Workflows | Pending / Pending / Pending |
+| M12-C59-L59 | Portfolio Craft, Executive Communication & Analyst Case Interviews | Pending / Pending / Pending |
+| M12-C60-L60 | Capstone Synthesis: Operating as a Full-Stack Senior Data Analyst | Pending / Pending / Pending |
+
+## Studio and application queue
+
+| Destination | Scope | Implementation / tests / render |
+|---|---|---|
+| /studios?tab=math-stats | Scientific experiments | Pending / Pending / Pending |
+| /studios?tab=spreadsheet | Workbook workspace | Pending / Pending / Pending |
+| /studios?tab=sql | Database and query environment | Pending / Pending / Pending |
+| /studios?tab=python | Notebook-inspired DataFrames | Pending / Pending / Pending |
+| /studios?tab=cleaning-eda | Data investigation | Pending / Pending / Pending |
+| /studios?tab=viz-bi | Visualization and BI design | Pending / Pending / Pending |
+| /curriculum | Curriculum and knowledge atlas | Pending / Pending / Pending |
+| /workplace | Workplace and cases | Pending / Pending / Pending |
+| /assessments | Assessments and MCQ bank | Pending / Pending / Pending |
+| /portfolio | Portfolio briefs | Pending / Pending / Pending |
+| /dashboard | Progress and notes | Pending / Pending / Pending |
+| /stories | Educational stories | Pending / Pending / Pending |
+| /reference | References and datasets | Pending / Pending / Pending |
+| Global shell | Search and navigation | Pending / Pending / Pending |
+| / | Signal Field refinement | Pending / Pending / Pending |

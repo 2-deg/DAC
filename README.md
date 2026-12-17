@@ -10,6 +10,10 @@
 - Preview locally: `npm --prefix web ci`, then `npm --prefix web run dev`.
 - V2 production baseline and historical evidence: [RC4 certification](docs/V2_FINAL_RELEASE_CERTIFICATION.md), [V2 direction](docs/FRONTEND_CREATIVE_DIRECTION_V2.md), [V2 captures](docs/visual-v2/implementation/README.md). Original concept routes remain at `/concept`.
 
+## V3.1 — Visual learning experience
+
+The C17 foundation is approved. The active work is the reusable visual-learning architecture, then the complete C17 reference implementation. Follow the [persistent V3.1 implementation plan and queue](docs/V3_1_IMPLEMENTATION_PLAN.md). Future migration evidence is tracked lesson by lesson; neither shared styling nor a passing build counts as a lesson transformation.
+
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map
 - [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Multi-platform static deployment guide (**Netlify**, **Vercel**, **Render**)

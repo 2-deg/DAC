@@ -20,12 +20,14 @@ const ReferencePage = lazy(() => import('./pages/ReferencePage').then((m) => ({ 
 const ConceptIndex = lazy(() => import('./concepts/ConceptIndex'))
 const SignalAtlas = lazy(() => import('./concepts/SignalAtlas'))
 const DecisionLedger = lazy(() => import('./concepts/DecisionLedger'))
+const UnifiedUniverse = lazy(() => import('./concepts/UnifiedUniverse'))
 const Workbench = lazy(() => import('./concepts/Workbench'))
 
 const ROUTE_TITLES: Record<string, string> = {
   '/concept': 'V2 Concept Selection · Data Analytics Universe',
   '/concept/a': 'Signal Atlas · Data Analytics Universe',
   '/concept/b': 'Decision Ledger · Data Analytics Universe',
+  '/concept/unified': 'Unified Analytical Universe · Data Analytics Universe',
   '/concept/c': 'Workbench · Data Analytics Universe',
   '/': 'Data Analytics Universe · Interactive Learning Platform',
   '/curriculum': 'Curriculum · Data Analytics Universe',
@@ -74,6 +76,7 @@ export const App: React.FC = () => {
                   <Route path="a" element={<SignalAtlas />} />
                   <Route path="b" element={<DecisionLedger />} />
                   <Route path="c" element={<Workbench />} />
+                  <Route path="unified" element={<UnifiedUniverse />} />
                   <Route path="*" element={<ConceptIndex />} />
                 </Routes></Suspense></ErrorBoundary>
               </main>

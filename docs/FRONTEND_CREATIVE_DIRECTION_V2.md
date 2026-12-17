@@ -6,6 +6,8 @@ This document governs frontend design and visual acceptance. V1 specifications a
 
 **Pipeline:** Use a visual system with four inspectable states: noisy events, structured rows, evidence with uncertainty, and a decision with a tradeoff. Use motion to indicate transformations; preserve states and explanations without motion, hover or a precision gesture. Label illustrative numbers separately from real computation. Keep additional detail on demand.
 
+**Unified direction:** Signal Atlas leads discovery and knowledge navigation; Decision Ledger frames lessons and cases as investigations; Workbench supports experimentation in studios and the virtual workplace. The unified prototype requires visual approval before any production route is replaced.
+
 **Experience by task:** Knowledge universe and curriculum orient and sequence; lessons prioritize reading, diagrams and practice; studios prioritize manipulation and results. Workplace prioritizes briefs and evidence; assessments prioritize question focus and feedback; portfolio prioritizes deliverables; dashboard prioritizes progress and next actions; stories prioritize pacing; reference prioritizes search and downloads. Share semantic primitives, not page compositions. Design mobile with its own visual crop, interaction controls and reading sequence.
 
 **Invariants:** Preserve 12 modules, 60 lessons, six studios, 66 MCQs, 12 industry cases, six portfolio briefs, datasets, diagrams, references and downloads, SQL execution, spreadsheet operations, statistical simulations and progress. Keep stable deep links or compatible redirects. Preserve keyboard operation, readable contrast, visible focus, comfortable touch targets, and reduced-motion equivalents.

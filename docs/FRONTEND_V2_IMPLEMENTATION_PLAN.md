@@ -1,6 +1,6 @@
 # V2 implementation checkpoint
 
-Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell implemented and rendered; Phase 4 landing implemented and rendered; Phase 5 knowledge atlas and shared case-file foundation rendered; Phase 6: inference laboratory rendered; workbook dependency inspection and shared lab navigation underway. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
+Phase 0 accepted. Phase 1: optional reference research recorded. Phase 2: three independent prototypes and the unified prototype rendered and tested; approved; Phase 3 shell implemented and rendered; Phase 4 landing implemented and rendered; Phase 5 knowledge atlas and shared case-file foundation rendered; Phase 6: inference laboratory rendered; workbook dependency inspection and shared lab navigation implemented; SQL and Python workspaces underway. Update this checkpoint and the README before advancing each phase; record verification, visual evidence where applicable, and a commit at each completed phase.
 
 | Phase | Exit evidence |
 |---|---|

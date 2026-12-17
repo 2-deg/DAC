@@ -1,3 +1,4 @@
+import './editorial-apps.css'
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -111,6 +112,7 @@ function splitDialogueLines(dialogue: string): Array<{ speaker?: string; text: s
 }
 
 export const StoriesPage: React.FC = () => {
+  const [lens,setLens] = useState(0)
   const [tab, setTab] = useState<'comics' | 'characters' | 'analogies'>('comics')
 
   // Comic Storyboards state
@@ -158,7 +160,7 @@ export const StoriesPage: React.FC = () => {
     return (
       <div
         key={sb.storyboard_id || idx}
-        className="premium-card rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 space-y-6"
+        className="story-sheet space-y-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -272,19 +274,24 @@ export const StoriesPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="editorial-app stories-edition max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       {/* Header */}
       <div>
         <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
           Visual Storytelling & Intuition
         </div>
         <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-          Comics, Characters & Analogies
+          The BazaarPulse story room
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
           Complex analytical traps — SQL NULL three-valued logic, Simpson&apos;s Paradox, Sample Ratio Mismatch, and Join Explosions — told through BazaarPulse workplace storyboards and visual metaphors.
         </p>
       </div>
+
+      <section className="story-lens" aria-label="A scene told from three perspectives">
+        <svg viewBox="0 0 260 150" aria-hidden="true"><path d="M18 122H242M131 18v104" stroke="#72a68a" strokeDasharray="4 5"/>{[53,130,207].map((x,i)=><g key={x} stroke={i===lens?'#f2cb82':'#bcedc7'} strokeWidth={i===lens?4:2} fill="none"><circle cx={x} cy={54} r={13}/><path d={`M${x} 68v30m-18-14 18-9 18 9m-13 36 13-22 13 22`}/></g>)}</svg>
+        <div><small>OPENING SCENE / A METRIC GOES TO REVIEW</small><div className="exhibit-choices">{['Mira','Arjun','Tara'].map((name,i)=><button key={name} type="button" aria-pressed={i===lens} onClick={()=>setLens(i)}>{name}</button>)}</div><p aria-live="polite">{['I can reproduce the number. Next I need to check whether the denominator matches the question.','Show me which rows were excluded, and what would change the conclusion.','Tell me which decision this supports, and what we should verify before acting.'][lens]}</p></div>
+      </section>
 
       {/* Sticky Top-Level Section Switcher */}
       <div className="sticky top-14 z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-[var(--bg-primary)]/90 backdrop-blur-md border-y border-[var(--border-subtle)]">

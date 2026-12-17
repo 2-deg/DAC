@@ -1,3 +1,4 @@
+import './editorial-apps.css'
 import React, { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Download, ExternalLink, Eye, X } from 'lucide-react'
@@ -63,18 +64,19 @@ export const ReferencePage: React.FC = () => {
   const activePreview = previewFile ? previews[previewFile] : null
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="editorial-app archive max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Reference & Traceability Library
           </div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-            Datasets, Lab Specs, DAG & Verified Sources
+            The research archive
           </h1>
         </div>
         <input
           type="search"
+          aria-label="Search datasets and sources"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter datasets or sources (e.g. orders, SRC-001)..."
@@ -82,7 +84,7 @@ export const ReferencePage: React.FC = () => {
         />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <nav className="archive-index" aria-label="Archive collections">
         {[
           { id: 'datasets', label: `Dataset Catalog (${filteredDatasets.length})` },
           { id: 'labs', label: `Lab Specs (${labSpecs.length})` },
@@ -93,6 +95,7 @@ export const ReferencePage: React.FC = () => {
         ].map((t) => (
           <button
             key={t.id}
+            aria-current={tab===t.id ? 'page' : undefined}
             onClick={() => setParams({ tab: t.id })}
             className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
               tab === t.id ? 'bg-[var(--accent)] text-white' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
@@ -101,7 +104,7 @@ export const ReferencePage: React.FC = () => {
             {t.label}
           </button>
         ))}
-      </div>
+      </nav>
 
       {tab === 'datasets' && (
         <div className="space-y-6">
@@ -155,7 +158,7 @@ export const ReferencePage: React.FC = () => {
               const fname = d.file.split('/').pop() || ''
               const isCsv = fname.endsWith('.csv') && Boolean(previews[fname])
               return (
-                <div key={d.dataset_id} className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-2.5">
+                <div key={d.dataset_id} className="archive-record space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-mono-code text-xs font-semibold text-[var(--accent)]">{d.dataset_id}</span>
                     <span className="text-xs text-[var(--text-muted)]">{d.row_count} rows</span>

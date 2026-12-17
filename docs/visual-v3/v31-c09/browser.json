@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "resampling": true,
+    "viewToggle": true,
+    "standardError": true,
+    "interval": true,
+    "axe": "not run"
+  }
+]

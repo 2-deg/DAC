@@ -32,7 +32,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c06/)) |
 | M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c07/)) |
 | M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c08/)) |
-| M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Pending / Pending / Pending |
+| M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c09/)) |
 | M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Pending / Pending / Pending |
 | M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Pending / Pending / Pending |
 | M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Pending / Pending / Pending |
@@ -151,6 +151,12 @@ Use the authored on-time guarantee to compare expected refund, revenue after ref
 
 C08: editable late chance, fee and refund; feasible two-order joint probabilities, covariance and risk; independent versus shared-shock daily SD. Nine browser cells and three clean mobile axe scans. Mobile probability chart and payoffs inspected.
 
-### Next task — C09: sampling distributions and confidence intervals
+### Completed — C09: sampling distributions and confidence intervals
 
 Contrast individual exponential waits and averages of repeated samples with a shared time axis, reproducible draws and a theoretical standard error. Then stage the authored warehouse basket interval without treating the fixed parameter as random.
+
+C09: 600 reproducible draws, sample-size and histogram toggles, theoretical SE and the authored 95% interval. Nine viewport/theme cells verified, three mobile axe scans clean, mobile plot inspected.
+
+### Next task — C10: hypothesis testing
+
+Inspect the authored hypothesis test and worked decision. Build an interactive exhibit that separates the observed statistic, null distribution, p-value, practical impact and uncertainty. Then run M02 module regression across C06–C10.

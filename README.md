@@ -2,9 +2,9 @@
 
 **Data Analytics Universe (DAU)** is a complete, original, evidence-grounded interactive data analytics learning platform designed to take learners from absolute beginner to senior professional data analyst.
 
-## Frontend V3 — Signal Field prototype
+## Frontend V3 — Signal Field
 
-[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. V3 changes the homepage and shared identity only. The 60 lessons, six studios, datasets and application workflows remain in place. The prototype is awaiting human visual approval, not a production release.
+[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. The homepage direction is approved. The active task is **Phase 1: shared design system**, followed by the C17 lesson prototype. See the [persistent implementation plan](docs/FRONTEND_V3_IMPLEMENTATION_PLAN.md). The 60 lessons, six studios, datasets and application workflows remain in place; this is not a production release.
 
 - [Desktop capture](docs/visual-v3/homepage-1440.jpg) · [mobile capture](docs/visual-v3/homepage-390.jpg) · [short interaction recording](docs/visual-v3/homepage-motion.mp4)
 - Preview locally: `npm --prefix web ci`, then `npm --prefix web run dev`.

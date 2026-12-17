@@ -8,7 +8,7 @@ React + TypeScript + Vite + Tailwind CSS v4 single-page application for Data Ana
 - `npm run verify` (from repo root) — Run TypeScript check + 60-lesson AST/math/table regression suite
 
 ## Architecture
-- `src/pages/` — 10 primary routes (`LandingPage`, `CurriculumPage`, `LessonStudioPage`, `StudiosPage`, `WorkplacePage`, `StoriesPage`, `AssessmentsPage`, `PortfolioPage`, `DashboardPage`, `ReferencePage`)
+- `src/pages/` — 10 primary routes (`SignalHome`, `CurriculumPage`, `LessonStudioPage`, `StudiosPage`, `WorkplacePage`, `StoriesPage`, `AssessmentsPage`, `PortfolioPage`, `DashboardPage`, `ReferencePage`)
 - `src/components/` — Global shell (`Navbar`, `MobileBottomNav`), AST Markdown engine (`RichMarkdown`), interactive visual concept explorers, Mermaid diagrams, and flashcards
 - `src/studios/` — 6 specialized interactive analytics studios
-- `src/index.css` — current baseline design tokens; see [Creative Direction V2](../docs/FRONTEND_CREATIVE_DIRECTION_V2.md) for authoritative direction
+- `src/signal-system.css` — V3 semantic themes and reusable primitives. See [V3 design system](../docs/V3_DESIGN_SYSTEM.md)

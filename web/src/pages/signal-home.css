@@ -1,5 +1,4 @@
-@font-face{font-family:Signal Grotesk;src:url('/v3/space-grotesk.woff2') format('woff2');font-weight:300 700;font-display:swap}
-.signal-home{--signal-ink:#080b16;--signal-white:#f4f5ff;--signal-blue:#a8b9ff;--signal-brand:#c4b8ff;--signal-display:'Signal Grotesk',system-ui,sans-serif;background:var(--signal-ink);color:var(--signal-white);line-height:1.55}
+.signal-home{--signal-ink:#080b16;--signal-white:#f4f5ff;--signal-blue:#a8b9ff;--signal-brand:#c4b8ff;--signal-display:var(--font-display);background:var(--signal-ink);color:var(--signal-white);line-height:1.55}
 .signal-home :is(h1,h2){font-family:var(--signal-display);font-weight:600;letter-spacing:-.085em;line-height:.93;margin:0;text-wrap:balance}
 .signal-home h2{font-size:clamp(3rem,6.1vw,6.9rem)}
 .signal-home em{font-style:normal;color:var(--signal-blue)}

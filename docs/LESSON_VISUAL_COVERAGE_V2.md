@@ -54,10 +54,10 @@ Scope: all 60 canonical lesson records. Pending rows list the curriculum topic, 
 | M10-C48-L48 | Customer Segmentation, Clustering (RFM/K-Means) & Anomaly Detection | Compare distances before and after scaling | ModelExhibits.tsx · [mobile](visual-v2/implementation/C48-390.jpg) · [desktop](visual-v2/implementation/C48-1440.jpg) · Chromium control exercised |
 | M10-C49-L49 | A/B Testing at Scale: Power, SRM, Peeking & CUPED | Check exposure imbalance before interpreting lift | ModelExhibits.tsx · [mobile](visual-v2/implementation/C49-390.jpg) · [desktop](visual-v2/implementation/C49-1440.jpg) · Chromium control exercised |
 | M10-C50-L50 | Causal Inference Foundations (DiD, Matching, IV) & Model Evaluation | Compare pre/post rise with difference-in-differences | ModelExhibits.tsx · [mobile](visual-v2/implementation/C50-390.jpg) · [desktop](visual-v2/implementation/C50-1440.jpg) · Chromium control exercised |
-| M11-C51-L51 | Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts | Pending individualized treatment | Not yet verified |
-| M11-C52-L52 | ETL vs ELT, Warehouses, Data Lakes & Lakehouses | Pending individualized treatment | Not yet verified |
-| M11-C53-L53 | Pipelines, Orchestration & dbt Transformation Concepts | Pending individualized treatment | Not yet verified |
-| M11-C54-L54 | Git, Reproducibility, Cloud Cost & Vendor Lock-In | Pending individualized treatment | Not yet verified |
+| M11-C51-L51 | Data Formats (CSV, JSON, Parquet) & REST APIs for Analysts | Trace row scans and column projection | EngineeringExhibits.tsx · [mobile](visual-v2/implementation/C51-390.jpg) · [desktop](visual-v2/implementation/C51-1440.jpg) · Chromium control exercised |
+| M11-C52-L52 | ETL vs ELT, Warehouses, Data Lakes & Lakehouses | Trace operational versus analytical traffic | EngineeringExhibits.tsx · [mobile](visual-v2/implementation/C52-390.jpg) · [desktop](visual-v2/implementation/C52-1440.jpg) · Chromium control exercised |
+| M11-C53-L53 | Pipelines, Orchestration & dbt Transformation Concepts | Inspect idempotent retry behavior | EngineeringExhibits.tsx · [mobile](visual-v2/implementation/C53-390.jpg) · [desktop](visual-v2/implementation/C53-1440.jpg) · Chromium control exercised |
+| M11-C54-L54 | Git, Reproducibility, Cloud Cost & Vendor Lock-In | Compare result limits and partition predicates | EngineeringExhibits.tsx · [mobile](visual-v2/implementation/C54-390.jpg) · [desktop](visual-v2/implementation/C54-1440.jpg) · Chromium control exercised |
 | M12-C55-L55 | Data Governance, Access Control, Lineage & Quality SLAs | Pending individualized treatment | Not yet verified |
 | M12-C56-L56 | Privacy, Anonymization, Security & Regulatory Compliance (DPDP/GDPR) | Pending individualized treatment | Not yet verified |
 | M12-C57-L57 | AI-Assisted SQL, Analysis & Reporting with Human Verification | Pending individualized treatment | Not yet verified |

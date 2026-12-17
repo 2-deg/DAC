@@ -1,0 +1,10 @@
+math-stats Field laboratories
+spreadsheet Field laboratories
+python Field laboratories
+cleaning-eda Field laboratories
+viz-bi Field laboratories
+sql Field laboratories
+/sql-wasm.wasm application/wasm 688280
+/assets/datasets/bazaarpulse_orders_clean.csv text/csv 32912
+/assets/BazaarPulse_Excel_Practice.xlsx  7310
+All local deployment smoke checks passed

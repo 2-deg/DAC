@@ -1,7 +1,6 @@
+import './inference.css'
 import React, { useMemo, useState } from 'react'
 import {
-  Bar,
-  BarChart,
   CartesianGrid,
   ComposedChart,
   Line,
@@ -133,7 +132,7 @@ export const MathStatsStudio: React.FC = () => {
   }, [trueSlope, noise, addOutlier])
 
   const LAB_META: Record<typeof lab, { num: string; label: string; formula: string; takeaway: string }> = {
-    clt: { num: '01', label: 'Central Limit Theorem', formula: 'SE = σ / √n', takeaway: 'Sample means converge to Normal as n grows, regardless of population skew.' },
+    clt: { num: '01', label: 'Central Limit Theorem', formula: 'SE = σ / √n', takeaway: 'For independent draws from a population with finite variance, the standardized sample mean approaches a normal distribution.' },
     bayes: { num: '02', label: 'Bayes Base-Rate Lab', formula: 'P(D|+) = P(+|D)P(D) / P(+)', takeaway: 'Rare events produce high false-positive rates even with 95% test sensitivity.' },
     ab: { num: '03', label: 'A/B Test & p-Value', formula: 'z = (p̂₂ − p̂₁) / SE_pooled', takeaway: 'Statistical significance depends on both effect size and per-arm sample size.' },
     regression: { num: '04', label: 'OLS Regression', formula: 'ŷ = β₀ + β₁x + ε', takeaway: 'A single high-leverage outlier can violently tilt an ordinary least squares slope.' },
@@ -144,46 +143,12 @@ export const MathStatsStudio: React.FC = () => {
   const activeMeta = LAB_META[lab]
 
   return (
-    <div className="space-y-5">
-      {/* Numbered Scientific Experiment Selector */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-        {(Object.keys(LAB_META) as Array<typeof lab>).map((id) => {
-          const item = LAB_META[id]
-          const active = lab === id
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setLab(id)}
-              className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
-                active
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 hover:border-[var(--border-strong)]'
-              }`}
-            >
-              <div className={`text-[10px] font-mono-code font-semibold ${active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}`}>
-                LAB {item.num}
-              </div>
-              <div className="text-xs font-semibold text-[var(--text-primary)] line-clamp-1 mt-0.5">
-                {item.label}
-              </div>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Live Governing Formula & Takeaway Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono-code text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
-            {activeMeta.formula}
-          </span>
-          <span className="text-xs text-[var(--text-secondary)]">{activeMeta.takeaway}</span>
-        </div>
-      </div>
+    <section className="inference" aria-label="Inference laboratory">
+      <header className="inference-mast"><div><small>FIELD LAB / EXPERIMENT {activeMeta.num}</small><h2>{activeMeta.label}</h2></div><label>Switch experiment<select value={lab} onChange={e => setLab(e.target.value as typeof lab)}>{(Object.keys(LAB_META) as Array<typeof lab>).map(id => <option key={id} value={id}>{LAB_META[id].num} — {LAB_META[id].label}</option>)}</select></label></header>
+      <div className="inference-hypothesis"><code>{activeMeta.formula}</code><p>{activeMeta.takeaway}</p></div>
 
       {lab === 'clt' && (
-        <div className="grid lg:grid-cols-12 gap-6">
+        <div className="grid lg:grid-cols-12 gap-6 inference-bench">
           <div className="lg:col-span-4 space-y-4 p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
             <h3 className="font-semibold text-[var(--text-primary)]">Sampling Controls</h3>
             <div className="space-y-1.5">
@@ -207,14 +172,14 @@ export const MathStatsStudio: React.FC = () => {
                 <span>Sample Size (n)</span>
                 <span className="font-mono-code font-semibold text-[var(--text-primary)]">{sampleSize}</span>
               </label>
-              <input type="range" min={1} max={60} value={sampleSize} onChange={(e) => setSampleSize(Number(e.target.value))} className="w-full" />
+              <input aria-label="Sample size" type="range" min={1} max={60} value={sampleSize} onChange={(e) => setSampleSize(Number(e.target.value))} className="w-full" />
             </div>
             <div>
               <label className="flex justify-between text-xs text-[var(--text-muted)] mb-1">
                 <span>Repeated Samples</span>
                 <span className="font-mono-code font-semibold text-[var(--text-primary)]">{numDraws}</span>
               </label>
-              <input type="range" min={100} max={1000} step={50} value={numDraws} onChange={(e) => setNumDraws(Number(e.target.value))} className="w-full" />
+              <input aria-label="Repeated samples" type="range" min={100} max={1000} step={50} value={numDraws} onChange={(e) => setNumDraws(Number(e.target.value))} className="w-full" />
             </div>
             <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-2 gap-3 text-center">
               <div className="p-3 rounded-xl bg-[var(--bg-elevated)]">
@@ -230,17 +195,15 @@ export const MathStatsStudio: React.FC = () => {
               Notice how even a heavily skewed <strong>Exponential</strong> or <strong>Bimodal</strong> population produces a bell-shaped sampling distribution of means as <em>n</em> grows, while SE shrinks by 1/√n.
             </p>
           </div>
-          <div className="lg:col-span-8 p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] h-[360px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={cltData.counts}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
-                <XAxis dataKey="bin" tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-                <Tooltip contentStyle={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }} />
-                <Bar dataKey="count" fill="var(--accent)" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <figure className="lg:col-span-8 inference-scope" aria-label="Histogram of simulated sample means">
+            <figcaption><span>OBSERVATION / SAMPLE MEANS</span><span>{numDraws} simulated samples</span></figcaption>
+            <svg viewBox="0 0 540 250" role="img" aria-label={`Histogram center ${cltData.grandMean.toFixed(2)}, simulated standard error ${cltData.se.toFixed(2)}`}>
+              {[45,90,135,180,225].map(y => <path key={y} d={`M38 ${y}H525`} stroke="#4d695c" strokeDasharray="3 4"/>)}
+              {cltData.counts.map((bin,i) => { const max = Math.max(...cltData.counts.map(b => b.count)); const height = bin.count / max * 170; return <rect key={i} x={42+i*27} y={225-height} width="19" height={height} fill={i===Math.floor(cltData.counts.length/2)?'#f0ca80':'#bef0c9'}><title>{bin.bin}: {bin.count} sample means</title></rect> })}
+              <text x="42" y="243" fill="#e3efe4" fontSize="13" fontFamily="monospace">{cltData.counts[0].bin}</text><text x="522" y="243" textAnchor="end" fill="#e3efe4" fontSize="13" fontFamily="monospace">{cltData.counts.at(-1)?.bin}</text>
+            </svg>
+            <details><summary>Read the histogram data</summary><p>{cltData.counts.map(bin => `${bin.bin}: ${bin.count}`).join(' · ')}</p></details>
+          </figure>
         </div>
       )}
 
@@ -542,6 +505,6 @@ export const MathStatsStudio: React.FC = () => {
           </div>
         )
       })()}
-    </div>
+    </section>
   )
 }

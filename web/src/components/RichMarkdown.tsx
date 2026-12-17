@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from 'react'
+import React, { Suspense, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
@@ -48,6 +48,38 @@ function injectCitations(children: React.ReactNode): React.ReactNode {
   })
 }
 
+function DeferredDiagram({ code }: { code: string }) {
+  const region = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const nearViewport = useRef(false)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    if (visible || !region.current) return
+    if (!('IntersectionObserver' in window)) { setVisible(true); return }
+    const observer = new IntersectionObserver(entries => {
+      nearViewport.current = entries.some(entry => entry.isIntersecting)
+      // Tabbing to the trigger can scroll it into view. Keep the trigger in
+      // place until activation or blur, including between Space down and up.
+      if (nearViewport.current && document.activeElement !== trigger.current) setVisible(true)
+    }, { rootMargin: '320px 0px' })
+    observer.observe(region.current)
+    return () => observer.disconnect()
+  }, [visible])
+  return <div ref={region} className="diagram-slot" role="region" aria-label="Visual diagram" tabIndex={-1}>
+    {visible ? <Suspense fallback={<p role="status" className="diagram-placeholder">Loading visual diagram…</p>}>
+      <LazyMermaidDiagram code={code} />
+    </Suspense> : <div className="diagram-placeholder"><button
+      ref={trigger}
+      type="button"
+      onBlur={() => { if (nearViewport.current) setVisible(true) }}
+      onClick={() => {
+        region.current?.focus()
+        setVisible(true)
+      }}
+    >Load visual diagram</button></div>}
+  </div>
+}
+
 const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => {
   const [copied, setCopied] = useState(false)
   const copy = () => {
@@ -56,19 +88,7 @@ const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => 
     setTimeout(() => setCopied(false), 1600)
   }
 
-  if (lang === 'mermaid') {
-    return (
-      <Suspense
-        fallback={
-          <div className="my-4 h-24 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center text-xs text-[var(--text-muted)] animate-pulse">
-            Loading visual diagram...
-          </div>
-        }
-      >
-        <LazyMermaidDiagram code={code} />
-      </Suspense>
-    )
-  }
+  if (lang === 'mermaid') return <DeferredDiagram code={code} />
 
   return (
     <div className="my-4 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--code-bg)] text-[var(--code-text)]">
@@ -83,7 +103,7 @@ const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => 
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className="p-3.5 overflow-x-auto font-mono-code text-[13px] leading-relaxed">
+      <pre tabIndex={0} aria-label="Scrollable code sample" className="p-3.5 overflow-x-auto font-mono-code text-[13px] leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>

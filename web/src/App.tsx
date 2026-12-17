@@ -3,9 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { Navbar } from './components/Navbar'
-import { MobileBottomNav } from './components/MobileBottomNav'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { LandingPage } from './pages/LandingPage'
 
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage').then((m) => ({ default: m.CurriculumPage })))
 const LessonStudioPage = lazy(() => import('./pages/LessonStudioPage').then((m) => ({ default: m.LessonStudioPage })))
@@ -17,7 +15,18 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then((m) => ({ 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
 const ReferencePage = lazy(() => import('./pages/ReferencePage').then((m) => ({ default: m.ReferencePage })))
 
+const ConceptIndex = lazy(() => import('./concepts/ConceptIndex'))
+const SignalAtlas = lazy(() => import('./concepts/SignalAtlas'))
+const DecisionLedger = lazy(() => import('./concepts/DecisionLedger'))
+const UnifiedUniverse = lazy(() => import('./concepts/UnifiedUniverse'))
+const Workbench = lazy(() => import('./concepts/Workbench'))
+
 const ROUTE_TITLES: Record<string, string> = {
+  '/concept': 'V2 Concept Selection · Data Analytics Universe',
+  '/concept/a': 'Signal Atlas · Data Analytics Universe',
+  '/concept/b': 'Decision Ledger · Data Analytics Universe',
+  '/concept/unified': 'Unified Analytical Universe · Data Analytics Universe',
+  '/concept/c': 'Workbench · Data Analytics Universe',
   '/': 'Data Analytics Universe · Interactive Learning Platform',
   '/curriculum': 'Curriculum · Data Analytics Universe',
   '/studios': 'Interactive Studios · Data Analytics Universe',
@@ -57,13 +66,27 @@ export const App: React.FC = () => {
           >
             Skip to main content
           </a>
-          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] pb-14 md:pb-0">
+          <Routes>
+            <Route path="/concept/*" element={
+              <main id="main-content" tabIndex={-1}>
+                <ErrorBoundary><Suspense fallback={<PageLoader />}><Routes>
+                  <Route index element={<ConceptIndex />} />
+                  <Route path="a" element={<SignalAtlas />} />
+                  <Route path="b" element={<DecisionLedger />} />
+                  <Route path="c" element={<Workbench />} />
+                  <Route path="unified" element={<UnifiedUniverse />} />
+                  <Route path="*" element={<ConceptIndex />} />
+                </Routes></Suspense></ErrorBoundary>
+              </main>
+            } />
+            <Route path="*" element={
+          <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
             <Navbar />
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
-              <ErrorBoundary>
-                <Suspense fallback={<PageLoader />}>
+            <ErrorBoundary>
+              <Suspense fallback={<main id="main-content" tabIndex={-1} className="flex-1"><PageLoader /></main>}>
+                <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
                   <Routes>
-                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/" element={<UnifiedUniverse landing />} />
                     <Route path="/curriculum" element={<CurriculumPage />} />
                     <Route path="/lesson/:id" element={<LessonStudioPage />} />
                     <Route path="/studios" element={<StudiosPage />} />
@@ -93,52 +116,13 @@ export const App: React.FC = () => {
                       }
                     />
                   </Routes>
-                </Suspense>
-              </ErrorBoundary>
-            </main>
-            <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/30 py-12 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
-              <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div className="space-y-2.5 lg:col-span-2">
-                  <div className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                    DAU / Data Analytics Universe
-                  </div>
-                  <p className="text-xs text-[var(--text-secondary)] max-w-md leading-relaxed">
-                    An original, evidence-grounded interactive learning platform taking analysts from measurement scales to SQL window functions, causal inference, and executive communication through BazaarPulse Commerce.
-                  </p>
-                  <div className="pt-1 flex flex-wrap items-center gap-3 text-[11px] font-mono-code text-[var(--text-muted)]">
-                    <span>⌘K Search</span>
-                    <span>·</span>
-                    <span>f Focus Mode</span>
-                    <span>·</span>
-                    <span>60 Lessons · 6 Studios</span>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-primary)]">
-                    Platform
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <Link to="/curriculum" className="hover:text-[var(--text-primary)] transition-colors">12-Module Curriculum</Link>
-                    <Link to="/studios" className="hover:text-[var(--text-primary)] transition-colors">Interactive Studios</Link>
-                    <Link to="/workplace" className="hover:text-[var(--text-primary)] transition-colors">Virtual Workplace</Link>
-                    <Link to="/assessments" className="hover:text-[var(--text-primary)] transition-colors">Practice & Mock Exams</Link>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-primary)]">
-                    Resources
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <Link to="/stories" className="hover:text-[var(--text-primary)] transition-colors">Comics & Analogies</Link>
-                    <Link to="/portfolio" className="hover:text-[var(--text-primary)] transition-colors">Portfolio Briefs</Link>
-                    <Link to="/reference" className="hover:text-[var(--text-primary)] transition-colors">Datasets & Sources</Link>
-                    <Link to="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">Mastery Progress</Link>
-                  </div>
-                </div>
-              </div>
-            </footer>
-            <MobileBottomNav />
+                </main>
+                <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets ↗</Link></footer>
+              </Suspense>
+            </ErrorBoundary>
           </div>
+            } />
+          </Routes>
         </BrowserRouter>
       </ProgressProvider>
     </ThemeProvider>

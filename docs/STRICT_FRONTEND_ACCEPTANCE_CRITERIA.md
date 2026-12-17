@@ -1,5 +1,7 @@
 # Strict Frontend Acceptance Criteria
 
+> Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
+
 A requirement is **NOT** complete merely because TypeScript compiles, `vite build` succeeds, HTTP 200 is returned, or a CSS token/label was tweaked. Each unfinished phase must meet these measurable structural criteria:
 
 ## Phase 4 — Curriculum & Lessons

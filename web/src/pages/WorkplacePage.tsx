@@ -1,3 +1,4 @@
+import './case-desk.css'
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Briefcase, CheckCircle2, Download } from 'lucide-react'
@@ -53,17 +54,17 @@ export const WorkplacePage: React.FC = () => {
   const activeDone = state.completedTickets.includes(activeTicket.id)
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="case-desk max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-mono-code uppercase tracking-wider text-[var(--emerald)]">
             <Briefcase className="w-3.5 h-3.5" /> BazaarPulse Commerce HQ
           </div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-            Virtual Analyst Workplace
+            The BazaarPulse case desk
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
-            Triage real stakeholder tickets with ambiguous business briefs, inspect raw BazaarPulse datasets, and launch directly into the matching interactive studio.
+            Open a simulated stakeholder request, inspect its source data, and take the brief into the laboratory.
           </p>
         </div>
         <div className="text-xs font-mono-code text-[var(--text-muted)]">
@@ -71,8 +72,8 @@ export const WorkplacePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Linear-Style Split-Pane Stakeholder Issue Tracker */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] overflow-hidden">
+      {/* Dispatch queue and investigation brief */}
+      <div className="desk-dispatch grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
           <div className="px-4 py-2.5 bg-[var(--bg-secondary)]/60 text-[11px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">
             Active Analytics Queue ({TICKETS.length})
@@ -84,6 +85,7 @@ export const WorkplacePage: React.FC = () => {
               <button
                 key={t.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => setActiveTicketId(t.id)}
                 className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer space-y-1 ${
                   selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--bg-secondary)]/50'
@@ -104,7 +106,7 @@ export const WorkplacePage: React.FC = () => {
           })}
         </div>
 
-        <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-5 bg-[var(--bg-primary)]/40">
+        <div className="desk-brief lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-code text-xs font-semibold text-[var(--accent)]">
@@ -123,17 +125,17 @@ export const WorkplacePage: React.FC = () => {
               </button>
             </div>
             <div>
-              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+              <h2 className="desk-title">
                 {activeTicket.title}
               </h2>
               <div className="text-xs text-[var(--text-muted)] mt-1">Assigned by {activeTicket.owner}</div>
             </div>
-            <blockquote className="p-4 rounded-xl border-l-2 border-[var(--accent)] bg-[var(--bg-elevated)] text-sm text-[var(--text-secondary)] leading-relaxed">
+            <blockquote className="desk-message">
               &ldquo;{activeTicket.slackMsg}&rdquo;
             </blockquote>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
+          <div className="desk-handoff flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)]"><small>HANDOFF / TOOLS & SOURCE DATA</small>
             <Link
               to={activeTicket.studioUrl}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 transition-opacity"

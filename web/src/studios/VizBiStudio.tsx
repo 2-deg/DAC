@@ -33,28 +33,11 @@ export const VizBiStudio: React.FC = () => {
   const aov = totalOrders ? totalRev / totalOrders : 0
   const onTimePct = biFiltered.length ? (biFiltered.reduce((a, b) => a + b.onTime, 0) / biFiltered.length) * 100 : 0
 
-  const distortionFactor = truncateY ? ((92.4 - 88) / (89.6 - 88)).toFixed(1) : '1.0'
+  const distortionFactor = truncateY ? (((92.4 - 88.5) / (89.6 - 88.5)) / (92.4 / 89.6)).toFixed(1) : '1.0'
   const daxExpr = `CALCULATE(SUM(FactOrders[Revenue])${cityFilter !== 'All' ? `, DimCity[City] = "${cityFilter}"` : ''}${catFilter !== 'All' ? `, DimProduct[Category] = "${catFilter}"` : ''})`
 
   return (
     <div className="space-y-6">
-      {/* Live Workbench Telemetry */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs font-mono-code">
-        {subTab === 'honesty' ? (
-          <>
-            <span className="text-[var(--text-secondary)]">
-              Visual Distortion Index:{' '}
-              <strong className={truncateY ? 'text-rose-400' : 'text-[var(--emerald)]'}>{distortionFactor}×</strong>
-            </span>
-            <span className="text-[var(--text-muted)]">
-              {truncateY ? 'Y-axis truncated at 88% (misleading)' : 'Zero-baseline 0–100% (honest)'}
-            </span>
-          </>
-        ) : (
-          <span className="text-[var(--accent)] break-all">{daxExpr}</span>
-        )}
-      </div>
-
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'honesty', label: '1. Chart Honesty Lab (Truncated Axis)' },
@@ -76,7 +59,7 @@ export const VizBiStudio: React.FC = () => {
       {subTab === 'honesty' && (
         <div className="grid lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-4 space-y-4 p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-            <h3 className="font-semibold text-[var(--text-primary)]">Visual Distortion Toggle</h3>
+            <h2 className="viz-heading">The axis tells a story.</h2><p aria-live="polite">{distortionFactor}× inflation in the Mumbai-to-Pune bar-height ratio versus the zero baseline.</p>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               Mumbai is at <strong>92.4%</strong> on-time delivery and Pune is at <strong>89.6%</strong> — only a <strong>2.8 percentage-point</strong> difference. Toggle the Y-axis baseline to see how truncating a bar chart exaggerates a minor gap into a visual catastrophe.
             </p>
@@ -104,8 +87,11 @@ export const VizBiStudio: React.FC = () => {
         </div>
       )}
 
+      {subTab === 'honesty' && <details className="viz-source"><summary>Read the rates behind the chart</summary><dl>{HUB_SLA.map(row=><div key={row.city}><dt>{row.city}</dt><dd>{row.onTime}%</dd></div>)}</dl></details>}
+
       {subTab === 'bi' && (
         <div className="space-y-5">
+          <code className="block break-words text-[var(--accent)]">{daxExpr}</code>
           <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
             <span className="text-xs font-semibold text-[var(--text-muted)]">Filter Context Slicers:</span>
             <select

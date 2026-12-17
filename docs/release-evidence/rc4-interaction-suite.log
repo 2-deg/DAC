@@ -1,0 +1,49 @@
+15 axe scans passed
+[
+  {
+    name: 'Search dialog focus, Escape, navigation and history',
+    passed: true
+  },
+  { name: 'Theme persistence across reload', passed: true },
+  {
+    name: 'Spreadsheet editing recalculates net revenue',
+    passed: true
+  },
+  { name: 'SQLite real query executes', passed: true },
+  { name: 'CSV download contains actual data', passed: true }
+]
+5 functional scenarios passed
+M01 passed (390 and 1440)
+M02 passed (390 and 1440)
+M03 passed (390 and 1440)
+M04 passed (390 and 1440)
+M05 passed (390 and 1440)
+M06 passed (390 and 1440)
+M07 passed (390 and 1440)
+M08 passed (390 and 1440)
+M09 passed (390 and 1440)
+M10 passed (390 and 1440)
+M11 passed (390 and 1440)
+M12 passed (390 and 1440)
+math-stats passed (390 and 1440)
+spreadsheet passed (390 and 1440)
+sql passed (390 and 1440)
+python passed (390 and 1440)
+cleaning-eda passed (390 and 1440)
+viz-bi passed (390 and 1440)
+assessments passed (390 and 1440)
+portfolio passed (390 and 1440)
+dashboard passed (390 and 1440)
+stories passed (390 and 1440)
+reference passed (390 and 1440)
+workplace persistence passed (390 and 1440)
+math-stats Field laboratories
+spreadsheet Field laboratories
+python Field laboratories
+cleaning-eda Field laboratories
+viz-bi Field laboratories
+sql Field laboratories
+/sql-wasm.wasm application/wasm 688280
+/assets/datasets/bazaarpulse_orders_clean.csv text/csv 32912
+/assets/BazaarPulse_Excel_Practice.xlsx  7310
+All local deployment smoke checks passed

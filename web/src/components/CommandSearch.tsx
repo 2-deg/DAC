@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, Database, FlaskConical, Search, X } from 'lucide-react'
 import curriculum from '../data/curriculum.json'
@@ -22,18 +22,14 @@ export const CommandSearch: React.FC<Props> = ({ open, onClose }) => {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
 
+  const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        if (open) onClose()
-      } else if (e.key === 'Escape' && open) {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+    const element = dialog.current
+    if (!open || !element) return
+    const previous = document.activeElement as HTMLElement | null
+    element.showModal()
+    return () => { element.close(); previous?.focus() }
+  }, [open])
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -56,26 +52,24 @@ export const CommandSearch: React.FC<Props> = ({ open, onClose }) => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-      <div
-        className="w-full max-w-2xl rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog ref={dialog} aria-label="Global search" className="field-search" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+      <div className="field-search-panel">
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)]">
           <Search className="w-5 h-5 text-[var(--text-muted)]" />
           <input
             autoFocus
+            aria-label="Search lessons, studios and datasets"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search 60 lessons, 6 interactive studios, datasets, or concepts..."
-            className="flex-1 bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none text-sm"
+            className="min-w-0 flex-1 bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none text-sm"
           />
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-[var(--bg-secondary)] text-[var(--text-muted)]">
+          <button type="button" aria-label="Close global search" onClick={onClose} className="min-h-11 min-w-11 grid place-items-center p-1 rounded-lg hover:bg-[var(--bg-secondary)] text-[var(--text-muted)]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+        <div className="max-h-[60dvh] overflow-y-auto p-3 space-y-4">
           {results.studios.length > 0 && (
             <div>
               <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -145,6 +139,6 @@ export const CommandSearch: React.FC<Props> = ({ open, onClose }) => {
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

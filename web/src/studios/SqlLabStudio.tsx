@@ -177,22 +177,12 @@ export const SqlLabStudio: React.FC = () => {
             EXPLAIN QUERY PLAN
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {tables.map((t) => (
-            <button
-              key={t}
-              onClick={() => {
-                const q = `SELECT * FROM ${t} LIMIT 20;`
-                setQuery(q)
-                runQuery(q)
-              }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] font-mono-code text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
-            >
-              <Table2 className="w-3 h-3" /> {t}
-            </button>
-          ))}
-        </div>
       </div>
+      <section className="relation-map" aria-label="Database relations">
+        <header><small>SCHEMA / BAZAARPULSE</small><h2>Follow the keys.</h2><p>Select a table to execute a row preview. Lines show declared foreign-key relationships.</p></header>
+        <div className="relation-nodes">{['customers','orders','order_items','products','category_hierarchy'].filter(t=>tables.includes(t)).map(t=><button key={t} type="button" onClick={()=>{const q=`SELECT * FROM ${t} LIMIT 20;`;setQuery(q);runQuery(q)}}>{t}</button>)}</div>
+        <div className="relation-extra">{tables.filter(t=>!['customers','orders','order_items','products','category_hierarchy'].includes(t)).map(t=><button key={t} type="button" onClick={()=>{const q=`SELECT * FROM ${t} LIMIT 20;`;setQuery(q);runQuery(q)}}><Table2 size={14}/> {t}</button>)}</div>
+      </section>
 
       {/* Verified Analytical Templates */}
       <div className="space-y-1.5">

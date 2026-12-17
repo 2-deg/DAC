@@ -1,0 +1,7 @@
+
+> data-analytics-universe@1.0.0 verify
+> cd web && npx tsc --noEmit && cd .. && node scripts/verify_all_60_lessons.mjs
+
+Testing 60 lessons...
+
+ALL CHECKS PASSED: 60/60 lessons verified + table/math/pipe regression fixture PASSED.

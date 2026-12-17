@@ -1,5 +1,7 @@
 # Data Analytics Universe — Design System (Fanout.sh-Inspired)
 
+> Historical V1 record. Presentation prescriptions are superseded by [Creative Direction V2](FRONTEND_CREATIVE_DIRECTION_V2.md); functional and accessibility safeguards remain in force.
+
 ## Color Tokens
 
 | Semantic Token | Light Mode | Dark Mode | Sepia Reading |

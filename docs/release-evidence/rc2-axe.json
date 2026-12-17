@@ -1,0 +1,77 @@
+[
+  {
+    "theme": "light",
+    "path": "/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "path": "/lesson/M11-C53-L53",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "path": "/studios",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "path": "/assessments",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "path": "/reference",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "path": "/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "path": "/lesson/M11-C53-L53",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "path": "/studios",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "path": "/assessments",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "path": "/reference",
+    "violations": []
+  },
+  {
+    "theme": "sepia",
+    "path": "/",
+    "violations": []
+  },
+  {
+    "theme": "sepia",
+    "path": "/lesson/M11-C53-L53",
+    "violations": []
+  },
+  {
+    "theme": "sepia",
+    "path": "/studios",
+    "violations": []
+  },
+  {
+    "theme": "sepia",
+    "path": "/assessments",
+    "violations": []
+  },
+  {
+    "theme": "sepia",
+    "path": "/reference",
+    "violations": []
+  }
+]

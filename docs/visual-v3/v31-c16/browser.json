@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "not run",
+    "reshape": true,
+    "audit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "passed",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "passed",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "aggregation": true,
+    "lineage": true,
+    "drag": "passed",
+    "reshape": true,
+    "audit": true,
+    "axe": "not run"
+  }
+]

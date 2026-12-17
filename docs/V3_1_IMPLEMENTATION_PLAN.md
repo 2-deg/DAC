@@ -39,7 +39,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c13/)) |
 | M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c14/)) |
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c15/)) |
-| M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Pending / Pending / Pending |
+| M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c16/)) |
 | M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
 | M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Pending / Pending / Pending |
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending / Pending / Pending |
@@ -193,6 +193,12 @@ Use the eight shipped order rows to expose FILTER, SORT and UNIQUE, then show ed
 
 C15: prescribed Mumbai rank order (₹3,040, ₹2,025, ₹1,080), FILTER ordering, UNIQUE, empty fallback, J3 obstruction recovery and LET zero-revenue handling verified in nine browser cells. Three mobile axe scans clean; mobile workbench inspected.
 
-### Next task — C16: pivots, Power Query and reconciliation
+### Completed — C16: pivots, Power Query and reconciliation
 
 Build a pivot field assignment interaction (keyboard/touch alternative to drag), using the shipped order fixture for real group totals and weighted AOV. Add a clearly labelled wide-to-long transformation and audit check, then run the M03 module regression across C12–C16.
+
+C16: workbook pivot with drag and native field placement, five aggregations, selectable lineage and weighted AOV; unpivot/pivot-back checks; and audit defects. Nine cells, three desktop drag runs, three clean mobile axe scans, mobile visual inspected. M03 regression passed 30 reader cells plus byte-identical workbook download. C17 schema and SQL trace smoke and fixture checks passed without reimplementation.
+
+### Next task — C18: SQL filtering and three-valued logic
+
+Use immutable SQLite query snapshots for the coupon workplace question. Show row-by-row TRUE/FALSE/UNKNOWN, the WHERE survivor set, NULL-safe alternatives and dialect boundaries. Preserve the original NULL logic lab and authored examples.

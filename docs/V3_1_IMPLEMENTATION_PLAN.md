@@ -41,7 +41,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c15/)) |
 | M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c16/)) |
 | M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
-| M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Pending / Pending / Pending |
+| M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c18/)) |
 | M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending / Pending / Pending |
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending / Pending / Pending |
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending / Pending / Pending |
@@ -199,6 +199,12 @@ Build a pivot field assignment interaction (keyboard/touch alternative to drag),
 
 C16: workbook pivot with drag and native field placement, five aggregations, selectable lineage and weighted AOV; unpivot/pivot-back checks; and audit defects. Nine cells, three desktop drag runs, three clean mobile axe scans, mobile visual inspected. M03 regression passed 30 reader cells plus byte-identical workbook download. C17 schema and SQL trace smoke and fixture checks passed without reimplementation.
 
-### Next task — C18: SQL filtering and three-valued logic
+### Completed — C18: SQL filtering and three-valued logic
 
 Use immutable SQLite query snapshots for the coupon workplace question. Show row-by-row TRUE/FALSE/UNKNOWN, the WHERE survivor set, NULL-safe alternatives and dialect boundaries. Preserve the original NULL logic lab and authored examples.
+
+C18: SQLite fixture verifies five real predicates, TRUE/FALSE/UNKNOWN and WHERE survivor counts 1/4/5/5/1, plus COUNT 8 vs 4. Nine browser cells, three mobile axe scans clean, original NULL lab retained and mobile visual inspected.
+
+### Next task — C19: SQL joins and cardinality
+
+Inspect the authored join cases and build an SQLite-backed trace showing which input keys match, when rows are duplicated or retained with NULLs, and why counting at the wrong grain inflates totals. Keep C17 and C18 unchanged unless regression fixes are necessary.

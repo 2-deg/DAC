@@ -1,0 +1,133 @@
+{
+  "source": [
+    [
+      1001,
+      "WELCOME10"
+    ],
+    [
+      1002,
+      null
+    ],
+    [
+      1003,
+      "SAVE5"
+    ],
+    [
+      1004,
+      null
+    ],
+    [
+      1005,
+      "WELCOME10"
+    ],
+    [
+      1006,
+      null
+    ],
+    [
+      1007,
+      null
+    ],
+    [
+      1008,
+      "WELCOME10"
+    ]
+  ],
+  "stages": [
+    {
+      "predicate": "coupon_code != 'WELCOME10'",
+      "results": [
+        0,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        0
+      ],
+      "survivors": [
+        1003
+      ]
+    },
+    {
+      "predicate": "coupon_code IS NULL",
+      "results": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "survivors": [
+        1002,
+        1004,
+        1006,
+        1007
+      ]
+    },
+    {
+      "predicate": "COALESCE(coupon_code, '') != 'WELCOME10'",
+      "results": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "survivors": [
+        1002,
+        1003,
+        1004,
+        1006,
+        1007
+      ]
+    },
+    {
+      "predicate": "coupon_code IS NOT 'WELCOME10'",
+      "results": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "survivors": [
+        1002,
+        1003,
+        1004,
+        1006,
+        1007
+      ]
+    },
+    {
+      "predicate": "NOT (coupon_code = 'WELCOME10')",
+      "results": [
+        0,
+        null,
+        1,
+        null,
+        0,
+        null,
+        null,
+        0
+      ],
+      "survivors": [
+        1003
+      ]
+    }
+  ],
+  "counts": [
+    8,
+    4
+  ]
+}

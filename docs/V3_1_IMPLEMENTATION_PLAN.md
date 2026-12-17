@@ -35,7 +35,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c09/)) |
 | M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c10/)) |
 | M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c11/)) |
-| M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Pending / Pending / Pending |
+| M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c12/)) |
 | M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Pending / Pending / Pending |
 | M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Pending / Pending / Pending |
 | M03-C15-L15 | Dynamic Arrays (FILTER, SORT, UNIQUE, LET) & Spilled Ranges | Pending / Pending / Pending |
@@ -169,6 +169,12 @@ Reconstruct the fleet and weather counts, compare aggregate and stratified rates
 
 C11: authored overall and stratified counts, editable common weather weights and rank correlation verified across nine viewport/theme cells; three mobile axe scans clean. Mobile composition inspected. Final M02 regression passed 6/6 canonical section deep links, solutions, completion persistence, and mobile overflow. Production build and content verification passed.
 
-### Next task — C12: spreadsheet architecture and reference hygiene
+### Completed — C12: spreadsheet architecture and reference hygiene
 
 Open M03 with a real grid-based fill experiment using the authored formula examples. Explain raw/model/output separation and diagnose type/locale pitfalls without pretending the teaching grid is the full spreadsheet engine. Keep workbook resources, the existing lab handoff and original lesson intact.
+
+C12: authored fill formula and four reference modes, editable arithmetic grid, traced recalculation and error cases. Workbook tab names and formula examples checked directly against shipped XLSX XML. Nine browser cells and three clean mobile axe scans; mobile grid inspected. Teaching subset is explicitly not Excel.
+
+### Next task — C13: text, dates and conditional aggregation
+
+Extract the actual eight workbook orders, reconstruct revenue from the shipped formula and catalog, and make city/status criteria visibly include or exclude rows. Preserve formula examples and add cleaning/date walkthroughs using clearly labelled illustrative inputs.

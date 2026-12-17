@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "fillAndRecalculation": true,
+    "traceAndErrors": true,
+    "prediction": true,
+    "workbook": true,
+    "axe": "not run"
+  }
+]

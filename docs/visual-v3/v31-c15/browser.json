@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "authoredRank": true,
+    "spillRepair": true,
+    "unique": true,
+    "emptyFallback": true,
+    "letZero": true,
+    "axe": "not run"
+  }
+]

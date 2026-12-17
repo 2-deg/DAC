@@ -10,15 +10,15 @@ Statuses: `Pending` | `In progress` | `Implemented` | `Functionally verified` | 
 | **A04** | `PythonStudio.tsx` | `Functionally verified` | `web/src/studios/PythonStudio.tsx` | Interactive 4-stage DataFrame Shape & Grain Transformation Bar (`6×5 → 5×5 → 5×6 → 3×3`) synchronized with Pandas/Polars step inspector | Pending headless browser | `816a299` | Headless screenshot blocked (no Chromium) |
 | **A05** | `CleaningEdaStudio.tsx` | `Functionally verified` | `web/src/studios/CleaningEdaStudio.tsx` | Live Schema Contract & MNAR Survivorship Bias Alert Strip reacting dynamically to all 4 interactive cleaning rules (`Retained %`, `Mean vs Median`, `MNAR alert`) | Pending headless browser | `1355b36` | Headless screenshot blocked (no Chromium) |
 | **A06** | `VizBiStudio.tsx` | `Functionally verified` | `web/src/studios/VizBiStudio.tsx` | Live Visual Distortion Index (`2.8×` vs `1.0×`) for Chart Honesty Lab + live dynamic `CALCULATE(...)` DAX Filter Context readout for BI Slicer Simulator | Pending headless browser | `1355b36` | Headless screenshot blocked (no Chromium) |
-| **B01** | `WorkplacePage.tsx` | `Functionally verified` | `web/src/pages/WorkplacePage.tsx` | Rebuilt 3-card grid into a Linear-style split-pane Stakeholder Issue Tracker with priority queue, stakeholder Slack/memo briefs, dataset downloads, and 1-click studio deep-links | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
+| **B01** | `WorkplacePage.tsx` | `Functionally verified` | `web/src/pages/WorkplacePage.tsx` | Rebuilt 3-card grid into a Linear-style split-pane Stakeholder Issue Tracker with priority queue, stakeholder Slack/memo briefs, dataset downloads, and 1-click studio deep-links | Pending headless browser | `9099722` | Headless screenshot blocked (no Chromium) |
 | **B02** | `AssessmentsPage.tsx` | `Pending` | — | — | — | — | — |
-| **B03** | `PortfolioPage.tsx` | `Pending` | — | — | — | — | — |
+| **B03** | `PortfolioPage.tsx` | `Functionally verified` | `web/src/pages/PortfolioPage.tsx` | Rebuilt 6-card grid into a structured Capstone Dossier list with difficulty filter, live shipped progress bar (`X/6`), deliverable metadata, and 1-click Studio launch links | Pending headless browser | Pending commit | Headless screenshot blocked (no Chromium) |
 | **B04** | `DashboardPage.tsx` | `Pending` | — | — | — | — | — |
 | **B05** | `StoriesPage.tsx` | `Pending` | — | — | — | — | — |
 | **B06** | `ReferencePage.tsx` | `Pending` | — | — | — | — | — |
 | **C01** | `CurriculumPage.tsx` | `Pending` | — | — | — | — | — |
 | **C02** | `LessonStudioPage.tsx` | `Pending` | — | — | — | — | — |
-| **D01** | Browser Infrastructure | `Pending` | — | — | — | — | — |
+| **D01** | Browser Infrastructure | `Blocked` | `docs/FRONTEND_TASK_QUEUE.md` | Verified `which chromium google-chrome playwright firefox` → no browser binary in PATH; Playwright Chromium CDN outside sandbox outbound allowlist | Blocked | Pending commit | Sandbox lacks pre-installed Chromium/Playwright binary |
 | **D02** | Responsive Verification | `Pending` | — | — | — | — | — |
 | **D03** | Functional Verification | `Pending` | — | — | — | — | — |
 | **D04** | Visual Evidence | `Pending` | — | — | — | — | — |

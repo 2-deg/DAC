@@ -83,6 +83,40 @@ export const CurriculumPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Fanout-Style Curriculum Structure Jump-Index Grid */}
+      <section className="space-y-2.5">
+        <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--text-muted)]">
+          Curriculum Structure · Jump to Module
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+          {curriculum.modules.map((m, i) => {
+            const count = curriculum.lessons.filter((l) => l.module_id === m.module_id).length
+            return (
+              <a
+                key={m.module_id}
+                href={`#mod-${m.module_id}`}
+                onClick={() => {
+                  setSelectedModule('All')
+                  setDifficulty('All')
+                  setSearch('')
+                }}
+                className="group p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--accent)] transition-colors space-y-1"
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono-code">
+                  <span className="text-[var(--accent)] font-semibold">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-[var(--text-muted)]">{count} lessons</span>
+                </div>
+                <div className="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+                  {m.title}
+                </div>
+              </a>
+            )
+          })}
+        </div>
+      </section>
+
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
         <div className="relative flex-1 min-w-[220px]">
@@ -183,7 +217,7 @@ export const CurriculumPage: React.FC = () => {
       ) : (
       <div className="space-y-8">
         {groupedByModule.map((mod) => (
-          <section key={mod.module_id} className="space-y-3">
+          <section key={mod.module_id} id={`mod-${mod.module_id}`} className="scroll-mt-20 space-y-3">
             <div className="flex items-baseline justify-between border-b border-[var(--border-subtle)] pb-2">
               <h2 className="font-editorial text-2xl sm:text-3xl text-[var(--text-primary)]">
                 <span className="font-mono-code text-sm text-[var(--accent)] mr-2.5">{mod.module_id}</span>

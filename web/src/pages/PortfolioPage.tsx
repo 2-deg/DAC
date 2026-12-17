@@ -1,3 +1,4 @@
+import './editorial-apps.css'
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CheckSquare, Square } from 'lucide-react'
@@ -61,14 +62,14 @@ export const PortfolioPage: React.FC = () => {
   const shippedCount = PROJECTS.filter((p) => state.completedMilestones.includes(p.id)).length
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="editorial-app dossiers max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Portfolio Project Centre
           </div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-            Build Proof-of-Work Capstones
+            Six investigations worth showing
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">
             Ship 6 end-to-end BazaarPulse Commerce capstones — from audited Excel KPI models to causal inference and production analytics pipelines.
@@ -116,36 +117,10 @@ export const PortfolioPage: React.FC = () => {
           {visibleProjects.map((p) => {
             const done = state.completedMilestones.includes(p.id)
             return (
-              <div
-                key={p.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-4 hover:bg-[var(--bg-secondary)]/40 transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleMilestone(p.id)}
-                  className="flex items-start gap-3 text-left cursor-pointer min-w-0 flex-1"
-                >
-                  {done ? (
-                    <CheckSquare className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                  ) : (
-                    <Square className="w-4 h-4 text-[var(--text-muted)] mt-0.5 shrink-0" />
-                  )}
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-code">
-                      <span className="text-[var(--accent)] font-semibold">{p.id}</span>
-                      <span className="text-[var(--text-muted)]">· {p.level}</span>
-                      <span className="text-[var(--text-muted)] hidden sm:inline">· {p.deliverable}</span>
-                    </div>
-                    <div className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">{p.title}</div>
-                  </div>
-                </button>
-                <Link
-                  to={p.studioUrl}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs font-mono-code text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] shrink-0 self-start sm:self-center"
-                >
-                  Launch Studio <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+              <article key={p.id} className="dossier-row">
+                <small>{p.id} / {p.level}</small><div><h2>{p.title}</h2><p><strong>Evidence to deliver:</strong> {p.deliverable}</p></div>
+                <div className="dossier-actions"><Link to={p.studioUrl}>Open workspace <ArrowUpRight size={14}/></Link><button type="button" aria-pressed={done} onClick={()=>toggleMilestone(p.id)}>{done?<CheckSquare size={15}/>:<Square size={15}/>} {done?'Shipped':'Mark shipped'}</button></div>
+              </article>
             )
           })}
         </div>

@@ -1,7 +1,7 @@
+import './editorial-apps.css'
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Bookmark, Download, RotateCcw, Upload } from 'lucide-react'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import curriculum from '../data/curriculum.json'
 import { useProgress } from '../context/ProgressContext'
 import { ConceptFlashcardStrip } from '../components/ConceptFlashcardStrip'
@@ -55,14 +55,14 @@ export const DashboardPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="editorial-app journey max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Personalized Learning Dashboard
           </div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-            Your Real Analytical Progress
+            Your analytical expedition
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
             Stored locally in your browser — zero fabricated stats. Export or import anytime.
@@ -93,56 +93,8 @@ export const DashboardPage: React.FC = () => {
         <div className="p-3 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-medium">{importMsg}</div>
       )}
 
-      {/* Real Activity KPIs */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Lessons Completed</div>
-          <div className="font-editorial text-4xl text-[var(--text-primary)] mt-1">
-            {completedLessons} <span className="text-lg text-[var(--text-muted)]">/ {totalLessons}</span>
-          </div>
-        </div>
-        <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">MCQ Accuracy</div>
-          <div className="font-editorial text-4xl text-[var(--emerald)] mt-1">
-            {answeredMcqs > 0 ? `${Math.round((correctMcqs / answeredMcqs) * 100)}%` : '0%'}
-          </div>
-          <div className="text-xs text-[var(--text-muted)] mt-1">{correctMcqs} / {answeredMcqs} answered</div>
-        </div>
-        <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Studios Explored</div>
-          <div className="font-editorial text-4xl text-[var(--accent)] mt-1">
-            {state.visitedStudios.length} <span className="text-lg text-[var(--text-muted)]">/ 6</span>
-          </div>
-        </div>
-        <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Projects & Tickets</div>
-          <div className="font-editorial text-4xl text-amber-500 mt-1">
-            {state.completedMilestones.length + state.completedTickets.length}{' '}
-            <span className="text-lg text-[var(--text-muted)]">/ 9</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Module Mastery Chart (Real Progress Across M01-M12) */}
-      <div className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-editorial text-xl text-[var(--text-primary)]">Module Completion Map (M01–M12)</h2>
-            <p className="text-xs text-[var(--text-muted)]">Updates live as you complete lessons across each module.</p>
-          </div>
-        </div>
-        <div className="h-[220px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={moduleChartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
-              <XAxis dataKey="module" tick={{ fontSize: 11, fill: 'var(--text-muted)' }} />
-              <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--text-muted)' }} unit="%" />
-              <Tooltip contentStyle={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }} />
-              <Bar dataKey="pct" fill="#4f46e5" radius={[6, 6, 0, 0]} name="Completed %" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+      <p className="journey-log">{completedLessons}/{totalLessons} lessons completed · {correctMcqs}/{answeredMcqs} practice answers correct · {state.visitedStudios.length}/6 studios visited · {state.completedMilestones.length + state.completedTickets.length}/9 projects and investigations finished</p>
+      <section aria-label="Knowledge regions" className="journey-route"><h2>Knowledge regions</h2><ol>{moduleChartData.map(({module,pct},i)=><li key={module}><Link to={`/curriculum#mod-${module}`}><small>{module}</small><strong>{curriculum.modules[i].title}</strong><meter aria-label={`${module} completion`} min={0} max={100} value={pct}/><span>{pct}%</span></Link></li>)}</ol></section>
 
       {/* Recommended Next Lessons (DAG-aware) */}
       <div className="space-y-3">

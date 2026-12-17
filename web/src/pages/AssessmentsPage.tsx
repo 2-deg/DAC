@@ -1,3 +1,4 @@
+import './editorial-apps.css'
 import React, { useEffect, useMemo, useState } from 'react'
 import { CheckCircle2, Clock, XCircle } from 'lucide-react'
 import mcqRaw from '../data/master_mcq_bank.json'
@@ -25,6 +26,7 @@ const docs = refDocs as Record<string, string>
 export const AssessmentsPage: React.FC = () => {
   const { state, recordMcqAnswer } = useProgress()
   const [tab, setTab] = useState<'mcq' | 'exam' | 'flashcards' | 'diagnostic' | 'interviews' | 'practical'>('mcq')
+  const [questionIndex, setQuestionIndex] = useState(0)
   const [diffFilter, setDiffFilter] = useState('All')
   const [weakOnly, setWeakOnly] = useState(false)
   const [cardIdx, setCardIdx] = useState(0)
@@ -74,14 +76,14 @@ export const AssessmentsPage: React.FC = () => {
   const correctCount = Object.values(state.mcqAnswers).filter((a) => a.correct).length
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="editorial-app challenge max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
             Assessment & Interview Centre
           </div>
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
-            Practice, Verify & Master
+            The challenge desk
           </h1>
           <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-mono-code text-[var(--text-muted)]">
             <span>Bank: <strong className="text-[var(--text-primary)]">{mcqs.length} MCQs</strong></span>
@@ -100,15 +102,7 @@ export const AssessmentsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] min-w-[200px]">
-          <div className="text-xs text-[var(--text-muted)]">Live MCQ Accuracy</div>
-          <div className="font-editorial text-3xl text-[var(--text-primary)] mt-0.5">
-            {answeredCount > 0 ? `${Math.round((correctCount / answeredCount) * 100)}%` : '—'}
-          </div>
-          <div className="text-xs text-[var(--text-muted)]">
-            {correctCount} correct / {answeredCount} answered ({mcqs.length} total)
-          </div>
-        </div>
+
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -138,7 +132,7 @@ export const AssessmentsPage: React.FC = () => {
             {['All', 'Beginner', 'Intermediate', 'Advanced'].map((d) => (
               <button
                 key={d}
-                onClick={() => setDiffFilter(d)}
+                onClick={() => { setDiffFilter(d); setQuestionIndex(0) }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                   diffFilter === d
                     ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]'
@@ -149,7 +143,7 @@ export const AssessmentsPage: React.FC = () => {
               </button>
             ))}
             <button
-              onClick={() => setWeakOnly((w) => !w)}
+              onClick={() => { setWeakOnly(w => !w); setQuestionIndex(0) }}
               className={`ml-auto px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                 weakOnly ? 'bg-amber-500 text-white' : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
               }`}
@@ -159,12 +153,13 @@ export const AssessmentsPage: React.FC = () => {
           </div>
 
           <div className="space-y-5">
-            {filtered.map((q) => {
+            <div className="challenge-controls"><button type="button" disabled={questionIndex<=0} onClick={()=>setQuestionIndex(i=>i-1)}>← Previous</button><span role="status">{filtered.length ? `${Math.min(questionIndex+1,filtered.length)} / ${filtered.length}` : 'No matching questions'}</span><button type="button" disabled={questionIndex>=filtered.length-1} onClick={()=>setQuestionIndex(i=>i+1)}>Next →</button></div>
+            {filtered.slice(Math.min(questionIndex,Math.max(0,filtered.length-1)),Math.min(questionIndex,Math.max(0,filtered.length-1))+1).map((q) => {
               const saved = state.mcqAnswers[q.question_id]
               return (
                 <div
                   key={q.question_id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 space-y-4"
+                  className="challenge-question space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-mono-code font-semibold text-[var(--accent)]">
@@ -174,9 +169,9 @@ export const AssessmentsPage: React.FC = () => {
                       {q.difficulty}
                     </span>
                   </div>
-                  <h3 className="text-base font-semibold text-[var(--text-primary)] leading-snug">{q.prompt}</h3>
+                  <h3 className="challenge-prompt">{q.prompt}</h3>
 
-                  <div className="grid sm:grid-cols-2 gap-2.5">
+                  <div className="challenge-options">
                     {Object.entries(q.options).map(([key, label]) => {
                       const isSelected = saved?.selected === key
                       const isCorrectOpt = key === q.correct_answer
@@ -199,7 +194,7 @@ export const AssessmentsPage: React.FC = () => {
                   </div>
 
                   {saved && (
-                    <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                    <div role="status" className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
                       <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${saved.correct ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                         {saved.correct ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                         {saved.correct ? 'Correct!' : `Incorrect — Correct answer is ${q.correct_answer}`}

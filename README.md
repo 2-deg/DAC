@@ -18,4 +18,6 @@
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map
 - [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Multi-platform static deployment guide (**Netlify**, **Vercel**, **Render**)
+- **Production Website (Netlify):** `https://dac-k8us.netlify.app` *(currently behind Netlify Team Protection — requires invited Netlify account or disabling Team Protection in Netlify site settings for public access)*
+- **Latest Production Merge (`main`):** PR #9 merged at `b143ed3e1d5ebc3b7ec2df926965c5a2d07c72f4` — `Production Build & Content Verification` passed ([Run `50143977531`](https://github.com/2-deg/DAC/actions/runs/50143977531)) and Playwright 15-route × 9-viewport matrix passed 135/135 checks ([Run `50143414314`](https://github.com/2-deg/DAC/actions/runs/50143414314)).
 - **Verification:** Run `npm run verify` (TypeScript + 60-lesson regression suite) and `npm --prefix web run build`.

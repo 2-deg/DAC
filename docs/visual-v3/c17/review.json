@@ -1,0 +1,178 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "zero violations",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "zero violations",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "zero violations",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "sepia",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "light",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "dark",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "sepia",
+    "overflow": false,
+    "canonicalSections": 11,
+    "keyboardWriteAndSwitch": true,
+    "join": true,
+    "reset": true,
+    "axe": "not run",
+    "errors": []
+  },
+  {
+    "aliasAndDirectHash": true,
+    "diagramRendered": true,
+    "metadataDisclosure": true,
+    "contentsFocus": true,
+    "focusModeEscape": true,
+    "completeBookmarkSizeNotesPersistence": true,
+    "authoredSolutions": true,
+    "sqliteHandoff": true,
+    "c18Preserved": true
+  }
+]

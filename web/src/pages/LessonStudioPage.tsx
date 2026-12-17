@@ -38,7 +38,7 @@ import { QuickKnowledgeCheck } from '../components/QuickKnowledgeCheck'
 import { ModuleInteractiveExplorer } from '../components/VisualConceptExplorers'
 import { useProgress } from '../context/ProgressContext'
 
-type LessonRecord = {
+export type LessonRecord = {
   lesson_id: string
   title: string
   module_id: string
@@ -64,6 +64,10 @@ const Exhibit11 = lazy(() => import('../lesson-visuals/EngineeringExhibits').the
 const Exhibit12 = lazy(() => import('../lesson-visuals/CapstoneExhibits').then(m => ({ default: m.CapstoneExhibits })))
 const exhibits = [Exhibit01, Exhibit02, Exhibit03, Exhibit04, Exhibit05, Exhibit06, Exhibit07, Exhibit08, Exhibit09, Exhibit10, Exhibit11, Exhibit12]
 const records = Object.fromEntries(Object.entries(lessonLoaders).map(([key, load]) => [key, lazy(async () => {
+  if (key === 'M04-C17-L17') {
+    const [{ default: lesson }, { default: SignalLesson }] = await Promise.all([load(), import('./SignalLesson')])
+    return { default: () => <SignalLesson key={key} lesson={lesson as LessonRecord} /> }
+  }
   const { default: lesson } = await load()
   return { default: () => <LessonReader key={key} lesson={lesson as LessonRecord} lessonId={key} /> }
 })]))

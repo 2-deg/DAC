@@ -1,6 +1,6 @@
 # V3 art direction — Signal Field
 
-**Status: working homepage and shared-identity prototype, awaiting visual approval.** No deployment or merge. The baseline is published V2 RC4 (`f2db1c6f196b21b5b1163603e8c03f48b92bd066`).
+**Status: homepage direction approved; [C17 prototype](V3_C17_REVIEW.md) awaiting visual approval.** The sections below record the original homepage checkpoint. No V3 deployment or merge. The baseline is published V2 RC4 (`f2db1c6f196b21b5b1163603e8c03f48b92bd066`).
 
 ## What governs the prototype
 

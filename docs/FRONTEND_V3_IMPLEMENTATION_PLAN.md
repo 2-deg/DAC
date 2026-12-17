@@ -19,3 +19,9 @@ Before each task update README and this plan. After each task implement, test, r
 Replace inherited appearance tokens with cool white, midnight, and warm low-glare sepia tied together by indigo/cobalt. Standardize display font, semantic status colors, borders, focus, code and dialog surfaces. Keep private theme persistence keys and runtime APIs stable. Review C17 after this foundation is established.
 
 **Phase 1 recorded:** shared tokens and [design system](V3_DESIGN_SYSTEM.md) complete for this checkpoint. Screenshots and representative axe results documented there. Route-specific migrations remain later phases.
+
+## Current task — Phase 2: C17 only
+
+Build a compact, responsive reader for `M04-C17-L17`. Keep authored sections, alias links and section anchors intact. Put the interactive exhibit early; use actual flat/related tables and a controlled write to demonstrate update anomalies and join-time propagation. Retain reading tools, learner progress and the SQLite lab handoff. No lesson rollout or SQL execution-order exhibit rewrite in this phase. Render and review C17, then stop for approval.
+
+**Phase 2 checkpoint:** [C17 visual and functional review](V3_C17_REVIEW.md), including before/after screenshots, the three theme states, focus mode and a fresh performance smoke sample. Awaiting human visual approval. No Phase 3–7 work started.

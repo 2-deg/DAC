@@ -4,7 +4,7 @@
 
 ## Frontend V3 — Signal Field
 
-[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. The homepage direction is approved. The active task is **Phase 1: shared design system**, followed by the C17 lesson prototype. See the [persistent implementation plan](docs/FRONTEND_V3_IMPLEMENTATION_PLAN.md). The 60 lessons, six studios, datasets and application workflows remain in place; this is not a production release.
+[Creative Direction V3](docs/FRONTEND_CREATIVE_DIRECTION_V3.md) supersedes earlier **visual** prescriptions. The homepage direction is approved. The [shared design system](docs/V3_DESIGN_SYSTEM.md) is in place. The [C17 lesson prototype](docs/V3_C17_REVIEW.md) is ready for **visual approval** before the other lessons are redesigned. See the [persistent implementation plan](docs/FRONTEND_V3_IMPLEMENTATION_PLAN.md). The 60 lessons, six studios, datasets and application workflows remain in place; this is not a production release.
 
 - [Desktop capture](docs/visual-v3/homepage-1440.jpg) · [mobile capture](docs/visual-v3/homepage-390.jpg) · [short interaction recording](docs/visual-v3/homepage-motion.mp4)
 - Preview locally: `npm --prefix web ci`, then `npm --prefix web run dev`.

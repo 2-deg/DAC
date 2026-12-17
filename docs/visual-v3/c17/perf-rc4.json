@@ -1,0 +1,29 @@
+[
+  {
+    "path": "/lesson/M04-C17-L17",
+    "attempt": 0,
+    "lcp": 976,
+    "cls": 0,
+    "blocking": 214,
+    "jsBytes": 281734,
+    "requests": 18
+  },
+  {
+    "path": "/lesson/M04-C17-L17",
+    "attempt": 1,
+    "lcp": 824,
+    "cls": 0,
+    "blocking": 182,
+    "jsBytes": 281734,
+    "requests": 18
+  },
+  {
+    "path": "/lesson/M04-C17-L17",
+    "attempt": 2,
+    "lcp": 880,
+    "cls": 0,
+    "blocking": 232,
+    "jsBytes": 281734,
+    "requests": 18
+  }
+]

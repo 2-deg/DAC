@@ -34,7 +34,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M02-C08-L08 | Random Variables, Expectation, Variance & Covariance | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c08/)) |
 | M02-C09-L09 | Sampling Distributions, Central Limit Theorem & Confidence Intervals | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c09/)) |
 | M02-C10-L10 | Hypothesis Testing, p-Values, Effect Sizes, Power & Multiple Comparisons | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c10/)) |
-| M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Pending / Pending / Pending |
+| M02-C11-L11 | Nonparametric Tests, Correlation, Confounding & Simpson's Paradox | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c11/)) |
 | M03-C12-L12 | Spreadsheet Architecture, Cell References & Data Type Hygiene | Pending / Pending / Pending |
 | M03-C13-L13 | Text, Date, Logical & Conditional Aggregation (SUMIFS/COUNTIFS) | Pending / Pending / Pending |
 | M03-C14-L14 | Lookup Mastery: VLOOKUP, INDEX-MATCH & XLOOKUP | Pending / Pending / Pending |
@@ -163,6 +163,12 @@ Inspect the authored hypothesis test and worked decision. Build an interactive e
 
 C10 uses a Welch t distribution for the synthetic checkout scenario and a distinct known-SD normal model for power. Nine width/theme cells and three clean mobile axe scans; mobile rendering inspected. Baseline t = 2.222 and p = 0.0268 match the authored values; one-sided tails, simulated rejection counts, ROI and feedback verified. C06–C10 requested regression passed: deep links, 11 sections, practice solutions and persisted completion. M02 also contains C11; run a final M02 sweep after C11.
 
-### Next task — C11: confounding and Simpson’s paradox
+### Completed — C11: confounding and Simpson’s paradox
 
 Reconstruct the fleet and weather counts, compare aggregate and stratified rates, and allow standardization to a shared weather mix. Add an independent rank/correlation comparison and keep authored nonparametric practice.
+
+C11: authored overall and stratified counts, editable common weather weights and rank correlation verified across nine viewport/theme cells; three mobile axe scans clean. Mobile composition inspected. Final M02 regression passed 6/6 canonical section deep links, solutions, completion persistence, and mobile overflow. Production build and content verification passed.
+
+### Next task — C12: spreadsheet architecture and reference hygiene
+
+Open M03 with a real grid-based fill experiment using the authored formula examples. Explain raw/model/output separation and diagnose type/locale pitfalls without pretending the teaching grid is the full spreadsheet engine. Keep workbook resources, the existing lab handoff and original lesson intact.

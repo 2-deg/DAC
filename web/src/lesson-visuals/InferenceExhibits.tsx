@@ -1,0 +1,22 @@
+import { useState } from 'react'
+import './exhibits.css'
+
+const names = ['One late trip bends the mean', 'Follow the flagged orders', 'Price the guarantee', 'Shrink the uncertainty band', 'Count chances to be fooled', 'Compare the fleets in the same weather']
+const original = [14,16,17,18,18,19,20,21,22,95]
+const pct = (value:number) => `${(value*100).toFixed(1)}%`
+const fleet = [[335,500,235,300],[95,100,180,200],[240,400,55,100]]
+export function InferenceExhibits({chapter}:{chapter:number}) {
+ const [choice,setChoice]=useState(0)
+ const [input,setInput]=useState(chapter===7?1:chapter===8?10:chapter===9?64:20)
+ const times=choice?original.slice(0,-1):original
+ const picked=fleet[choice]
+ const margin=1.96*80/Math.sqrt(input)
+ return <aside className="lesson-exhibit" aria-labelledby="exhibit-title"><small>FIELD EXHIBIT / C{String(chapter).padStart(2,'0')}</small><h2 id="exhibit-title">{names[chapter-6]}</h2>
+ {chapter===6&&<><div className="exhibit-choices"><button type="button" aria-pressed={!choice} onClick={()=>setChoice(0)}>All trips</button><button type="button" aria-pressed={!!choice} onClick={()=>setChoice(1)}>Without the flat tire</button></div><svg viewBox="0 0 400 75" role="img" aria-label="Delivery times on a 0 to 100 minute axis"><path d="M10 50H390" stroke="currentColor"/>{times.map((t,i)=><circle key={i} cx={10+t*3.8} cy={t===18&&i===4?26:38} r="4" fill="currentColor"/>)}<text x="10" y="69" fill="currentColor">0</text><text x="390" y="69" textAnchor="end" fill="currentColor">100 min</text></svg><p aria-live="polite">Mean: <strong>{(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)} min</strong>. Excluding a trip changes the question; first determine whether it was an error or a genuine event.</p></>}
+ {chapter===7&&<><label>Fraud prevalence: {input}%<input type="range" min="1" max="20" value={input} onChange={e=>setInput(Number(e.target.value))}/></label><dl className="exhibit-numbers"><div><dt>True alerts</dt><dd>{90*input}</dd></div><div><dt>False alerts</dt><dd>{5*(100-input)}</dd></div></dl><p>Expected flags among 10,000 orders at 90% sensitivity and 5% false-positive rate. Share of flagged orders truly fraudulent: <strong>{pct(90*input/(90*input+5*(100-input)))}</strong>.</p></>}
+ {chapter===8&&<><label>Late orders: {input}%<input type="range" min="0" max="50" value={input} onChange={e=>setInput(Number(e.target.value))}/></label><div className="exhibit-blocks" aria-hidden="true"><span style={{flex:100-input}}>₹0 payout</span><span style={{flex:Math.max(input,1)}}>₹150 payout</span></div><p>Expected payout: <strong>₹{(1.5*input).toFixed(2)}</strong>. Expected ₹49 coupon revenue minus refund: ₹{(49-1.5*input).toFixed(2)} before other costs.</p></>}
+ {chapter===9&&<><label>Sample size: {input}<input type="range" min="16" max="144" value={input} onChange={e=>setInput(Number(e.target.value))}/></label><svg viewBox="0 0 400 75" role="img" aria-label={`Approximate confidence interval width ${(2*margin).toFixed(1)} rupees`}><path d="M15 45H385" stroke="currentColor" strokeDasharray="3 4"/><path d={`M${200-margin*4} 35H${200+margin*4}`} stroke="currentColor" strokeWidth="5"/><circle cx="200" cy="35" r="6" fill="#9e5120"/></svg><p>Holding mean ₹520 and sample SD ₹80 fixed, the normal approximation gives <strong>₹{(520-margin).toFixed(2)}–₹{(520+margin).toFixed(2)}</strong>. Changing sample size here isolates its effect on interval width; it does not simulate new observations.</p></>}
+ {chapter===10&&<><label>Independent true-null tests: {input}<input type="range" min="1" max="50" value={input} onChange={e=>setInput(Number(e.target.value))}/></label><meter min={0} max={1} value={1-.95**input} aria-label="Chance of at least one false positive"/><p>At α = 0.05 per test, the chance of at least one false positive is <strong>{pct(1-.95**input)}</strong>. This calculation assumes independent tests.</p></>}
+ {chapter===11&&<><div className="exhibit-choices">{['Overall','Clear weather','Heavy rain'].map((label,i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>setChoice(i)}>{label}</button>)}</div><ol className="exhibit-growth">{['Express','Standard'].map((name,i)=><li key={name}><span style={{width:`${picked[i*2]/picked[i*2+1]*70}%`}}/>{name}: {pct(picked[i*2]/picked[i*2+1])}</li>)}</ol><p>Compare the overall result with the within-weather rates. The fleets operated in different mixes of conditions.</p></>}
+ </aside>
+}

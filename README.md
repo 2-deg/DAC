@@ -6,7 +6,7 @@
 
 [Creative Direction V2](docs/FRONTEND_CREATIVE_DIRECTION_V2.md) is the authoritative visual specification and supersedes previous frontend visual plans, design tokens and presentation acceptance criteria. Frontend appearance and presentation architecture may change; educational content and working functionality must be preserved.
 
-**Checkpoint:** Phase 5 knowledge atlas and shared lesson foundation implemented; Phase 6: inference laboratory implemented; workbook and laboratory navigation implemented; all six studios have targeted V2 workspaces; Phase 7 case desk implemented; lesson-specific storytelling begins with modules M01 and M02. The [unified prototype](/concept/unified) and [persistent implementation plan](docs/FRONTEND_V2_IMPLEMENTATION_PLAN.md) track the approved direction. See [implementation captures](docs/visual-v2/implementation/README.md).
+**Checkpoint:** Phase 5 knowledge atlas and shared lesson foundation implemented; Phase 6: inference laboratory implemented; workbook and laboratory navigation implemented; all six studios have targeted V2 workspaces; Phase 7 case desk implemented; M01 exhibits implemented; M02 statistical reasoning exhibits underway. The [unified prototype](/concept/unified) and [persistent implementation plan](docs/FRONTEND_V2_IMPLEMENTATION_PLAN.md) track the approved direction. See [implementation captures](docs/visual-v2/implementation/README.md).
 
 ## Core Content & Deployment
 - [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md) — Complete 12-module, 60-chapter curriculum map

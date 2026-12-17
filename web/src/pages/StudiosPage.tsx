@@ -65,7 +65,7 @@ export const StudiosPage: React.FC = () => {
 
   useEffect(() => {
     markStudioVisited(activeTab)
-  }, [activeTab])
+  }, [activeTab, markStudioVisited])
 
   return (
     <div className={fullscreen ? 'fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-primary)] p-6' : 'max-w-7xl mx-auto px-4 sm:px-6 py-10'}>

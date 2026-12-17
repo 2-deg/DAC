@@ -262,15 +262,12 @@ export const LessonStudioPage: React.FC = () => {
   }, [])
 
   useEffect(() => {
-    setTocOpen(false)
-    setMenuOpen(false)
-    setActiveSecIdx(0)
     window.scrollTo({ top: 0, behavior: 'smooth' })
     if (lesson) {
       setLastVisitedLesson(lesson.lesson_id)
       document.title = `${lesson.title} · Data Analytics Universe`
     }
-  }, [lessonId])
+  }, [lesson, setLastVisitedLesson])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

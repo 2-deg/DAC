@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "joins": true,
+    "fanout": true,
+    "groupLineage": true,
+    "havingAndLimit": true,
+    "axe": "not run"
+  }
+]

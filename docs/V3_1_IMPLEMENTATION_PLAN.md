@@ -42,7 +42,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M03-C16-L16 | Pivot Tables, Power Query, Auditing & Executive Dashboards | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c16/)) |
 | M04-C17-L17 | Relational Modeling, Primary/Foreign Keys & Normalization | Implemented / Tested / Rendered ([reference](V3_1_C17_REFERENCE.md)) |
 | M04-C18-L18 | SELECT, Filtering, NULL & Three-Valued Logic | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c18/)) |
-| M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Pending / Pending / Pending |
+| M04-C19-L19 | Aggregation, GROUP BY, HAVING & Multi-Table Joins | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c19/)) |
 | M04-C20-L20 | Subqueries, CTEs & Recursive CTEs | Pending / Pending / Pending |
 | M04-C21-L21 | Window Functions: Ranking, Running Totals & Moving Averages | Pending / Pending / Pending |
 | M04-C22-L22 | Analytical SQL Patterns: Cohorts, Funnels, Retention & Query Plans | Pending / Pending / Pending |
@@ -205,6 +205,12 @@ Use immutable SQLite query snapshots for the coupon workplace question. Show row
 
 C18: SQLite fixture verifies five real predicates, TRUE/FALSE/UNKNOWN and WHERE survivor counts 1/4/5/5/1, plus COUNT 8 vs 4. Nine browser cells, three mobile axe scans clean, original NULL lab retained and mobile visual inspected.
 
-### Next task — C19: SQL joins and cardinality
+### Completed — C19: SQL joins and cardinality
 
 Inspect the authored join cases and build an SQLite-backed trace showing which input keys match, when rows are duplicated or retained with NULLs, and why counting at the wrong grain inflates totals. Keep C17 and C18 unchanged unless regression fixes are necessary.
+
+C19: reproducible SQLite join and group snapshots, illustrated two-child fanout, ON/WHERE, anti-join, composite and NULL conditions, self-join, conditional counts and group lineage. Nine browser cells and three clean mobile axe scans; mobile audit inspected.
+
+### Next task — C20: subqueries and recursive CTEs
+
+Use the shipped category adjacency list to step through verified recursive frontiers, compare equivalent subquery and CTE stages, and distinguish logical stages from query plans.

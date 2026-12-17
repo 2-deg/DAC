@@ -1,0 +1,1597 @@
+{
+  "customers": [
+    [
+      1,
+      "Aarav Kulkarni",
+      "Mumbai"
+    ],
+    [
+      2,
+      "Priya Menon",
+      "Bengaluru"
+    ],
+    [
+      3,
+      "Rohan Verma",
+      "Delhi-NCR"
+    ],
+    [
+      4,
+      "Sneha Joshi",
+      "Pune"
+    ],
+    [
+      5,
+      "Kabir Das",
+      "Hyderabad"
+    ]
+  ],
+  "orders": [
+    [
+      1001,
+      1,
+      "Delivered",
+      "WELCOME10"
+    ],
+    [
+      1002,
+      1,
+      "Delivered",
+      null
+    ],
+    [
+      1003,
+      1,
+      "Delivered",
+      "SAVE5"
+    ],
+    [
+      1004,
+      2,
+      "Delivered",
+      null
+    ],
+    [
+      1005,
+      2,
+      "Cancelled",
+      "WELCOME10"
+    ],
+    [
+      1006,
+      3,
+      "Delivered",
+      null
+    ],
+    [
+      1007,
+      3,
+      "Delivered",
+      null
+    ],
+    [
+      1008,
+      4,
+      "Delivered",
+      "WELCOME10"
+    ]
+  ],
+  "joins": [
+    {
+      "title": "Inner",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1005,
+          "Cancelled"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ]
+      ]
+    },
+    {
+      "title": "Left",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1005,
+          "Cancelled"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "Right",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c RIGHT JOIN orders o ON c.customer_id = o.customer_id ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1005,
+          "Cancelled"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ]
+      ]
+    },
+    {
+      "title": "Full outer",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c FULL OUTER JOIN orders o ON c.customer_id = o.customer_id ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1005,
+          "Cancelled"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "Cross",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c CROSS JOIN orders o ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1004,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1005,
+          "Cancelled"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1006,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1007,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1008,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1001,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1002,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1005,
+          "Cancelled"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1006,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1007,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1008,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1001,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1002,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1003,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1004,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1005,
+          "Cancelled"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1008,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1001,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1002,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1003,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1004,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1005,
+          "Cancelled"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1006,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1001,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1002,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1003,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1004,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1005,
+          "Cancelled"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1006,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1007,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          1008,
+          "Delivered"
+        ]
+      ]
+    },
+    {
+      "title": "Left + WHERE",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Delivered' ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ]
+      ]
+    },
+    {
+      "title": "Left + ON",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id AND o.status = 'Delivered' ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1002,
+          "Delivered"
+        ],
+        [
+          1,
+          "Aarav Kulkarni",
+          1003,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1007,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "Anti-join",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_id IS NULL ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "Composite key pair",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id AND substr(c.signup_date,1,7)=substr(o.order_date,1,7) ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          1001,
+          "Delivered"
+        ],
+        [
+          2,
+          "Priya Menon",
+          1004,
+          "Delivered"
+        ],
+        [
+          3,
+          "Rohan Verma",
+          1006,
+          "Delivered"
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          1008,
+          "Delivered"
+        ],
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "NULL key equality",
+      "sql": "SELECT c.customer_id, c.full_name, o.order_id, o.status FROM customers c LEFT JOIN orders o ON c.referral_code = o.coupon_code ORDER BY c.customer_id, o.order_id",
+      "rows": [
+        [
+          1,
+          "Aarav Kulkarni",
+          null,
+          null
+        ],
+        [
+          2,
+          "Priya Menon",
+          null,
+          null
+        ],
+        [
+          3,
+          "Rohan Verma",
+          null,
+          null
+        ],
+        [
+          4,
+          "Sneha Joshi",
+          null,
+          null
+        ],
+        [
+          5,
+          "Kabir Das",
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "aggregation": [
+    {
+      "filtered": false,
+      "multi": false,
+      "having": false,
+      "grouped": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "final": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ]
+      ],
+      "sql": "SELECT c.city, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id GROUP BY c.city ORDER BY c.city LIMIT 2"
+    },
+    {
+      "filtered": false,
+      "multi": false,
+      "having": true,
+      "grouped": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "final": [
+        [
+          "Bengaluru",
+          2,
+          1,
+          1,
+          1,
+          1004,
+          1005
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ]
+      ],
+      "sql": "SELECT c.city, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id GROUP BY c.city HAVING COUNT(*) >= 2 ORDER BY c.city LIMIT 2"
+    },
+    {
+      "filtered": false,
+      "multi": true,
+      "having": false,
+      "grouped": [
+        [
+          "Bengaluru",
+          "Cancelled",
+          1,
+          1,
+          1,
+          0,
+          1005,
+          1005
+        ],
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Bengaluru",
+          "Cancelled",
+          1,
+          1,
+          1,
+          0,
+          1005,
+          1005
+        ],
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "final": [
+        [
+          "Bengaluru",
+          "Cancelled",
+          1,
+          1,
+          1,
+          0,
+          1005,
+          1005
+        ],
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ]
+      ],
+      "sql": "SELECT c.city, o.status, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id GROUP BY c.city, o.status ORDER BY c.city, o.status LIMIT 2"
+    },
+    {
+      "filtered": false,
+      "multi": true,
+      "having": true,
+      "grouped": [
+        [
+          "Bengaluru",
+          "Cancelled",
+          1,
+          1,
+          1,
+          0,
+          1005,
+          1005
+        ],
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "final": [
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "sql": "SELECT c.city, o.status, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id GROUP BY c.city, o.status HAVING COUNT(*) >= 2 ORDER BY c.city, o.status LIMIT 2"
+    },
+    {
+      "filtered": true,
+      "multi": false,
+      "having": false,
+      "grouped": [
+        [
+          "Bengaluru",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Bengaluru",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "final": [
+        [
+          "Bengaluru",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ]
+      ],
+      "sql": "SELECT c.city, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id WHERE o.status='Delivered' GROUP BY c.city ORDER BY c.city LIMIT 2"
+    },
+    {
+      "filtered": true,
+      "multi": false,
+      "having": true,
+      "grouped": [
+        [
+          "Bengaluru",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "final": [
+        [
+          "Delhi-NCR",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "sql": "SELECT c.city, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id WHERE o.status='Delivered' GROUP BY c.city HAVING COUNT(*) >= 2 ORDER BY c.city LIMIT 2"
+    },
+    {
+      "filtered": true,
+      "multi": true,
+      "having": false,
+      "grouped": [
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "final": [
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ]
+      ],
+      "sql": "SELECT c.city, o.status, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id WHERE o.status='Delivered' GROUP BY c.city, o.status ORDER BY c.city, o.status LIMIT 2"
+    },
+    {
+      "filtered": true,
+      "multi": true,
+      "having": true,
+      "grouped": [
+        [
+          "Bengaluru",
+          "Delivered",
+          1,
+          0,
+          0,
+          1,
+          1004,
+          1004
+        ],
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ],
+        [
+          "Pune",
+          "Delivered",
+          1,
+          1,
+          1,
+          1,
+          1008,
+          1008
+        ]
+      ],
+      "retained": [
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "final": [
+        [
+          "Delhi-NCR",
+          "Delivered",
+          2,
+          0,
+          0,
+          2,
+          1006,
+          1007
+        ],
+        [
+          "Mumbai",
+          "Delivered",
+          3,
+          2,
+          2,
+          3,
+          1001,
+          1003
+        ]
+      ],
+      "sql": "SELECT c.city, o.status, COUNT(*), COUNT(o.coupon_code), COUNT(DISTINCT o.coupon_code), COUNT(*) FILTER (WHERE o.status='Delivered'), MIN(o.order_id), MAX(o.order_id) FROM orders o JOIN customers c ON o.customer_id=c.customer_id WHERE o.status='Delivered' GROUP BY c.city, o.status HAVING COUNT(*) >= 2 ORDER BY c.city, o.status LIMIT 2"
+    }
+  ],
+  "items": [
+    [
+      1,
+      2,
+      540
+    ],
+    [
+      2,
+      1,
+      405
+    ]
+  ],
+  "selfRows": [
+    [
+      "All Products",
+      null
+    ],
+    [
+      "Grocery",
+      "All Products"
+    ],
+    [
+      "Beverages",
+      "All Products"
+    ],
+    [
+      "Oils & Staples",
+      "Grocery"
+    ],
+    [
+      "Coffee & Tea",
+      "Beverages"
+    ]
+  ],
+  "minSqlite": "3.39"
+}

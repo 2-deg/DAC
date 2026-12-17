@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react'
 import datasetPreviews from '../data/dataset_previews.json'
 import cleaningLog from '../data/cleaning_decision_log.json'
 
+const rowIndex = Symbol('sample row index')
+
 type RawRow = Record<string, string>
 const previews = datasetPreviews as Record<string, { filename: string; columns: string[]; total_rows: number; sample_rows: RawRow[] }>
 
@@ -15,7 +17,7 @@ export const CleaningEdaStudio: React.FC = () => {
   const [dropMissingRatings, setDropMissingRatings] = useState(false)
 
   const processed = useMemo(() => {
-    let rows = raw.map((r) => ({ ...r }))
+    let rows: (RawRow & { [rowIndex]: number })[] = raw.map((r, i) => ({ ...r, [rowIndex]: i }))
     if (dedup) {
       const seen = new Set<string>()
       rows = rows.filter((r) => {
@@ -33,7 +35,7 @@ export const CleaningEdaStudio: React.FC = () => {
     }
     if (flagOutliers) {
       rows = rows.filter((r) => {
-        const v = parseFloat(r.order_value_inr || r.amount || '0')
+        const v = parseFloat(r.order_value_inr || r.order_value || r.amount || '0')
         return isNaN(v) || v < 10000
       })
     }
@@ -42,11 +44,11 @@ export const CleaningEdaStudio: React.FC = () => {
     }
 
     const vals = rows
-      .map((r) => parseFloat(r.order_value_inr || r.amount || 'NaN'))
+      .map((r) => parseFloat(r.order_value_inr || r.order_value || r.amount || 'NaN'))
       .filter((n) => !isNaN(n) && n > 0)
       .sort((a, b) => a - b)
     const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0
-    const median = vals.length ? vals[Math.floor(vals.length / 2)] : 0
+    const median = vals.length ? (vals[Math.floor((vals.length - 1) / 2)] + vals[Math.floor(vals.length / 2)]) / 2 : 0
     const missingRatings = rows.filter((r) => !r.rating || r.rating.trim() === '' || r.rating.toLowerCase() === 'nan').length
 
     return { rows, mean, median, missingRatings }
@@ -56,74 +58,10 @@ export const CleaningEdaStudio: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Live Schema Contract & Bias Alert Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-xs">
-        <div className="flex flex-wrap items-center gap-3 font-mono-code">
-          <span className="text-[var(--text-primary)] font-semibold">
-            Retained: {processed.rows.length}/{raw.length} rows ({raw.length ? Math.round((processed.rows.length / raw.length) * 100) : 0}%)
-          </span>
-          <span className="text-[var(--text-muted)]">·</span>
-          <span className="text-[var(--accent)]">Mean ₹{Math.round(processed.mean).toLocaleString('en-IN')}</span>
-          <span className="text-[var(--emerald)]">Median ₹{Math.round(processed.median).toLocaleString('en-IN')}</span>
-        </div>
-        {dropMissingRatings ? (
-          <span className="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-400 font-mono-code text-[11px] font-semibold">
-            ⚠ MNAR Survivorship Bias Active
-          </span>
-        ) : (
-          <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-[var(--emerald)] font-mono-code text-[11px]">
-            Missing Ratings Preserved ({processed.missingRatings})
-          </span>
-        )}
-      </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {[
-          { label: '1. Remove Duplicates', checked: dedup, set: setDedup, note: 'Drops duplicate order_id rows' },
-          { label: '2. Normalize Cities', checked: normalizeCity, set: setNormalizeCity, note: 'Harmonizes case & aliases' },
-          { label: '3. Filter B2B Outliers (>₹10k)', checked: flagOutliers, set: setFlagOutliers, note: 'Separates bulk B2B whales' },
-          { label: '4. Drop Missing Ratings (MNAR!)', checked: dropMissingRatings, set: setDropMissingRatings, note: 'Warning: introduces survivorship bias!' },
-        ].map((rule) => (
-          <button
-            key={rule.label}
-            onClick={() => rule.set(!rule.checked)}
-            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-              rule.checked
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]'
-            }`}
-          >
-            <div className="text-xs font-semibold text-[var(--text-primary)]">{rule.label}</div>
-            <div className="text-[11px] text-[var(--text-muted)] mt-1">{rule.note}</div>
-          </button>
-        ))}
-      </div>
-
-      {/* Live Metrics */}
-      <div className="grid sm:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Active Sample Rows</div>
-          <div className="font-mono-code text-2xl font-bold text-[var(--text-primary)] mt-1">
-            {processed.rows.length} <span className="text-xs font-normal text-[var(--text-muted)]">/ {raw.length}</span>
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Mean Order Value</div>
-          <div className="font-mono-code text-2xl font-bold text-[var(--accent)] mt-1">
-            ₹{processed.mean.toFixed(0)}
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Median Order Value</div>
-          <div className="font-mono-code text-2xl font-bold text-[var(--emerald)] mt-1">
-            ₹{processed.median.toFixed(0)}
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <div className="text-xs text-[var(--text-muted)]">Missing Ratings</div>
-          <div className="font-mono-code text-2xl font-bold text-amber-500 mt-1">{processed.missingRatings}</div>
-        </div>
-      </div>
+      <div className="quality-bench"><div><small>INSPECTION / DATASET PREVIEW</small><h2>Keep a record of what disappears.</h2><fieldset><legend>Cleaning rules</legend>{[
+        ['Remove duplicate IDs',dedup,setDedup],['Normalize city aliases',normalizeCity,setNormalizeCity],['Exclude values of ₹10,000 or more',flagOutliers,setFlagOutliers],['Exclude missing ratings',dropMissingRatings,setDropMissingRatings],
+      ].map(([label, checked, set])=><label key={String(label)}><input type="checkbox" checked={Boolean(checked)} onChange={e=>(set as (value:boolean)=>void)(e.target.checked)}/>{String(label)}</label>)}</fieldset></div>
+      <figure><figcaption>Sample retention <strong>{processed.rows.length} / {raw.length}</strong></figcaption><div className="quality-marks" aria-hidden="true">{raw.map((_,i)=><i key={i} data-retained={processed.rows.some(r=>r[rowIndex]===i)}/>)}</div><p>Filled = retained. Outlined = removed. Each mark is one preview row, not one row from the entire dataset.</p><p aria-live="polite">Mean ₹{processed.mean.toFixed(0)} · Median ₹{processed.median.toFixed(0)} · Missing ratings {processed.missingRatings}</p></figure></div>
 
       {dropMissingRatings && (
         <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300">

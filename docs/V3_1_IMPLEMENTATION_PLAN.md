@@ -27,7 +27,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M01-C01-L01 | Data Types, Measurement Scales & Representation | Implemented / Tested / Rendered ([evidence](V3_1_C01_MIGRATION.md)) |
 | M01-C02-L02 | Data Lifecycle, Sampling Frames & Quality Dimensions | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c02/)) |
 | M01-C03-L03 | Ratios, Percentages, Weighted Averages & Denominator Traps | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c03/)) |
-| M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Pending / Pending / Pending |
+| M01-C04-L04 | Algebra, Functions, Growth Rates & Logarithms for Analysts | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c04/)) |
 | M01-C05-L05 | Vectors, Matrices, Calculus & Optimization Intuition | Pending / Pending / Pending |
 | M02-C06-L06 | Descriptive Statistics, Shape & Probability Distributions | Pending / Pending / Pending |
 | M02-C07-L07 | Conditional Probability, Bayes' Theorem & Base-Rate Fallacies | Pending / Pending / Pending |
@@ -121,6 +121,12 @@ Compare one vote per order and per city with visible counts, then isolate change
 
 C03 verified at 320/390/1440 × three themes. The keyboard-driven bars distinguish the 81% city benchmark from the 90% order rate; the other scenes verify change units, 20% margin, and 24 km/h. Mobile capture inspected; expanded axe scans found zero violations. Repaired damaged TeX commands encountered during the audit and regenerated C03 prose only.
 
-### Next task — C04: growth and logarithms
+### Completed — C04: growth and logarithms
 
 Build a growth chart with linear versus compound paths, a log-scale view and the GMV/CAGR worked case. Then visualize break-even and elasticity; repair C04’s malformed approximation commands and explicitly distinguish exact ratios from small-change approximations.
+
+C04 verified at three widths and in three themes: ₹219.7 Cr at 30% compound growth, linear/log toggle, 5,000 order break-even and the exact elasticity ratio. Mobile plot inspected; no axe violations or KaTeX errors in the targeted checks. Canonical formula escape defects were repaired.
+
+### Next task — C05: optimization and vectors
+
+Enhance the existing fee slider into a profit and marginal-slope plot, add constraints and a vendor dot product. Preserve the 11 original sections and run the M01 reader regression after completion.

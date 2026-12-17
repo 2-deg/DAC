@@ -15,7 +15,7 @@ const LazyMermaidDiagram = React.lazy(() =>
  * on Markdown table lines so remark-gfm never splits a table cell on
  * math expressions like $P(A|B)$ or $|x|$.
  */
-export function normalizeMarkdownForAst(raw: string): string {
+function normalizeMarkdownForAst(raw: string): string {
   return raw
     .split('\n')
     .map((line) => {

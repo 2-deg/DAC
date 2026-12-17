@@ -32,9 +32,30 @@ export const CurriculumPage: React.FC = () => {
 
   const completedCount = state.completedLessons.length
   const pct = Math.round((completedCount / curriculum.lessons.length) * 100)
+  const resumeLesson = state.lastVisitedLesson
+    ? curriculum.lessons.find((l) => l.lesson_id === state.lastVisitedLesson)
+    : null
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      {resumeLesson && (
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-[var(--accent)]/30 bg-[var(--accent)]/8">
+          <div className="min-w-0">
+            <div className="text-[11px] font-mono-code uppercase tracking-wider text-[var(--accent)] font-semibold">
+              Continue Where You Left Off
+            </div>
+            <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+              {resumeLesson.title}
+            </div>
+          </div>
+          <Link
+            to={`/lesson/${resumeLesson.lesson_id}`}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent)] text-white hover:opacity-90 shrink-0"
+          >
+            Resume Lesson →
+          </Link>
+        </div>
+      )}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">

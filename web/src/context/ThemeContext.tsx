@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 
-type Theme = 'light' | 'dark'
+type Theme = 'light' | 'sepia' | 'dark'
 
 interface ThemeContextType {
   theme: Theme
@@ -9,13 +9,14 @@ interface ThemeContextType {
 }
 
 const EFFECT_NAMES = ['Radial Iris', 'Editorial Crossfade', 'Top Curtain', 'Horizon Sweep', 'Soft Dissolve']
+const THEME_CYCLE: Theme[] = ['light', 'sepia', 'dark']
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem('dau_theme')
-    if (saved === 'light' || saved === 'dark') return saved
+    if (saved === 'light' || saved === 'sepia' || saved === 'dark') return saved
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
   const [fxIndex, setFxIndex] = useState(0)
@@ -23,8 +24,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     const root = document.documentElement
+    root.classList.remove('dark', 'sepia')
     if (theme === 'dark') root.classList.add('dark')
-    else root.classList.remove('dark')
+    if (theme === 'sepia') root.classList.add('sepia')
     localStorage.setItem('dau_theme', theme)
   }, [theme])
 
@@ -32,7 +34,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const nextFx = fxIndex % EFFECT_NAMES.length
     setActiveFx(nextFx)
     setFxIndex((i) => i + 1)
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+    setTheme((prev) => THEME_CYCLE[(THEME_CYCLE.indexOf(prev) + 1) % THEME_CYCLE.length])
     window.setTimeout(() => setActiveFx(null), 600)
   }
 
@@ -50,7 +52,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           aria-hidden="true"
           className={`theme-transition-overlay theme-fx-${activeFx}`}
           style={{
-            background: theme === 'dark' ? '#0284c7' : '#f59e0b',
+            background: theme === 'dark' ? '#0284c7' : theme === 'sepia' ? '#d97706' : '#6366f1',
           }}
         />
       )}

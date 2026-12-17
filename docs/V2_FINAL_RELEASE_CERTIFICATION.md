@@ -24,3 +24,7 @@ Both candidates were built from independent clean Git archive exports with `npm 
 ## Next action
 
 Collect the end of the RC2 run, inspect every failure (including screenshots), and rerun on a new immutable candidate if source changes are needed. Finish route-specific keyboard and responsive visual checks, uncontended performance measurement, and outstanding functional scenarios. Do not push or open a final review PR until the remaining release gates are met.
+
+### Additional RC2 regression results
+
+A separate Chromium run reached all 60 canonical lessons at 390 px, operated one control per exhibit, checked that exhibit markup changed, and checked document width. A separate 390/1440 px smoke run passed for all six studios and for assessments, portfolio, dashboard, stories and reference. It exercised sample-size/Bayes switching, workbook summary selection, SQLite preview, group-by/dialect changes, missing-rating filtering, BI baseline/DAX switching, practice answers, dossier shipment state, curriculum links, story perspective and reference search. These are scenario checks, not exhaustive coverage of every control. The RC2 deep-link response at `/lesson/M12-C60-L60` matched the immutable `index.html` hash; SQLite WASM and the raw-orders CSV returned the expected MIME types.

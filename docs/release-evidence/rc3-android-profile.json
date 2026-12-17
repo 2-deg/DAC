@@ -1,0 +1,190 @@
+[
+  {
+    "port": 4182,
+    "lcp": 3452,
+    "cls": 0.13342503438789546,
+    "blocking": 483,
+    "shifts": [
+      {
+        "tag": "FOOTER",
+        "classes": "field-footer",
+        "score": 0.13342503438789546
+      }
+    ],
+    "jsBytes": 624396,
+    "tapWallMs": 342,
+    "top": [
+      {
+        "name": "(idle)",
+        "ms": 3859
+      },
+      {
+        "name": "(program)",
+        "ms": 580
+      },
+      {
+        "name": "/assets/index-DnfV8Dz-.js",
+        "ms": 272
+      },
+      {
+        "name": "/assets/RichMarkdown-BztIQ7B4.js",
+        "ms": 251
+      },
+      {
+        "name": "/assets/MermaidDiagram-Cb7vXkyh.js",
+        "ms": 237
+      },
+      {
+        "name": "(garbage collector)",
+        "ms": 73
+      },
+      {
+        "name": "/assets/chunk-VN5WK6U6-CAIOSWe-.js",
+        "ms": 42
+      },
+      {
+        "name": "appendChild",
+        "ms": 35
+      },
+      {
+        "name": "/assets/LessonStudioPage-2nUTx9n-.js",
+        "ms": 30
+      },
+      {
+        "name": "query",
+        "ms": 15
+      },
+      {
+        "name": "",
+        "ms": 8
+      },
+      {
+        "name": "set SharedWorker",
+        "ms": 7
+      },
+      {
+        "name": "InjectedScript",
+        "ms": 5
+      },
+      {
+        "name": "createElement",
+        "ms": 4
+      },
+      {
+        "name": "querySelectorAll",
+        "ms": 4
+      },
+      {
+        "name": "evaluate",
+        "ms": 3
+      },
+      {
+        "name": "innerSerialize",
+        "ms": 3
+      },
+      {
+        "name": "createElementNS",
+        "ms": 3
+      },
+      {
+        "name": "previewNode",
+        "ms": 2
+      },
+      {
+        "name": "insertBefore",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "port": 4183,
+    "lcp": 2932,
+    "cls": 0,
+    "blocking": 190,
+    "shifts": [],
+    "jsBytes": 280922,
+    "tapWallMs": 184,
+    "top": [
+      {
+        "name": "(idle)",
+        "ms": 3910
+      },
+      {
+        "name": "(program)",
+        "ms": 427
+      },
+      {
+        "name": "/assets/index-DxSntk31.js",
+        "ms": 213
+      },
+      {
+        "name": "/assets/RichMarkdown-Z42O0ykq.js",
+        "ms": 195
+      },
+      {
+        "name": "(garbage collector)",
+        "ms": 31
+      },
+      {
+        "name": "appendChild",
+        "ms": 17
+      },
+      {
+        "name": "query",
+        "ms": 12
+      },
+      {
+        "name": "",
+        "ms": 10
+      },
+      {
+        "name": "/assets/LessonStudioPage-DQ9sytDw.js",
+        "ms": 7
+      },
+      {
+        "name": "InjectedScript",
+        "ms": 4
+      },
+      {
+        "name": "createTextNode",
+        "ms": 4
+      },
+      {
+        "name": "createElement",
+        "ms": 4
+      },
+      {
+        "name": "set SharedWorker",
+        "ms": 3
+      },
+      {
+        "name": "evaluate",
+        "ms": 3
+      },
+      {
+        "name": "createElementNS",
+        "ms": 2
+      },
+      {
+        "name": "serialize",
+        "ms": 2
+      },
+      {
+        "name": "addEventListener",
+        "ms": 2
+      },
+      {
+        "name": "/assets/bookmark-BNcWgqAl.js",
+        "ms": 2
+      },
+      {
+        "name": "computeBox",
+        "ms": 2
+      },
+      {
+        "name": "innerSerialize",
+        "ms": 2
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-# V2 release certification — open
+# V2 release certification — RC3 locally verified, hosted sign-off open
 
 ## Immutable candidates
 
@@ -28,3 +28,15 @@ RC2 passed the automated matrix and sampled checks. The next refinement target i
 ### Additional RC2 regression results
 
 A separate Chromium run reached all 60 canonical lessons at 390 px, operated one control per exhibit, checked that exhibit markup changed, and checked document width. A separate 390/1440 px smoke run passed for all six studios and for assessments, portfolio, dashboard, stories and reference. It exercised sample-size/Bayes switching, workbook summary selection, SQLite preview, group-by/dialect changes, missing-rating filtering, BI baseline/DAX switching, practice answers, dossier shipment state, curriculum links, story perspective and reference search. These are scenario checks, not exhaustive coverage of every control. The RC2 deep-link response at `/lesson/M12-C60-L60` matched the immutable `index.html` hash; SQLite WASM and the raw-orders CSV returned the expected MIME types.
+
+## RC3 immutable source candidate
+
+- Source `34fdbd232b2611f6a1680523d1207554676c698a`; clean Git archive, clean npm install, production build and `npm run verify` (all 60 checks plus regression fixtures) passed.
+- Build UTC `2026-12-17T21:13:03Z`; sorted `dist` checksum `8d3c26b70fa2ac1961df832065326250ef73b22369ccb2da365c177b8d8c4f55`; lockfile SHA-256 `79148a4bdef6d6090aedfcd800c9a1d74146eb372553d96f50451076fbe1760a`. Node 22.22.3, Playwright 1.56.1, Chromium 141.0.7390.0; immutable Vite preview on port 4183.
+- First full route matrix, run alongside focused browser suites: [2,131 passed, 2 failed, 0 skipped](release-evidence/rc3-matrix-run1.json). Sepia C24 at 412 px and C21 at 1024 px timed out waiting for readiness, each still showing the route fallback; the [failure captures](release-evidence/rc3-matrix-run1-failures/) are retained. Repeat the same full matrix without competing browser checks, without changing timeouts, verifier, source, or served output.
+- The per-lesson interaction suite exercised all 60 exhibits at 390 and 1440 px. Studio and application checks at both widths covered all six studios, assessments, portfolio, progress dashboard, stories, reference and workplace ticket persistence. The initial cleaning probe asserted before dataset marks had rendered; a separate readiness-aware probe passed both widths. Five focused browser scenarios passed and 15 axe scans reported no violations. See [accessibility notes](V2_ACCESSIBILITY_REPORT.md) for manual limitations.
+- [42 desktop/mobile captures](release-evidence/rc3-screens/) from RC3, including landing, atlas, search, workplace, lessons and studio/application examples. Direct rendered Fanout comparison remains unavailable.
+- [Performance before/after](V2_PERFORMANCE_REPORT.md): zero observed CLS on all three comparable routes and lower initial C53 blocking and JS bytes. Results are lab simulation, not physical Android evidence.
+- **Uncontended repeat: 2,133 passed, 0 failed, 0 skipped** ([complete visit ledger](v2-rc3-matrix.json)). The full cross-product used 79 routes, three themes and widths 320/360/375/390/412/768/1024/1440/1920. Neither first-run timeout repeated. The matrix is not exhaustive manual interaction, visual or accessibility coverage.
+- **Review:** [PR #10](https://github.com/2-deg/DAC/pull/10), open and unmerged. The local certified source is the PR head. Netlify published its preview for this SHA, but the private preview prevents app verification; see the [deployment report](V2_DEPLOYMENT_VERIFICATION.md). Local certification is not hosted sign-off.
+- The exact-SHA GitHub push build passed. PR build and visual/prototype checks also passed; the hosted browser gate remains open. Evidence is saved separately from the source candidate to keep the PR head and preview pinned to the certified SHA.

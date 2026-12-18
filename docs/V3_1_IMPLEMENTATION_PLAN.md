@@ -50,7 +50,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M05-C24-L24 | NumPy Arrays, Vectorization & Broadcasting | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c24/)) |
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c25/)) |
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c26/)) |
-| M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Pending / Pending / Pending |
+| M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c27/)) |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending / Pending / Pending |
 | M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending / Pending / Pending |
 | M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending / Pending / Pending |
@@ -253,6 +253,12 @@ Build merge validation and group lineage on the shared workbook catalog/orders, 
 
 C26: pandas-verified workbook joins (merge validation and missing-key behavior), group lineage, pivot/melt, rolling/shift and daily resample. Nine width/theme cells and three clean mobile axe scans; inspected mobile merge audit.
 
-### Next task — C27: Polars, DuckDB and performance
+### Completed — C27: Polars, DuckDB and performance
 
 Read the authored engine-comparison lesson. Build a validated pipeline that compares eager and lazy query behavior without inventing timings, plus projection/filter pushdown where observable. Preserve all authored scripts and studio handoffs.
+
+C27 verified offline with Python 3.11.2, Polars 1.35.2, pandas 2.3.3, NumPy 2.3.5, SciPy 1.16.3 and Statsmodels 0.14.5. Actual pushdown plans, streaming/eager/lazy reconciliation and SciPy/OLS states checked. Nine browser cells and three clean mobile axe scans. M05 regression: 30 reader checks, completion persistence, byte-identical CSV, Python Studio pandas/Polars guided views, all C23–C27 fixtures, production build and content verification.
+
+### Next task — C28: profiling and missingness
+
+Measure missing ratings and the delivery-time split directly from the raw CSV. Separate observable association from a missingness mechanism; contrast mean imputation and observed-only variation without rewriting authored theory.

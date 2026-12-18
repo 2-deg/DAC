@@ -1,0 +1,558 @@
+[
+  {
+    "name": "As shipped",
+    "count": 512,
+    "missing": 87,
+    "uniqueOrders": 500,
+    "mean": 4.534117647058824,
+    "variance": 0.4852719200887902,
+    "filledVariance": 0.4026522389777829,
+    "bins": [
+      6,
+      4,
+      2,
+      158,
+      255
+    ],
+    "bands": [
+      {
+        "limit": 24,
+        "counts": [
+          {
+            "rows": 267,
+            "missing": 40,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10070",
+                "Mumbai",
+                18.4,
+                null
+              ],
+              [
+                "BP-10081",
+                "Bengaluru",
+                12.7,
+                null
+              ],
+              [
+                "BP-10082",
+                "Mumbai",
+                15.7,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 245,
+            "missing": 47,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 28,
+        "counts": [
+          {
+            "rows": 395,
+            "missing": 54,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ],
+              [
+                "BP-10053",
+                "Mumbai",
+                24.3,
+                null
+              ],
+              [
+                "BP-10070",
+                "Mumbai",
+                18.4,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 117,
+            "missing": 33,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 32,
+        "counts": [
+          {
+            "rows": 479,
+            "missing": 66,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ],
+              [
+                "BP-10049",
+                "Bengaluru",
+                30.8,
+                null
+              ],
+              [
+                "BP-10053",
+                "Mumbai",
+                24.3,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 33,
+            "missing": 21,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 36,
+        "counts": [
+          {
+            "rows": 508,
+            "missing": 83,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 4,
+            "missing": 4,
+            "examples": [
+              [
+                "BP-10050",
+                " bengaluru ",
+                38.2,
+                null
+              ],
+              [
+                "BP-10285",
+                "Hyderabad",
+                38.7,
+                null
+              ],
+              [
+                "BP-10304",
+                "Mumbai",
+                39.6,
+                null
+              ],
+              [
+                "BP-10326",
+                "Bengaluru",
+                36.4,
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Exact duplicates removed",
+    "count": 501,
+    "missing": 85,
+    "uniqueOrders": 500,
+    "mean": 4.528846153846154,
+    "variance": 0.4907321594068582,
+    "filledVariance": 0.4073076923076923,
+    "bins": [
+      6,
+      4,
+      2,
+      156,
+      248
+    ],
+    "bands": [
+      {
+        "limit": 24,
+        "counts": [
+          {
+            "rows": 262,
+            "missing": 40,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10070",
+                "Mumbai",
+                18.4,
+                null
+              ],
+              [
+                "BP-10081",
+                "Bengaluru",
+                12.7,
+                null
+              ],
+              [
+                "BP-10082",
+                "Mumbai",
+                15.7,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 239,
+            "missing": 45,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ],
+              [
+                "BP-10041",
+                "Bengaluru",
+                32.9,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 28,
+        "counts": [
+          {
+            "rows": 387,
+            "missing": 54,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ],
+              [
+                "BP-10053",
+                "Mumbai",
+                24.3,
+                null
+              ],
+              [
+                "BP-10070",
+                "Mumbai",
+                18.4,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 114,
+            "missing": 31,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10041",
+                "Bengaluru",
+                32.9,
+                null
+              ],
+              [
+                "BP-10049",
+                "Bengaluru",
+                30.8,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 32,
+        "counts": [
+          {
+            "rows": 470,
+            "missing": 66,
+            "examples": [
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ],
+              [
+                "BP-10049",
+                "Bengaluru",
+                30.8,
+                null
+              ],
+              [
+                "BP-10053",
+                "Mumbai",
+                24.3,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 31,
+            "missing": 19,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10041",
+                "Bengaluru",
+                32.9,
+                null
+              ],
+              [
+                "BP-10050",
+                " bengaluru ",
+                38.2,
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "limit": 36,
+        "counts": [
+          {
+            "rows": 497,
+            "missing": 81,
+            "examples": [
+              [
+                "BP-10001",
+                "Delhi-NCR",
+                32.4,
+                null
+              ],
+              [
+                "BP-10009",
+                "Delhi-NCR",
+                33.7,
+                null
+              ],
+              [
+                "BP-10014",
+                "Mumbai",
+                20.1,
+                null
+              ],
+              [
+                "BP-10028",
+                "Mumbai",
+                27.7,
+                null
+              ]
+            ]
+          },
+          {
+            "rows": 4,
+            "missing": 4,
+            "examples": [
+              [
+                "BP-10050",
+                " bengaluru ",
+                38.2,
+                null
+              ],
+              [
+                "BP-10285",
+                "Hyderabad",
+                38.7,
+                null
+              ],
+              [
+                "BP-10304",
+                "Mumbai",
+                39.6,
+                null
+              ],
+              [
+                "BP-10326",
+                "Bengaluru",
+                36.4,
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

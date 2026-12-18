@@ -51,7 +51,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M05-C25-L25 | Pandas Core: Indexing, Selection, Filtering & Method Chaining | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c25/)) |
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c26/)) |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c27/)) |
-| M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Pending / Pending / Pending |
+| M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c28/)) |
 | M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending / Pending / Pending |
 | M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending / Pending / Pending |
 | M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Pending / Pending / Pending |
@@ -259,6 +259,12 @@ Read the authored engine-comparison lesson. Build a validated pipeline that comp
 
 C27 verified offline with Python 3.11.2, Polars 1.35.2, pandas 2.3.3, NumPy 2.3.5, SciPy 1.16.3 and Statsmodels 0.14.5. Actual pushdown plans, streaming/eager/lazy reconciliation and SciPy/OLS states checked. Nine browser cells and three clean mobile axe scans. M05 regression: 30 reader checks, completion persistence, byte-identical CSV, Python Studio pandas/Polars guided views, all C23–C27 fixtures, production build and content verification.
 
-### Next task — C28: profiling and missingness
+### Completed — C28: profiling and missingness
 
 Measure missing ratings and the delivery-time split directly from the raw CSV. Separate observable association from a missingness mechanism; contrast mean imputation and observed-only variation without rewriting authored theory.
+
+C28: verified 512 as-shipped rows, 87 missing ratings (85 after exact deduplication), and 21/33 versus 66/479 missing at the 32-minute split. Compared observed-only and mean-filled variance while distinguishing association from missingness mechanism. Nine browser cells, three clean mobile axe scans and mobile rendering inspected.
+
+### Next task — C29: duplicates, entity resolution and fuzzy matching
+
+Inspect the authored keys and duplicate cases, use shipped raw rows where applicable, and build an auditable exact duplicate versus conflicting business-key decision trace. Label any additional simulated fuzzy cases.

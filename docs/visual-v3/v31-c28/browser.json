@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "rawAndDedup": true,
+    "threshold": true,
+    "imputation": true,
+    "mechanisms": true,
+    "axe": "not run"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "finance": true,
+    "leakage": true,
+    "join": true,
+    "axe": "not run"
+  }
+]

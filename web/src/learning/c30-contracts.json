@@ -1,0 +1,139 @@
+{
+  "versions": "CPython 3.11.2, pandas 2.3.3, SQLite 3.40.1",
+  "fence": "1,232.06",
+  "flagged": 17,
+  "summary": [
+    [
+      497,
+      "395,143.84",
+      "795.06",
+      "532.42"
+    ],
+    [
+      495,
+      "294,243.84",
+      "594.43",
+      "530.94"
+    ],
+    [
+      480,
+      "270,916.19",
+      "564.41",
+      "524.66"
+    ]
+  ],
+  "corporate": [
+    [
+      "BP-10100",
+      "Mumbai",
+      "48500.0"
+    ],
+    [
+      "BP-10350",
+      "Bengaluru",
+      "52400.0"
+    ]
+  ],
+  "contracts": [
+    {
+      "label": "Code only",
+      "rows": [
+        [
+          "O1",
+          100,
+          1
+        ],
+        [
+          "O1",
+          100,
+          2
+        ],
+        [
+          "O2",
+          150,
+          1
+        ],
+        [
+          "O2",
+          150,
+          2
+        ],
+        [
+          "O3",
+          50,
+          null
+        ]
+      ],
+      "total": 550,
+      "unique": 3
+    },
+    {
+      "label": "Code + confirmed quarter",
+      "rows": [
+        [
+          "O1",
+          100,
+          2
+        ],
+        [
+          "O2",
+          150,
+          2
+        ],
+        [
+          "O3",
+          50,
+          null
+        ]
+      ],
+      "total": 300,
+      "unique": 3
+    }
+  ],
+  "timeline": [
+    [
+      [
+        "cart_value",
+        "2026-08-15T10:03",
+        true
+      ],
+      [
+        "payment_attempt_count",
+        "2026-08-15T10:05",
+        false
+      ],
+      [
+        "refund_reason",
+        "2026-08-15T13:12",
+        false
+      ],
+      [
+        "next_week_demand",
+        "2026-08-22T00:00",
+        false
+      ]
+    ],
+    [
+      [
+        "cart_value",
+        "2026-08-15T10:03",
+        true
+      ],
+      [
+        "payment_attempt_count",
+        "2026-08-15T10:05",
+        true
+      ],
+      [
+        "refund_reason",
+        "2026-08-15T13:12",
+        false
+      ],
+      [
+        "next_week_demand",
+        "2026-08-22T00:00",
+        false
+      ]
+    ]
+  ]
+}

@@ -53,7 +53,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c27/)) |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c28/)) |
 | M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c29/)) |
-| M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending / Pending / Pending |
+| M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c30/)) |
 | M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Pending / Pending / Pending |
 | M07-C32-L32 | Visual Perception, Preattentive Attributes & Chart Selection | Pending / Pending / Pending |
 | M07-C33-L33 | Visualizing Distributions, Comparisons, Relationships & Time Series | Pending / Pending / Pending |
@@ -271,6 +271,12 @@ Inspect the authored keys and duplicate cases, use shipped raw rows where applic
 
 C29: CPython 3.11.2 (`csv`, `Decimal`, `datetime`, `zoneinfo`) verified the bounded replay. The CSV has 512 → 501 rows after payload deduplication, 500 distinct orders in both, and a remaining conflicting date on BP-10006. A separate warehouse replay shows survivorship at transaction-line grain and preserves a quarantined conflict. The ledger is shared with the existing Cleaning & EDA Studio. Dates/units use verified replay; contract decisions and the report draft are teaching exercises, not a compliance engine. Nine viewport/theme cells, three clean mobile axe scans and Studio ledger interaction passed.
 
-### Next task — C30: outliers, join explosions, leakage and validation contracts
+### Completed — C30: outliers, join explosions, leakage and validation contracts
 
 Authored L30 reviewed. Verify the two corporate orders in the shipped clean CSV and quantify retain-versus-delete effects; build a point-in-time feature availability check and reuse the earlier fanout/validation primitives. Follow with M06 regression.
+
+C30: clean CSV has 497 rows and ₹395,143.84; deleting the two flagged corporate orders removes ₹100,900.00. pandas linear quartiles give upper fence ₹1,232.06 (17 screened rows). The illustrative promotion lookup replays SQLite's 3→5 fanout and corrected 3→3 join; feature timestamps are independently evaluated by CPython. Nine viewport/theme cells and three clean mobile axe scans passed; mobile capture inspected.
+
+### Next task — C31: structured EDA and decision logs
+
+Authored L31 reviewed. Build a four-stage investigation with verified clean-CSV distributions, segment and time summaries, and a falsifiable decision log. The authored Android/UPI scenario requires event and outage telemetry not present in the clean CSV; do not claim verification from it. Then run the full M06 regression.

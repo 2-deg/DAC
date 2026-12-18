@@ -52,7 +52,7 @@ C17 currently uses an illustrative address change, static authored Mermaid ERD, 
 | M05-C26-L26 | Pandas GroupBy, Joins, Reshaping & Time-Series Analysis | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c26/)) |
 | M05-C27-L27 | Polars, SciPy, Statsmodels & Tool Selection (SQL vs Excel vs Python) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c27/)) |
 | M06-C28-L28 | Systematic Data Profiling & Missingness Mechanisms (MCAR/MAR/MNAR) | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c28/)) |
-| M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Pending / Pending / Pending |
+| M06-C29-L29 | Deduplication, Unit Harmonization, Dates & Schema Drift | Implemented / Tested / Rendered ([evidence](visual-v3/v31-c29/)) |
 | M06-C30-L30 | Outliers, Join Explosions, Data Leakage & Validation Contracts | Pending / Pending / Pending |
 | M06-C31-L31 | Structured Exploratory Data Analysis (EDA) & Decision Logs | Pending / Pending / Pending |
 | M07-C32-L32 | Visual Perception, Preattentive Attributes & Chart Selection | Pending / Pending / Pending |
@@ -265,6 +265,12 @@ Measure missing ratings and the delivery-time split directly from the raw CSV. S
 
 C28: verified 512 as-shipped rows, 87 missing ratings (85 after exact deduplication), and 21/33 versus 66/479 missing at the 32-minute split. Compared observed-only and mean-filled variance while distinguishing association from missingness mechanism. Nine browser cells, three clean mobile axe scans and mobile rendering inspected.
 
-### Next task — C29: duplicates, entity resolution and fuzzy matching
+### Completed — C29: deduplication, units, dates and schema drift
 
 Inspect the authored keys and duplicate cases, use shipped raw rows where applicable, and build an auditable exact duplicate versus conflicting business-key decision trace. Label any additional simulated fuzzy cases.
+
+C29: CPython 3.11.2 (`csv`, `Decimal`, `datetime`, `zoneinfo`) verified the bounded replay. The CSV has 512 → 501 rows after payload deduplication, 500 distinct orders in both, and a remaining conflicting date on BP-10006. A separate warehouse replay shows survivorship at transaction-line grain and preserves a quarantined conflict. The ledger is shared with the existing Cleaning & EDA Studio. Dates/units use verified replay; contract decisions and the report draft are teaching exercises, not a compliance engine. Nine viewport/theme cells, three clean mobile axe scans and Studio ledger interaction passed.
+
+### Next task — C30: outliers, join explosions, leakage and validation contracts
+
+Authored L30 reviewed. Verify the two corporate orders in the shipped clean CSV and quantify retain-versus-delete effects; build a point-in-time feature availability check and reuse the earlier fanout/validation primitives. Follow with M06 regression.

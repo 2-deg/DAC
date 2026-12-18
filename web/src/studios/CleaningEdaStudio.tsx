@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import {DuplicateLedger} from "../learning/QualityLedger"
 import datasetPreviews from '../data/dataset_previews.json'
 import cleaningLog from '../data/cleaning_decision_log.json'
 
@@ -58,6 +59,7 @@ export const CleaningEdaStudio: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <details><summary>Transformation inspector: investigate transaction keys</summary><DuplicateLedger/></details>
       <div className="quality-bench"><div><small>INSPECTION / DATASET PREVIEW</small><h2>Keep a record of what disappears.</h2><fieldset><legend>Cleaning rules</legend>{[
         ['Remove duplicate IDs',dedup,setDedup],['Normalize city aliases',normalizeCity,setNormalizeCity],['Exclude values of ₹10,000 or more',flagOutliers,setFlagOutliers],['Exclude missing ratings',dropMissingRatings,setDropMissingRatings],
       ].map(([label, checked, set])=><label key={String(label)}><input type="checkbox" checked={Boolean(checked)} onChange={e=>(set as (value:boolean)=>void)(e.target.checked)}/>{String(label)}</label>)}</fieldset></div>
@@ -65,7 +67,7 @@ export const CleaningEdaStudio: React.FC = () => {
 
       {dropMissingRatings && (
         <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300">
-          <strong>MNAR Bias Warning (L28):</strong> In BazaarPulse, missing ratings are correlated with late deliveries (&gt;32 min). Dropping missing-rating rows silently deletes unhappy customers and artificially inflates average satisfaction!
+          <strong>Selection Bias Warning (L28):</strong> In BazaarPulse, missing ratings are correlated with late deliveries (&gt;32 min). Dropping rows without ratings overrepresents faster deliveries. These records alone cannot establish the direction of rating bias or distinguish MAR from MNAR.
         </div>
       )}
 

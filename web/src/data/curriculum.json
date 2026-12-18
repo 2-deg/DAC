@@ -695,7 +695,7 @@
       "module_id": "M04",
       "title": "Relational Modeling, Primary/Foreign Keys & Normalization",
       "difficulty": "Beginner",
-      "estimated_minutes": 45,
+      "estimated_minutes": 50,
       "word_count": 676,
       "source_file": "L17_C17_relational_modeling_primary_foreign_keys_and_normalization.md",
       "prerequisites": [

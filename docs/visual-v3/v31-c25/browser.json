@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "indexing": true,
+    "errorCases": true,
+    "nullableMask": true,
+    "alignment": true,
+    "report": true,
+    "axe": "not run"
+  }
+]

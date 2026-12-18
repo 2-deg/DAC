@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "statistics": true,
+    "observationEditing": true,
+    "modelSelection": true,
+    "legacyExplorer": true,
+    "axe": "not run"
+  }
+]

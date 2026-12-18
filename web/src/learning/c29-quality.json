@@ -1,0 +1,309 @@
+{
+  "runtime": "CPython 3.11.2",
+  "raw": [
+    512,
+    500,
+    87,
+    "404752.32"
+  ],
+  "exact": [
+    501,
+    500,
+    85,
+    "396241.90"
+  ],
+  "conflict": [
+    [
+      7,
+      "BP-10006",
+      "2029-05-01",
+      "1000.40"
+    ],
+    [
+      507,
+      "BP-10006",
+      "2026-07-28",
+      "1000.40"
+    ]
+  ],
+  "feed": [
+    [
+      "W1",
+      "T1",
+      "A",
+      "C01",
+      "100.00"
+    ],
+    [
+      "W2",
+      "T1",
+      "A",
+      "C01",
+      "100.00"
+    ],
+    [
+      "W3",
+      "T1",
+      "B",
+      "C01",
+      "60.00"
+    ],
+    [
+      "W4",
+      "T2",
+      "A",
+      "C01",
+      "40.00"
+    ],
+    [
+      "W5",
+      "T2",
+      "A",
+      "C01",
+      "45.00"
+    ],
+    [
+      "W6",
+      "T3",
+      "A",
+      "C02",
+      "30.00"
+    ]
+  ],
+  "strategies": [
+    {
+      "name": "Exact payload",
+      "note": "Collapse proven retries. T2 still needs investigation.",
+      "counts": [
+        5,
+        5,
+        0,
+        1,
+        "275.00"
+      ],
+      "states": {
+        "W1": "Retain",
+        "W2": "Remove",
+        "W3": "Retain",
+        "W4": "Retain",
+        "W5": "Retain",
+        "W6": "Retain"
+      }
+    },
+    {
+      "name": "Order ID only",
+      "note": "Unsafe: discards T1 line B and arbitrarily keeps one conflicting T2 value.",
+      "counts": [
+        3,
+        3,
+        0,
+        3,
+        "170.00"
+      ],
+      "states": {
+        "W1": "Retain",
+        "W2": "Remove",
+        "W3": "Remove",
+        "W4": "Retain",
+        "W5": "Remove",
+        "W6": "Retain"
+      }
+    },
+    {
+      "name": "Order + line",
+      "note": "Keep both T1 lines; quarantine both T2 versions until the source confirms a survivor.",
+      "counts": [
+        4,
+        3,
+        2,
+        1,
+        "190.00"
+      ],
+      "states": {
+        "W1": "Retain",
+        "W2": "Remove",
+        "W3": "Retain",
+        "W4": "Quarantine",
+        "W5": "Quarantine",
+        "W6": "Retain"
+      }
+    },
+    {
+      "name": "Customer ID",
+      "note": "Unsafe: customers make repeat purchases; this is not transaction grain.",
+      "counts": [
+        2,
+        2,
+        0,
+        4,
+        "130.00"
+      ],
+      "states": {
+        "W1": "Retain",
+        "W2": "Remove",
+        "W3": "Remove",
+        "W4": "Remove",
+        "W5": "Remove",
+        "W6": "Retain"
+      }
+    }
+  ],
+  "units": [
+    [
+      "W1",
+      "750",
+      "g",
+      "kg",
+      "0.75",
+      "Divide grams by 1,000."
+    ],
+    [
+      "W2",
+      "1.20",
+      "kg",
+      "kg",
+      "1.2",
+      "Already in target unit."
+    ],
+    [
+      "W3",
+      "2500",
+      "m",
+      "km",
+      "2.5",
+      "Divide metres by 1,000."
+    ],
+    [
+      "W4",
+      "5400",
+      "s",
+      "h",
+      "1.5",
+      "Divide by 3,600; equivalent to 90 minutes."
+    ],
+    [
+      "W5",
+      "18",
+      "%",
+      "fraction",
+      "0.18",
+      "18 percent is 0.18, not 18."
+    ],
+    [
+      "W6",
+      "12",
+      "USD",
+      "INR",
+      "Unresolved",
+      "Request rate, rate date and reporting policy."
+    ],
+    [
+      "W7",
+      "750",
+      "Missing",
+      "kg",
+      "Unresolved",
+      "Request source unit; the magnitude is not evidence."
+    ],
+    [
+      "W8",
+      "23198",
+      "paise",
+      "INR",
+      "231.98",
+      "Within INR, divide paise by 100; no FX rate needed."
+    ]
+  ],
+  "dates": [
+    {
+      "label": "No locale evidence",
+      "rows": [
+        [
+          "D1",
+          "03/04/2026",
+          "Ambiguous · request convention"
+        ],
+        [
+          "D2",
+          "2026-08-15",
+          "2026-08-15"
+        ],
+        [
+          "D3",
+          "2026-02-30",
+          "Invalid · quarantine"
+        ],
+        [
+          "D4",
+          "Missing",
+          "Missing · quarantine"
+        ],
+        [
+          "D5",
+          "2026-08-15T20:30:00+00:00",
+          "2026-08-15T20:30:00+00:00 · Kolkata day 2026-08-16"
+        ]
+      ]
+    },
+    {
+      "label": "Source declares day-first",
+      "rows": [
+        [
+          "D1",
+          "03/04/2026",
+          "2026-04-03"
+        ],
+        [
+          "D2",
+          "2026-08-15",
+          "2026-08-15"
+        ],
+        [
+          "D3",
+          "2026-02-30",
+          "Invalid · quarantine"
+        ],
+        [
+          "D4",
+          "Missing",
+          "Missing · quarantine"
+        ],
+        [
+          "D5",
+          "2026-08-15T20:30:00+00:00",
+          "2026-08-15T20:30:00+00:00 · Kolkata day 2026-08-16"
+        ]
+      ]
+    },
+    {
+      "label": "Source declares month-first",
+      "rows": [
+        [
+          "D1",
+          "03/04/2026",
+          "2026-03-04"
+        ],
+        [
+          "D2",
+          "2026-08-15",
+          "2026-08-15"
+        ],
+        [
+          "D3",
+          "2026-02-30",
+          "Invalid · quarantine"
+        ],
+        [
+          "D4",
+          "Missing",
+          "Missing · quarantine"
+        ],
+        [
+          "D5",
+          "2026-08-15T20:30:00+00:00",
+          "2026-08-15T20:30:00+00:00 · Kolkata day 2026-08-16"
+        ]
+      ]
+    }
+  ]
+}

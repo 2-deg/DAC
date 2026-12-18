@@ -52,7 +52,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           aria-hidden="true"
           className={`theme-transition-overlay theme-fx-${activeFx}`}
           style={{
-            background: theme === 'dark' ? '#0284c7' : theme === 'sepia' ? '#d97706' : '#6366f1',
+            background: theme === 'dark' ? '#283779' : theme === 'sepia' ? '#826ca0' : '#6760d0',
           }}
         />
       )}

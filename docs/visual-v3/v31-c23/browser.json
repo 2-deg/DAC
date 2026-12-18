@@ -1,0 +1,83 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "verifiedTrace": true,
+    "errorRecovery": true,
+    "objects": true,
+    "environments": true,
+    "axe": "not run"
+  }
+]

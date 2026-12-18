@@ -38,7 +38,7 @@ import { QuickKnowledgeCheck } from '../components/QuickKnowledgeCheck'
 import { ModuleInteractiveExplorer } from '../components/VisualConceptExplorers'
 import { useProgress } from '../context/ProgressContext'
 
-type LessonRecord = {
+export type LessonRecord = {
   lesson_id: string
   title: string
   module_id: string
@@ -64,6 +64,43 @@ const Exhibit11 = lazy(() => import('../lesson-visuals/EngineeringExhibits').the
 const Exhibit12 = lazy(() => import('../lesson-visuals/CapstoneExhibits').then(m => ({ default: m.CapstoneExhibits })))
 const exhibits = [Exhibit01, Exhibit02, Exhibit03, Exhibit04, Exhibit05, Exhibit06, Exhibit07, Exhibit08, Exhibit09, Exhibit10, Exhibit11, Exhibit12]
 const records = Object.fromEntries(Object.entries(lessonLoaders).map(([key, load]) => [key, lazy(async () => {
+  const readerLoaders: Record<string, () => Promise<{default: React.ComponentType<{lesson: LessonRecord}>}>> = {
+    'M04-C17-L17': () => import('./C17Reader'),
+    'M01-C01-L01': () => import('./C01Reader'),
+    'M01-C02-L02': () => import('./C02Reader'),
+    'M01-C03-L03': () => import('./C03Reader'),
+    'M01-C04-L04': () => import('./C04Reader'),
+    'M01-C05-L05': () => import('./C05Reader'),
+    'M02-C06-L06': () => import('./C06Reader'),
+    'M02-C07-L07': () => import('./C07Reader'),
+    'M02-C08-L08': () => import('./C08Reader'),
+    'M02-C09-L09': () => import('./C09Reader'),
+    'M02-C10-L10': () => import('./C10Reader'),
+    'M02-C11-L11': () => import('./C11Reader'),
+    'M03-C12-L12': () => import('./C12Reader'),
+    'M03-C13-L13': () => import('./C13Reader'),
+    'M03-C14-L14': () => import('./C14Reader'),
+    'M03-C15-L15': () => import('./C15Reader'),
+    'M03-C16-L16': () => import('./C16Reader'),
+    'M04-C18-L18': () => import('./C18Reader'),
+    'M04-C19-L19': () => import('./C19Reader'),
+    'M04-C20-L20': () => import('./C20Reader'),
+    'M04-C21-L21': () => import('./C21Reader'),
+    'M04-C22-L22': () => import('./C22Reader'),
+    'M05-C23-L23': () => import('./C23Reader'),
+    'M05-C24-L24': () => import('./C24Reader'),
+    'M05-C25-L25': () => import('./C25Reader'),
+    'M05-C26-L26': () => import('./C26Reader'),
+    'M05-C27-L27': () => import('./C27Reader'),
+    'M06-C28-L28': () => import('./C28Reader'),
+    'M06-C29-L29': () => import('./C29Reader'),
+    'M06-C30-L30': () => import('./C30Reader'),
+  }
+  const reader = readerLoaders[key]
+  if (reader) {
+    const [{ default: lesson }, { default: Reader }] = await Promise.all([load(), reader()])
+    return { default: () => <Reader key={key} lesson={lesson as LessonRecord} /> }
+  }
   const { default: lesson } = await load()
   return { default: () => <LessonReader key={key} lesson={lesson as LessonRecord} lessonId={key} /> }
 })]))

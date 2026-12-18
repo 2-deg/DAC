@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import { AlertTriangle, Calculator, Check, CheckCircle2, Copy, Eye, EyeOff, Lightbulb, MessageSquare, Sparkles } from 'lucide-react'
 import { RichMarkdown } from './RichMarkdown'
 
@@ -155,15 +155,16 @@ export const MisconceptionCard: React.FC<{ heading: string; body: string }> = ({
   </section>
 )
 
-export const PracticeChallengeCard: React.FC<{ heading: string; body: string }> = ({ heading, body }) => {
+export const PracticeChallengeCard: React.FC<{ heading: string; body: string; solutions?: string }> = ({ heading, body, solutions }) => {
+  const attemptId = useId()
   const [attempt, setAttempt] = useState('')
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
 
   // Separate question prompt from inline answer/solution blocks when present
   const splitIdx = body.search(/(?:^|\n)\s*(?:\*\*Solution|\*\*Answer|###\s*Solution|###\s*Answer)/i)
-  const questionPart = splitIdx > 0 ? body.slice(0, splitIdx).trim() : body
-  const solutionPart = splitIdx > 0 ? body.slice(splitIdx).trim() : ''
+  const questionPart = solutions !== undefined ? body : splitIdx > 0 ? body.slice(0, splitIdx).trim() : body
+  const solutionPart = solutions ?? (splitIdx > 0 ? body.slice(splitIdx).trim() : '')
 
   return (
     <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.03] p-5 sm:p-6 space-y-4">
@@ -177,10 +178,11 @@ export const PracticeChallengeCard: React.FC<{ heading: string; body: string }> 
 
       {/* Independent Attempt Area */}
       <div className="space-y-2 pt-1">
-        <label className="block text-xs font-medium text-[var(--text-secondary)]">
+        <label htmlFor={attemptId} className="block text-xs font-medium text-[var(--text-secondary)]">
           Draft your answer or reasoning before checking:
         </label>
         <textarea
+          id={attemptId}
           value={attempt}
           onChange={(e) => setAttempt(e.target.value)}
           rows={2}

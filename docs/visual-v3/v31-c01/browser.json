@@ -1,0 +1,145 @@
+[
+  {
+    "w": 320,
+    "theme": "light",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 320,
+    "theme": "dark",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 320,
+    "theme": "sepia",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 390,
+    "theme": "light",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "zero violations"
+  },
+  {
+    "w": 390,
+    "theme": "dark",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "zero violations"
+  },
+  {
+    "w": 390,
+    "theme": "sepia",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "zero violations"
+  },
+  {
+    "w": 768,
+    "theme": "light",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 768,
+    "theme": "dark",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 768,
+    "theme": "sepia",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1440,
+    "theme": "light",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1440,
+    "theme": "dark",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1440,
+    "theme": "sepia",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1920,
+    "theme": "light",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1920,
+    "theme": "dark",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "w": 1920,
+    "theme": "sepia",
+    "scales": true,
+    "kelvin": true,
+    "polarizedCounts": true,
+    "representation": true,
+    "axe": "not run"
+  },
+  {
+    "oldC01DecisionTree": true,
+    "oldC01Inspector": true,
+    "solutions": true,
+    "completionPersistence": true,
+    "c17Smoke": true,
+    "c02Unchanged": true
+  }
+]

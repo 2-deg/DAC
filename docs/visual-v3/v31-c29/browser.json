@@ -1,0 +1,86 @@
+{
+  "rows": [
+    {
+      "width": 320,
+      "theme": "light",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    },
+    {
+      "width": 320,
+      "theme": "sepia",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "passed"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "passed"
+    },
+    {
+      "width": 390,
+      "theme": "sepia",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "passed"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    },
+    {
+      "width": 1440,
+      "theme": "sepia",
+      "ledger": true,
+      "units": true,
+      "dates": true,
+      "contract": true,
+      "axe": "not run"
+    }
+  ],
+  "studioSharedLedger": true
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "workbookTotals": true,
+    "criteria": true,
+    "emptyGroup": true,
+    "axe": "not run"
+  }
+]

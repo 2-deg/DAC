@@ -21,7 +21,7 @@ For data matrix $X \in \mathbb{R}^{n 	imes d}$ (rows = observations, columns = f
 
 ### First-Order Optimality & Convexity
 To maximize or minimize a smooth function $f(x)$:
-1. Compute the first derivative $f'(x) = rac{df}{dx}$ and solve $f'(x^*) = 0$ (critical point).
+1. Compute the first derivative $f'(x) = \frac{df}{dx}$ and solve $f'(x^*) = 0$ (critical point).
 2. Check the second derivative $f''(x^*)$: if $f''(x^*) < 0$, $x^*$ is a **local maximum** (concave); if $f''(x^*) > 0$, $x^*$ is a **local minimum** (convex).
 3. In multi-dimensional optimization (e.g., fitting regression models via **Gradient Descent**), update parameters iteratively opposite the gradient: $\mathbf{w}_{t+1} = \mathbf{w}_t - \eta 
 abla L(\mathbf{w}_t)$.
@@ -37,7 +37,7 @@ abla L(\mathbf{w}_t)$.
    - Vendor A $\mathbf{x}_A = [90, 80, 70] \implies \mathbf{w}\cdot\mathbf{x}_A = 45 + 24 + 14 = \mathbf{83.0}$.
 
 ## 5. Real-World Usage, Trade-Offs & Boundaries
-- **When to use closed-form calculus / linear algebra:** Low-dimensional pricing models, OLS regression normal equations ($\hat{eta} = (X^TX)^{-1}X^Ty$), and vectorized NumPy scoring.
+- **When to use closed-form calculus / linear algebra:** Low-dimensional pricing models, OLS regression normal equations ($\hat{\beta} = (X^TX)^{-1}X^Ty$), and vectorized NumPy scoring.
 - **When NOT to assume unconstrained optima:** Real business levers have **constraints** (regulatory price caps, minimum rider wages, inventory ceilings) requiring constrained optimization (Linear Programming / Lagrange multipliers).
 
 ## 6. Common Mistakes & Misconception Checks
@@ -64,7 +64,7 @@ y_hat = Xw"]
 *Alt text:* Optimization loop diagram showing feature matrix X and weights w producing predictions, computing loss, and updating weights via gradient descent.
 
 ## 9. Practice Questions & Complete Solutions
-1. **Q1:** Given $X = egin{bmatrix} 1 & 2 \ 3 & 4 \end{bmatrix}$ and $\mathbf{w} = egin{bmatrix} 10 \ 5 \end{bmatrix}$, compute $X\mathbf{w}$.
+1. **Q1:** Given $X = \begin{bmatrix} 1 & 2 \ 3 & 4 \end{bmatrix}$ and $\mathbf{w} = \begin{bmatrix} 10 \ 5 \end{bmatrix}$, compute $X\mathbf{w}$.
    - **Solution:** Row 1: $1(10)+2(5) = 20$; Row 2: $3(10)+4(5) = 50 \implies [20, 50]^T$.
 2. **Q2:** Find the minimum of the quadratic loss $L(w) = 3w^2 - 18w + 35$.
    - **Solution:** $L'(w) = 6w - 18 = 0 \implies w^* = 3$. Since $L''(w) = 6 > 0$, $w^* = 3$ is the unique global minimum with $L(3) = 27 - 54 + 35 = \mathbf{8}$.

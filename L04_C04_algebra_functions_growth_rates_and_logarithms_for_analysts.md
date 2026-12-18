@@ -16,22 +16,27 @@ Addition models **constant absolute increments** (adding ₹10 Cr every year). M
 ### Break-Even Linear Cost Function
 $$	ext{Total Cost}(q) = F + v \cdot q, \quad 	ext{Revenue}(q) = p \cdot q$$
 Break-even volume occurs where $	ext{Revenue} = 	ext{Total Cost}$:
-$$q^* = rac{F}{p - v}$$
+$$q^* = \frac{F}{p - v}$$
 where $(p - v)$ is the **unit contribution margin**.
 
 ### Compound Growth & CAGR
-$$V_t = V_0 (1 + r)^t \implies 	ext{CAGR} = \left(rac{V_t}{V_0}ight)^{1/t} - 1$$
+The growth model $V_t = V_0 (1 + r)^t$ implies:
+
+$$
+\text{CAGR} = \left(\frac{V_t}{V_0}\right)^{1/t} - 1
+$$
+
 ### Logarithm Identities for Analysts
 - $\ln(a \cdot b) = \ln(a) + \ln(b)$ (multiplicative shocks become additive)
 - $\ln(a / b) = \ln(a) - \ln(b)$ (ratios become symmetric differences: $+10\%$ and $-9.09\%$ have equal magnitude $\pm 0.0953$ in log space!)
-- **Small-change approximation:** For $|r| \ll 1$, $\ln(1 + r) pprox r$.
-- **Rule of 72 (exact: $\ln 2 pprox 0.6931$):** Doubling time $t_{	ext{double}} = rac{\ln 2}{\ln(1+r)} pprox rac{69.3}{100r} pprox rac{72}{100r}$.
+- **Small-change approximation:** For $|r| \ll 1$, $\ln(1 + r) \approx r$.
+- **Rule of 72 (exact: $\ln 2 \approx 0.6931$):** Doubling time $t_{	ext{double}} = \frac{\ln 2}{\ln(1+r)} \approx \frac{69.3}{100r} \approx \frac{72}{100r}$.
 
 ## 4. Worked Examples (Verified Numerically)
 1. **CAGR Check:** $V_0 = 100$, $V_3 = 219.7$, $t = 3$:
    $$	ext{CAGR} = (219.7 / 100)^{1/3} - 1 = (2.197)^{1/3} - 1 = 1.30 - 1 = \mathbf{30.0\%}$$
 2. **Dark-Store Break-Even:** Fixed monthly rent/staff $F = 	ext{₹600,000}$, average order revenue $p = 	ext{₹500}$, variable fulfillment/COGS $v = 	ext{₹380}$ (contribution margin = `₹120`/order):
-   $$q^* = rac{600{,}000}{500 - 380} = \mathbf{5{,}000	ext{ orders/month}}$$
+   $$q^* = \frac{600{,}000}{500 - 380} = \mathbf{5{,}000	ext{ orders/month}}$$
 3. **Price Elasticity via Log-Log:** If $\ln(	ext{Units}) = 10.5 - 1.4 \ln(	ext{Price})$, a 1% price increase predicts a **-1.4%** drop in units sold (elastic demand).
 
 ## 5. Real-World Usage, Trade-Offs & Boundaries
@@ -59,7 +64,7 @@ flowchart LR
 
 ## 9. Practice Questions & Complete Solutions
 1. **Q1:** Active users grew from `50,000` to `200,000` in 4 years. Compute the exact CAGR.
-   - **Solution:** $(200{,}000 / 50{,}000)^{1/4} - 1 = 4^{0.25} - 1 = \sqrt{2} - 1 pprox \mathbf{41.42\%}$.
+   - **Solution:** $(200{,}000 / 50{,}000)^{1/4} - 1 = 4^{0.25} - 1 = \sqrt{2} - 1 \approx \mathbf{41.42\%}$.
 2. **Q2:** At 12% annual growth, compute exact doubling time vs. Rule of 72.
    - **Solution:** Exact: $\ln(2)/\ln(1.12) = 0.69315 / 0.11333 = \mathbf{6.12	ext{ years}}$. Rule of 72: $72/12 = \mathbf{6.0	ext{ years}}$.
 

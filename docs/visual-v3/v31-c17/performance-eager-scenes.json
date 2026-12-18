@@ -1,0 +1,164 @@
+[
+  {
+    "candidate": "RC4",
+    "round": 0,
+    "lcp": 872,
+    "cls": 0,
+    "blocking": 245,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "approved C17",
+    "round": 0,
+    "lcp": 1032,
+    "cls": 0,
+    "blocking": 205,
+    "requests": 20,
+    "jsBytes": 285927
+  },
+  {
+    "candidate": "V3.1",
+    "round": 0,
+    "lcp": 1096,
+    "cls": 0,
+    "blocking": 333,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "approved C17",
+    "round": 1,
+    "lcp": 888,
+    "cls": 0,
+    "blocking": 178,
+    "requests": 20,
+    "jsBytes": 285927
+  },
+  {
+    "candidate": "V3.1",
+    "round": 1,
+    "lcp": 1020,
+    "cls": 0,
+    "blocking": 320,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "RC4",
+    "round": 1,
+    "lcp": 1060,
+    "cls": 0,
+    "blocking": 229,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "V3.1",
+    "round": 2,
+    "lcp": 1036,
+    "cls": 0,
+    "blocking": 271,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "RC4",
+    "round": 2,
+    "lcp": 892,
+    "cls": 0,
+    "blocking": 167,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "approved C17",
+    "round": 2,
+    "lcp": 1000,
+    "cls": 0,
+    "blocking": 248,
+    "requests": 20,
+    "jsBytes": 285927
+  },
+  {
+    "candidate": "RC4",
+    "round": 3,
+    "lcp": 1060,
+    "cls": 0,
+    "blocking": 241,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "approved C17",
+    "round": 3,
+    "lcp": 876,
+    "cls": 0,
+    "blocking": 181,
+    "requests": 20,
+    "jsBytes": 285927
+  },
+  {
+    "candidate": "V3.1",
+    "round": 3,
+    "lcp": 1020,
+    "cls": 0,
+    "blocking": 273,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "approved C17",
+    "round": 4,
+    "lcp": 992,
+    "cls": 0,
+    "blocking": 224,
+    "requests": 20,
+    "jsBytes": 285927
+  },
+  {
+    "candidate": "V3.1",
+    "round": 4,
+    "lcp": 956,
+    "cls": 0,
+    "blocking": 274,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "RC4",
+    "round": 4,
+    "lcp": 944,
+    "cls": 0,
+    "blocking": 232,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "V3.1",
+    "round": 5,
+    "lcp": 1316,
+    "cls": 0,
+    "blocking": 468,
+    "requests": 20,
+    "jsBytes": 289236
+  },
+  {
+    "candidate": "RC4",
+    "round": 5,
+    "lcp": 1008,
+    "cls": 0,
+    "blocking": 268,
+    "requests": 18,
+    "jsBytes": 281734
+  },
+  {
+    "candidate": "approved C17",
+    "round": 5,
+    "lcp": 1012,
+    "cls": 0,
+    "blocking": 295,
+    "requests": 20,
+    "jsBytes": 285927
+  }
+]

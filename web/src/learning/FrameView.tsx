@@ -1,0 +1,4 @@
+import {DataSnapshot,type DataValue} from './VisualPrimitives'
+export type FrameData={kind:string;shape:number[];index:DataValue[];columns:string[];dtypes:string[];rows:(DataValue|boolean)[][];scalar?:DataValue|boolean}
+export const dimensions=(shape:number[])=>shape.length===1?`(${shape[0]},)`:`(${shape.join(', ')})`
+export function FrameView({data,label,mark}:{data:FrameData;label:string;mark?:(r:number,c:number)=>boolean}){return <div className="dataframe-view"><p><strong>{data.kind}</strong> · shape <code>{dimensions(data.shape)}</code>{data.dtypes.length?` · ${data.columns.map((column,i)=>`${column}: ${data.dtypes[i]}`).join(' · ')}`:''}</p>{data.shape.length?<DataSnapshot caption={label} columns={['Index',...data.columns]} rows={data.rows.map((r,i)=>[data.index[i],...r.map(v=>typeof v==='boolean'?String(v):v)])} mark={mark}/>:<p>{label}: <code>{String(data.scalar??'missing')}</code></p>}</div>}

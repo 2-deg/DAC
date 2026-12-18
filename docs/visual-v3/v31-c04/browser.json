@@ -1,0 +1,65 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "calculations": true,
+    "mathRenders": true,
+    "axe": "not run"
+  }
+]

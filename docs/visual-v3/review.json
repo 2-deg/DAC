@@ -1,0 +1,157 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "theme": "sepia",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "light",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "dark",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "theme": "sepia",
+    "sceneCount": 5,
+    "disciplineKeyboard": true,
+    "labSelection": true,
+    "conversionKeyboard": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "mobileMenu": true,
+    "globalSearch": true,
+    "themePersistence": true
+  }
+]

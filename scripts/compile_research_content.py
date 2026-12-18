@@ -44,6 +44,7 @@ for l in manifest["lessons"]:
     fpath = ROOT / fname
     text = fpath.read_text(encoding="utf-8") if fpath.exists() else ""
     words = len(text.split())
+    study_time = re.search(r"Estimated Study Time:\*\*\s*(\d+)\s+minutes?", text, re.I)
     # Extract first heading or title
     title = l.get("title", fname)
     # Parse sections by ##
@@ -71,7 +72,7 @@ for l in manifest["lessons"]:
         "module_id": l.get("module_id", ""),
         "title": title,
         "difficulty": l.get("difficulty", "Beginner"),
-        "estimated_minutes": l.get("estimated_minutes", 25),
+        "estimated_minutes": int(study_time.group(1)) if study_time else l.get("estimated_minutes", 25),
         "word_count": words,
         "source_file": fname,
         "prerequisites": prereqs,

@@ -1,0 +1,117 @@
+{
+  "tree": [
+    [
+      1,
+      "All Products",
+      null,
+      0,
+      "All Products"
+    ],
+    [
+      2,
+      "Grocery",
+      1,
+      1,
+      "All Products > Grocery"
+    ],
+    [
+      3,
+      "Beverages",
+      1,
+      1,
+      "All Products > Beverages"
+    ],
+    [
+      4,
+      "Oils & Staples",
+      2,
+      2,
+      "All Products > Grocery > Oils & Staples"
+    ],
+    [
+      5,
+      "Coffee & Tea",
+      3,
+      2,
+      "All Products > Beverages > Coffee & Tea"
+    ]
+  ],
+  "recursive": "WITH RECURSIVE tree(id, name, parent, depth, path, seen) AS (\n  SELECT category_id, category_name, parent_category_id, 0,\n         category_name, '/' || category_id || '/'\n  FROM category_hierarchy WHERE parent_category_id IS NULL\n  UNION ALL\n  SELECT c.category_id, c.category_name, c.parent_category_id,\n         t.depth + 1, t.path || ' > ' || c.category_name,\n         t.seen || c.category_id || '/'\n  FROM category_hierarchy c JOIN tree t ON c.parent_category_id = t.id\n  WHERE t.depth < 20 AND instr(t.seen, '/' || c.category_id || '/') = 0\n)\nSELECT id, name, parent, depth, path FROM tree ORDER BY depth, id",
+  "delivered": [
+    [
+      1001,
+      1
+    ],
+    [
+      1002,
+      1
+    ],
+    [
+      1003,
+      1
+    ],
+    [
+      1004,
+      2
+    ],
+    [
+      1006,
+      3
+    ],
+    [
+      1007,
+      3
+    ],
+    [
+      1008,
+      4
+    ]
+  ],
+  "counts": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "result": [
+    [
+      1,
+      "Aarav Kulkarni",
+      3
+    ],
+    [
+      2,
+      "Priya Menon",
+      1
+    ],
+    [
+      3,
+      "Rohan Verma",
+      2
+    ],
+    [
+      4,
+      "Sneha Joshi",
+      1
+    ],
+    [
+      5,
+      "Kabir Das",
+      0
+    ]
+  ],
+  "cte": "WITH delivered AS (\n  SELECT customer_id FROM orders WHERE status = 'Delivered'\n), counts AS (\n  SELECT customer_id, COUNT(*) AS n FROM delivered GROUP BY customer_id\n)\nSELECT c.customer_id, c.full_name, COALESCE(counts.n, 0)\nFROM customers c LEFT JOIN counts USING (customer_id)\nORDER BY c.customer_id",
+  "subquery": "SELECT c.customer_id, c.full_name,\n  (SELECT COUNT(*) FROM orders o\n   WHERE o.customer_id = c.customer_id AND o.status = 'Delivered')\nFROM customers c ORDER BY c.customer_id"
+}

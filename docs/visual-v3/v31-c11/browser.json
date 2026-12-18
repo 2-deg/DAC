@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  },
+  {
+    "width": 320,
+    "theme": "sepia",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "passed"
+  },
+  {
+    "width": 390,
+    "theme": "sepia",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "passed"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  },
+  {
+    "width": 1440,
+    "theme": "sepia",
+    "strata": true,
+    "sharedWeights": true,
+    "rankCorrelation": true,
+    "axe": "not run"
+  }
+]

@@ -1,0 +1,227 @@
+/**
+ * Auth guard verification — executes the REAL production bundle in jsdom and
+ * asserts the client-side routing behavior (the UX layer; the real security
+ * boundary is Postgres RLS in supabase/migrations/001_secure_auth_admin.sql).
+ *
+ * Usage:
+ *   1. Build a single-file bundle (jsdom cannot fetch ES module chunks):
+ *        VITE_SUPABASE_URL=https://mock-project.supabase.co \
+ *        VITE_SUPABASE_ANON_KEY=mock-key \
+ *        npx vite build -c vite.config.verify.ts
+ *   2. Run the harness (needs `npm i -D jsdom`):
+ *        node scripts/verify-auth-guards.mjs
+ */
+import { readFile } from 'node:fs/promises'
+import { JSDOM, VirtualConsole } from 'jsdom'
+
+const BASE = 'http://127.0.0.1:4173'
+const PROJECT_REF = 'mock-project'
+const results = []
+const check = (name, cond) => {
+  results.push({ name, ok: Boolean(cond) })
+  console.log(`${cond ? 'PASS' : 'FAIL'} — ${name}`)
+}
+
+const indexHtml = await readFile(new URL('../dist-verify/index.html', import.meta.url), 'utf8')
+const jsEntry = /src="(\/assets\/index-[^"]+\.js)"/.exec(indexHtml)?.[1]
+if (!jsEntry) throw new Error('missing dist-verify build — run step 1 in the header comment')
+let bundleJs = await readFile(new URL(`../dist-verify${jsEntry}`, import.meta.url), 'utf8')
+// jsdom executes classic scripts only — rewrite the modulepreload helper's
+// import.meta usage (the only remaining ESM constructs) to window-safe URLs.
+bundleJs = bundleJs.replaceAll(
+  'import.meta.resolve?new URL(import.meta.resolve(r)):new URL(r,import.meta.url)',
+  'new URL(r, location.href)',
+)
+if (bundleJs.includes('import.meta')) throw new Error('bundle still references import.meta')
+
+// ── mock session plumbing ────────────────────────────────────────────────────
+const b64url = (obj) =>
+  Buffer.from(JSON.stringify(obj)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+const nowSec = Math.floor(Date.now() / 1000)
+const makeJwt = (aal) =>
+  `${b64url({ alg: 'HS256', typ: 'JWT' })}.${b64url({
+    sub: '11111111-1111-1111-1111-111111111111',
+    aud: 'authenticated',
+    role: 'authenticated',
+    email: 'admin@example.com',
+    aal,
+    session_id: '22222222-2222-2222-2222-222222222222',
+    iat: nowSec,
+    exp: nowSec + 36000,
+  })}.mock-signature`
+
+const makeSession = (aal) => ({
+  access_token: makeJwt(aal),
+  refresh_token: 'mock-refresh-token',
+  token_type: 'bearer',
+  expires_in: 36000,
+  expires_at: (nowSec + 36000) * 1000,
+  user: {
+    id: '11111111-1111-1111-1111-111111111111',
+    aud: 'authenticated',
+    role: 'authenticated',
+    email: 'admin@example.com',
+    phone: '',
+    app_metadata: { provider: 'email', providers: ['email'] },
+    user_metadata: { full_name: 'Test Admin' },
+    factors: [],
+    identities: [],
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+})
+
+const PROFILE = {
+  id: '11111111-1111-1111-1111-111111111111',
+  email: 'admin@example.com',
+  full_name: 'Test Admin',
+  role: 'user',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+}
+
+const jsonOk = (body) => ({
+  ok: true,
+  status: 200,
+  json: async () => body,
+  text: async () => JSON.stringify(body),
+  headers: { get: () => null },
+})
+
+function stubFetchFor(role) {
+  return async (input) => {
+    const url = typeof input === 'string' ? input : String(input?.url ?? input)
+    const path = url.replace(/^https?:\/\/[^/]+/, '')
+    if (path.startsWith('/rest/v1/profiles')) return jsonOk([{ ...PROFILE, role }])
+    return jsonOk([]) // admin_audit_logs, /auth/v1/factors, …
+  }
+}
+
+async function loadRoute(url, session) {
+  const virtualConsole = new VirtualConsole()
+  virtualConsole.on('jsdomError', () => {})
+  virtualConsole.on('error', () => {})
+  const dom = new JSDOM(indexHtml, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole })
+  const { window } = dom
+  window.matchMedia =
+    window.matchMedia ||
+    ((q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }))
+  window.IntersectionObserver = window.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} }
+  window.ResizeObserver = window.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} }
+  window.scrollTo = window.scrollTo || (() => {})
+  window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrollIntoView || (() => {})
+  window.fetch = session ? stubFetchFor(session.role) : async () => jsonOk([])
+  if (session) {
+    window.localStorage.setItem(`sb-${PROJECT_REF}-auth-token`, JSON.stringify(makeSession(session.aal)))
+  }
+  window.eval(bundleJs)
+  await new Promise((r) => setTimeout(r, session ? 800 : 600))
+  return dom
+}
+
+const textOf = (dom, sel) => dom.window.document.querySelector(sel)?.textContent?.trim() ?? null
+
+console.log('── Unauthenticated (route guards) ──')
+{
+  const dom = await loadRoute(`${BASE}/admin`)
+  check('unauthenticated /admin redirects to /login', dom.window.location.pathname === '/login')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/admin/users`)
+  check('unauthenticated /admin/users redirects to /login', dom.window.location.pathname === '/login')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/mfa`)
+  check('unauthenticated /mfa redirects to /login', dom.window.location.pathname === '/login')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/signup`)
+  check('/signup redirects to /login when ALLOW_PUBLIC_SIGNUP=false', dom.window.location.pathname === '/login')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/login`)
+  const h1 = textOf(dom, 'h1.auth-title')
+  check('/login renders "Sign in" heading', h1 === 'Sign in')
+  check('login form has email + password fields', Boolean(dom.window.document.querySelector('#login-email') && dom.window.document.querySelector('#login-password')))
+  check('login links to Forgot password', Boolean(dom.window.document.querySelector('a[href="/forgot-password"]')))
+  const signupAdvert = Array.from(dom.window.document.querySelectorAll('a')).find((a) => a.textContent.includes('Create account'))
+  check('login does NOT advertise signup (invite-only)', !signupAdvert)
+  const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
+  check('navbar shows Sign In pill only', pills.includes('Sign In') && !pills.includes('Admin') && !pills.includes('Sign Out'))
+  check('theme toggle available on /login', Boolean(dom.window.document.querySelector('button[aria-label^="Cycle theme"]')))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/forgot-password`)
+  check('/forgot-password renders', (textOf(dom, 'h1.auth-title') ?? '').includes('Forgot password'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/reset-password`)
+  check('/reset-password renders a state (ready/expired)', Boolean(textOf(dom, 'h1.auth-title')))
+  dom.window.close()
+}
+for (const route of ['/', '/curriculum', '/studios', '/workplace', '/portfolio', '/reference']) {
+  const dom = await loadRoute(`${BASE}${route}`)
+  const main = dom.window.document.querySelector('main')
+  const nav = dom.window.document.querySelector('header.field-nav')
+  check(`public route ${route} renders (no redirect, shell intact)`, Boolean(main) && Boolean(nav) && dom.window.location.pathname !== '/login')
+  dom.window.close()
+}
+
+console.log('── Signed in (role + MFA gates) ──')
+{
+  const dom = await loadRoute(`${BASE}/admin`, { aal: 'aal1', role: 'user' })
+  check('non-admin at /admin sees "Access denied"', textOf(dom, 'h1') === 'Access denied')
+  const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
+  check('non-admin navbar has no Admin pill (has Sign Out)', !pills.includes('Admin') && pills.includes('Sign Out'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/admin`, { aal: 'aal1', role: 'admin' })
+  check('admin without MFA (aal1) at /admin is routed to /mfa', dom.window.location.pathname === '/mfa')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/admin`, { aal: 'aal2', role: 'admin' })
+  check('admin with MFA (aal2) stays on /admin', dom.window.location.pathname === '/admin')
+  check('admin console renders Overview heading', textOf(dom, '.admin-page-header h1') === 'Overview')
+  const sidebar = textOf(dom, '.admin-sidebar')
+  check('sidebar shows Admin Console nav', (sidebar ?? '').includes('Admin Console') && (sidebar ?? '').includes('Users'))
+  const stats = Array.from(dom.window.document.querySelectorAll('.admin-stat-value')).map((s) => s.textContent)
+  check('overview stat cards render with data', stats.length >= 5 && stats[0] === '1')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/mfa`, { aal: 'aal2', role: 'admin' })
+  check('admin aal2 at /mfa sees verified state', dom.window.document.body.textContent.includes('Two-factor verified'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/admin/users`, { aal: 'aal2', role: 'admin' })
+  check('admin aal2 stays on /admin/users', dom.window.location.pathname === '/admin/users')
+  check('users page renders', textOf(dom, '.admin-page-header h1') === 'Users')
+  check('users table shows the profile row', dom.window.document.querySelectorAll('.admin-table tbody tr').length >= 1)
+  const roleToggle = Array.from(dom.window.document.querySelectorAll('button')).find(
+    (b) => b.textContent.includes('Promote to admin') || b.textContent.includes('Demote to user'),
+  )
+  check('role toggle button present', Boolean(roleToggle))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/admin/settings`, { aal: 'aal2', role: 'admin' })
+  check('admin aal2 stays on /admin/settings', dom.window.location.pathname === '/admin/settings')
+  check('settings page renders', textOf(dom, '.admin-page-header h1') === 'Security & Settings')
+  const body = dom.window.document.body.textContent
+  check('connection check shows project host but never the anon key', body.includes('mock-project.supabase.co') && !body.includes('mock-key'))
+  dom.window.close()
+}
+
+const failed = results.filter((r) => !r.ok).length
+console.log(`\n${results.length - failed}/${results.length} passed`)
+process.exit(failed > 0 ? 1 : 0)

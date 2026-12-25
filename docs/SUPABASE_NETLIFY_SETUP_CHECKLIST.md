@@ -32,8 +32,10 @@ The newer `sb_publishable_…` key from Supabase → Settings → API keys works
 Optional flags (defaults are fine, all omitted = safest):
 - `VITE_ALLOW_PUBLIC_SIGNUP` — omit (false) keeps `/signup` redirecting to `/login`.
 - `VITE_REQUIRE_ADMIN_MFA` — omit (true) keeps the TOTP gate.
-- `VITE_SHOW_AUTH_NAV` — omit (false) keeps Sign In / Admin / Sign Out links
-  hidden (unlisted admin access; reach `/login` by URL). Set `true` to show them.
+- `VITE_SHOW_AUTH_NAV` — omit (true) keeps the **visible** Sign in / Account /
+  Admin links in the header, Explore menu, and footer. Set to `false` to hide
+  them again (unlisted admin access — `/login` and `/admin` stay reachable by
+  URL either way). Toggle lives in `web/src/config/auth.ts`.
 
 ## 2 · Deploy (~2 min)
 
@@ -53,10 +55,13 @@ Not exposed to the API connector — set in **Authentication → Sign In / Provi
 
 ## 4 · First login & MFA enrollment (~2 min)
 
-1. `https://dac-k8us.netlify.app/login` (nav links are hidden by default).
+1. Open `https://dac-k8us.netlify.app` and click **Sign in** in the header,
+   the Explore menu, or the footer (or go straight to `/login`).
 2. Sign in → you are routed to `/mfa`.
 3. Scan the QR (or paste the manual secret) with any authenticator app → enter
    the 6-digit code → `/admin` unlocks (Overview, Users, Content, Security & Settings).
+   Once signed in, the header shows your email with an **Admin dashboard** link
+   and **Sign out**.
 
 ## 5 · Rotate the admin password (recommended)
 

@@ -272,3 +272,49 @@
   color: var(--text-primary);
   white-space: nowrap;
 }
+
+/* ── Page-shell cohesion ──────────────────────────────────────────────────────
+   Full-bleed wrapper with an ambient brand glow that follows the active theme
+   (accent-driven, so dark / sepia / light each get a matching atmosphere and
+   the auth pages no longer read as a bare white sheet between the dark
+   header and footer). */
+.auth-page {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(circle at 85% 22%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 45%);
+}
+
+.dark .auth-page {
+  background:
+    radial-gradient(ellipse 72% 52% at 50% -12%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--emerald) 6%, transparent), transparent 42%);
+}
+
+/* Dark mode: card shadow needs depth against the dark shell (light-mode shadow
+   is invisible on dark surfaces). */
+.dark .auth-card {
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 24px 70px -14px rgba(0, 0, 0, 0.6);
+}
+
+.dark .auth-input {
+  background: var(--bg-secondary);
+}
+
+.dark .auth-secret {
+  border-color: var(--border-strong);
+}
+
+/* Access-denied page shares the same centered shell treatment. */
+.auth-denied {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}

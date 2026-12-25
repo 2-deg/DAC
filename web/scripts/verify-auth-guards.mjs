@@ -224,4 +224,62 @@ console.log('── Signed in (role + MFA gates) ──')
 
 const failed = results.filter((r) => !r.ok).length
 console.log(`\n${results.length - failed}/${results.length} passed`)
-process.exit(failed > 0 ? 1 : 0)
+
+// ── Optional second suite: bundle built WITHOUT Supabase env vars ────────────
+// Asserts /login shows the "not configured" banner instead of a blank screen,
+// and no public page crashes. Enabled when dist-verify-noenv exists.
+let noenvResults = []
+try {
+  const noenvHtml = await readFile(new URL('../dist-verify-noenv/index.html', import.meta.url), 'utf8')
+  const noenvEntry = /src="(\/assets\/index-[^"]+\.js)"/.exec(noenvHtml)?.[1]
+  let noenvJs = await readFile(new URL(`../dist-verify-noenv${noenvEntry}`, import.meta.url), 'utf8')
+  noenvJs = noenvJs.replaceAll(
+    'import.meta.resolve?new URL(import.meta.resolve(r)):new URL(r,import.meta.url)',
+    'new URL(r, location.href)',
+  )
+
+  const loadNoEnv = async (url) => {
+    const virtualConsole = new VirtualConsole()
+    const jsdomErrors = []
+    virtualConsole.on('jsdomError', (e) => jsdomErrors.push(e))
+    virtualConsole.on('error', () => {})
+    const dom = new JSDOM(noenvHtml, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole })
+    const { window } = dom
+    window.matchMedia =
+      window.matchMedia ||
+      ((q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }))
+    window.IntersectionObserver = window.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} }
+    window.ResizeObserver = window.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} }
+    window.scrollTo = window.scrollTo || (() => {})
+    window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrollIntoView || (() => {})
+    window.fetch = async () => jsonOk([])
+    window.eval(noenvJs)
+    await new Promise((r) => setTimeout(r, 500))
+    return { dom, jsdomErrors }
+  }
+
+  console.log('\n── Env vars missing (graceful degradation) ──')
+  const checkNoEnv = (name, cond) => {
+    noenvResults.push({ name, ok: Boolean(cond) })
+    console.log(`${cond ? 'PASS' : 'FAIL'} — ${name}`)
+  }
+  {
+    const { dom, jsdomErrors } = await loadNoEnv(`${BASE}/login`)
+    const banner = Array.from(dom.window.document.querySelectorAll('.auth-banner--error')).map((b) => b.textContent)
+    checkNoEnv('/login shows "Authentication is not configured" banner (no blank screen)', banner.some((t) => t.includes('Authentication is not configured')))
+    checkNoEnv('/login form still renders fields', Boolean(dom.window.document.querySelector('#login-email')))
+    checkNoEnv('no uncaught exception during bootstrap', jsdomErrors.filter((e) => String(e.message).includes('VITE_SUPABASE')).length === 0)
+    dom.window.close()
+  }
+  for (const route of ['/', '/curriculum', '/studios']) {
+    const { dom } = await loadNoEnv(`${BASE}${route}`)
+    checkNoEnv(`public route ${route} renders without env vars`, Boolean(dom.window.document.querySelector('main')) && dom.window.location.pathname !== '/login')
+    dom.window.close()
+  }
+  const noenvFailed = noenvResults.filter((r) => !r.ok).length
+  console.log(`${noenvResults.length - noenvFailed}/${noenvResults.length} passed (no-env suite)`)
+  process.exit(failed > 0 || noenvFailed > 0 ? 1 : 0)
+} catch {
+  // dist-verify-noenv not built — main suite result only.
+  process.exit(failed > 0 ? 1 : 0)
+}

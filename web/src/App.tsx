@@ -1,9 +1,10 @@
 import React, { Suspense, lazy, useEffect } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { AuthProvider } from './context/AuthContext'
 import { RequireAuth, RequireAdmin } from './components/auth/guards'
+import { ALLOW_PUBLIC_SIGNUP } from './config/auth'
 import { Navbar } from './components/Navbar'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
@@ -124,7 +125,12 @@ export const App: React.FC = () => {
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                     <Route path="/reset-password" element={<ResetPasswordPage />} />
-                    <Route path="/signup" element={<SignupPage />} />
+                    {/* /signup is invite-only by default: redirect at the ROUTE level so the URL and
+                        page title flip to /login instantly, before the lazy chunk even loads. */}
+                    <Route
+                      path="/signup"
+                      element={ALLOW_PUBLIC_SIGNUP ? <SignupPage /> : <Navigate to="/login" replace />}
+                    />
                     <Route
                       path="/mfa"
                       element={

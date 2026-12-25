@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "verify:auth": "vite build -c vite.config.verify.ts && node scripts/verify-auth-guards.mjs && rm -rf dist-verify"
+    "verify:auth": "VITE_SUPABASE_URL=https://mock-project.supabase.co VITE_SUPABASE_ANON_KEY=mock-key VITE_ALLOW_PUBLIC_SIGNUP=false VITE_SHOW_AUTH_NAV=true vite build -c vite.config.verify.ts && VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= VITE_ALLOW_PUBLIC_SIGNUP= VITE_REQUIRE_ADMIN_MFA= VITE_SHOW_AUTH_NAV= vite build -c vite.config.verify.ts --outDir dist-verify-noenv --emptyOutDir && node scripts/verify-auth-guards.mjs && rm -rf dist-verify dist-verify-noenv"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

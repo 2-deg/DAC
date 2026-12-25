@@ -1,113 +1,79 @@
-# Supabase + Netlify Setup Checklist — DAU Auth & Admin (Free Tier, $0)
+# Supabase + Netlify — Remaining Manual Steps (DAU Auth & Admin)
 
-Everything code-side is done. Complete these **manual** steps once, in order.
-Total time: ~15 minutes. Uses only free-tier features (no SMS MFA, no SAML, no add-ons).
+**Live status (updated):** the database migration, auth configuration, admin
+account creation, and admin promotion are **all done** on project
+`gxptylvlrszgndnmmois` ("2-deg's Project"). What remains is only Netlify-side
+plus first login — about 5 minutes.
 
----
+## ✅ Already done (no action needed)
 
-## 1 · Create the Supabase project (~2 min)
+- Migration applied & verified: `profiles` + `admin_audit_logs`, RLS default-deny
+  (3 policies), signup auto-profile trigger, role-guard trigger, `is_admin()` /
+  `is_admin_mfa()`, append-only audit log.
+- "Allow new users to sign up" → **OFF** (invite-only).
+- Site URL → `https://dac-k8us.netlify.app`; redirect allow-list exact, no wildcards.
+- Email confirmations required; TOTP MFA enabled; phone MFA / SAML off.
+- Admin user `jasveer95324@gmail.com` created (email confirmed) and promoted to
+  `role = 'admin'` — recorded in `admin_audit_logs` (`role_change: user → admin`).
 
-1. Go to [supabase.com/dashboard](https://supabase.com/dashboard) → **New project**.
-2. Name it (e.g. `dau-prod`), set a strong DB password (store it in a password manager — **not** in git), pick the region closest to your users.
-3. Free plan — no payment method needed.
+## 1 · Netlify env vars (~2 min)
 
-## 2 · Run the database migration (~1 min)
+**Site configuration → Environment variables** — add exactly:
 
-1. Open **SQL Editor** → **New query**.
-2. Paste the full contents of [`supabase/migrations/001_secure_auth_admin.sql`](../supabase/migrations/001_secure_auth_admin.sql) → **Run**.
-   - Idempotent — safe to re-run. It creates `profiles`, `admin_audit_logs`, RLS policies (default deny), the privilege-escalation trigger, the auto-profile trigger, and the `is_admin()` / `is_admin_mfa()` helpers.
+| Key | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | `https://gxptylvlrszgndnmmois.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4cHR5bHZscnN6Z25kbm1tb2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTYzMzQsImV4cCI6MjExMzc3MjMzNH0.6EuXaiObCCoc45VweENj52zKmXCgBs_NPZeCDOKtFCs` |
 
-## 3 · Configure Supabase Auth (all free) (~5 min)
+Both are public-by-design values (the anon key is protected by Postgres RLS).
+The newer `sb_publishable_…` key from Supabase → Settings → API keys works too.
+**Never** add the `service_role` / `sb_secret_…` key to Netlify or the frontend.
 
-**Authentication → Users → "Allow new users to sign up": OFF.**
-Only users you invite from the Dashboard can get accounts. (The app's `/signup` route is also disabled via `ALLOW_PUBLIC_SIGNUP = false`.)
+Optional flags (defaults are fine, all omitted = safest):
+- `VITE_ALLOW_PUBLIC_SIGNUP` — omit (false) keeps `/signup` redirecting to `/login`.
+- `VITE_REQUIRE_ADMIN_MFA` — omit (true) keeps the TOTP gate.
+- `VITE_SHOW_AUTH_NAV` — omit (false) keeps Sign In / Admin / Sign Out links
+  hidden (unlisted admin access; reach `/login` by URL). Set `true` to show them.
 
-**Authentication → Sign In / Providers → Email:**
-- ✅ **Confirm email** — ON.
-- **Minimum password length** — set to `12` (the UI enforces 12 too).
-- ✅ **Leaked password protection** — ON (free).
+## 2 · Deploy (~2 min)
 
-**Authentication → Factors (MFA):**
-- ✅ **TOTP (app-based)** — enabled (on by default; verify the toggle). No SMS anywhere.
+**Deploys → Clear cache and deploy site** so Vite bakes the env vars into the
+bundle. `netlify.toml` already ships the SPA fallback (`/* → /index.html 200`) and
+security headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin`, CSP with
+`connect-src 'self' https://*.supabase.co wss://*.supabase.co` and
+`img-src 'self' data: blob:` (TOTP QR). The console note about the Netlify badge
+iframe (`about:srcdoc`) is cosmetic — `script-src` is intentionally strict.
 
-**Authentication → URL Configuration:**
-- **Site URL:** `https://dac-k8us.netlify.app`
-- **Redirect URLs** — add exactly these (no wildcards!):
-  ```
-  https://dac-k8us.netlify.app
-  https://dac-k8us.netlify.app/login
-  https://dac-k8us.netlify.app/reset-password
-  http://localhost:5173/login
-  http://localhost:5173/reset-password
-  ```
+## 3 · Two dashboard-only auth settings (~1 min)
 
-**Authentication → Emails → Templates** (one-time, makes invites & resets land on the right page):
-- **Invite user** template — set the button link to:
-  ```
-  {{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&type=invite
-  ```
-- **Reset password** template — set the button link to:
-  ```
-  {{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&type=recovery
-  ```
-  (The app also passes its own `redirectTo` for resets, so recovery works even without this edit; the invite template edit is what makes invited admins land on a password-setup page.)
+Not exposed to the API connector — set in **Authentication → Sign In / Providers → Email**:
+- **Minimum password length** → `12` (currently 6).
+- **Leaked password protection** → ON.
 
-## 4 · Invite yourself & promote the first admin (~2 min)
+## 4 · First login & MFA enrollment (~2 min)
 
-1. **Authentication → Users → Add user → Send invitation** using your real email → accept the email → you'll land on `/reset-password` to set your password (min 12 chars).
-2. **SQL Editor** — run the "promote your first admin" snippet from the bottom of the migration (also printed here — substitute your email):
-   ```sql
-   UPDATE public.profiles
-      SET role = 'admin', updated_at = now()
-    WHERE lower(email) = lower('you@example.com');
-   ```
-3. Sign in on the site → you'll be routed through `/mfa` to enroll your authenticator (Google Authenticator, 1Password, Authy, Bitwarden — all work) → then `/admin` unlocks.
-4. Once **all** admins have TOTP enrolled, flip the MFA toggle inside the migration file: comment the `is_admin()` check in `enforce_role_change_security()` and uncomment the `is_admin_mfa()` block. Role changes then *require* a verified second factor at the database level.
+1. `https://dac-k8us.netlify.app/login` (nav links are hidden by default).
+2. Sign in → you are routed to `/mfa`.
+3. Scan the QR (or paste the manual secret) with any authenticator app → enter
+   the 6-digit code → `/admin` unlocks (Overview, Users, Content, Security & Settings).
 
-## 5 · Netlify (~5 min)
+## 5 · Rotate the admin password (recommended)
 
-**Site configuration → Environment variables** — add exactly these (values from **Supabase → Project Settings → API**):
-
-| Key | Value | Notes |
-|---|---|---|
-| `VITE_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` | public by design |
-| `VITE_SUPABASE_ANON_KEY` | `<anon/public key>` | public by design (protected by RLS) |
-| `VITE_ALLOW_PUBLIC_SIGNUP` | *(omit or `false`)* | invite-only default |
-| `VITE_REQUIRE_ADMIN_MFA` | *(omit or `true`)* | MFA gate on by default |
-
-> ⚠️ **Never** add the `service_role` key to Netlify's build env vars or anywhere in the frontend — anything with the `VITE_` prefix ships in the public bundle. If you ever need `service_role`, it belongs only in server-side functions.
-
-**Deploy:** push this branch → Netlify auto-deploys. `netlify.toml` already includes:
-- SPA fallback (`/* → /index.html 200`) so `/login`, `/mfa`, `/admin/*` survive hard refresh.
-- Security headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Strict-Transport-Security`, and a CSP whose `connect-src` allows `https://*.supabase.co wss://*.supabase.co` (optionally tighten to your exact project host after setup).
-
-**Verify after deploy:** visit `https://dac-k8us.netlify.app/admin` signed out → you should be redirected to `/login`.
+The initial password was shared through an insecure channel (chat), so change it
+soon after first login: go to `/forgot-password`, receive the reset email, and set
+a fresh 12+ character password. (Client flows enforce 12+; Supabase server
+minimum is still 6 until step 3 is done.)
 
 ## 6 · Free-tier pause reminder ⏸️
 
-Supabase **pauses free projects after 7 days of inactivity**. When paused, sign-in fails with a connection error and the admin Settings page shows "Auth service: Unreachable".
+Supabase pauses free projects after 7 days of inactivity. If sign-in fails with
+"Unreachable" (visible on `/admin/settings`), restore the project from the
+Supabase dashboard — or schedule a weekly health ping to keep it awake politely.
 
-- **Unpause:** Supabase Dashboard → your project → **Restore project** (~1 min, free).
-- **Keep it awake, cleanly:** schedule a weekly ping instead of a high-frequency hack. Example GitHub Action:
-  ```yaml
-  # .github/workflows/ping-supabase.yml
-  name: ping-supabase
-  on:
-    schedule:
-      - cron: "0 9 * * 1"   # Mondays 09:00 UTC
-  jobs:
-    ping:
-      runs-on: ubuntu-latest
-      steps:
-        - run: curl -fsS -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" "${{ secrets.SUPABASE_URL }}/auth/v1/health"
-  ```
-  Store `SUPABASE_URL` / `SUPABASE_ANON_KEY` as GitHub repo secrets (the anon key is public anyway). One request per week is the polite, low-traffic way to prevent pauses — or simply restore manually when you notice.
+## Later: tighten the MFA gate server-side
 
----
-
-## Security model recap
-
-- **Client-side guards (`RequireAuth` / `RequireAdmin`) are UX only.** Real security is enforced by **Postgres RLS**: default-deny policies, an `is_admin()` helper, a trigger that blocks non-admin role changes (even via direct API calls), a last-admin lockout guard at the DB level, and an append-only audit log readable only by admins.
-- Users can read/update only their own profile rows; roles can never be self-assigned.
-- Tokens are handled exclusively by supabase-js's built-in session storage — no manual `localStorage` tokens, no `dangerouslySetInnerHTML` in any new code.
-- The Content panel is read-only because content is static today; when content moves into Supabase, use the RLS template in migration section 7 (with the same `is_admin_mfa()` toggle pattern).
+Once every admin has TOTP enrolled, edit the role-guard trigger in
+`supabase/migrations/001_secure_auth_admin.sql`: comment the `is_admin()` check,
+uncomment the `is_admin_mfa()` block, re-run in the SQL Editor. Role changes then
+require a verified second factor (aal2) at the database level.

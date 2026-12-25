@@ -3,9 +3,11 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react
 import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { AuthProvider } from './context/AuthContext'
+import { useAuth } from './context/AuthContext'
 import { RequireAuth, RequireAdmin } from './components/auth/guards'
 import { ALLOW_PUBLIC_SIGNUP } from './config/auth'
 import { Navbar } from './components/Navbar'
+import { SiteFooter } from './components/SiteFooter'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage').then((m) => ({ default: m.CurriculumPage })))
@@ -64,11 +66,22 @@ const ROUTE_TITLES: Record<string, string> = {
 
 const RouteTitleUpdater: React.FC = () => {
   const { pathname } = useLocation()
+  const { loading: authLoading, session, isAdmin } = useAuth()
   useEffect(() => {
     if (!pathname.startsWith('/lesson/')) {
+      if (pathname.startsWith('/admin')) {
+        // Never flash an admin title while the guard is resolving, or when the
+        // visitor is unauthenticated / non-admin (they are about to be
+        // redirected to /login or the access-denied page).
+        if (authLoading) return
+        if (!session || !isAdmin) {
+          document.title = 'Sign In · Data Analytics Universe'
+          return
+        }
+      }
       document.title = ROUTE_TITLES[pathname] || 'Data Analytics Universe'
     }
-  }, [pathname])
+  }, [pathname, authLoading, session, isAdmin])
   return null
 }
 
@@ -174,7 +187,7 @@ export const App: React.FC = () => {
                     />
                   </Routes>
                 </main>
-                <footer className="field-footer"><span>DAU / DATA ANALYTICS UNIVERSE</span><Link to="/reference">Sources & datasets <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></Link></footer>
+                <SiteFooter />
               </Suspense>
             </ErrorBoundary>
           </div>

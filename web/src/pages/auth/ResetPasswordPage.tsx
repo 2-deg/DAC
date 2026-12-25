@@ -93,6 +93,7 @@ export const ResetPasswordPage: React.FC = () => {
   if (verifyState === 'checking') return <AuthLoader label="Verifying recovery link…" />
 
   return (
+    <div className="auth-page">
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-brand">
@@ -174,6 +175,7 @@ export const ResetPasswordPage: React.FC = () => {
           </>
         )}
       </div>
+    </div>
     </div>
   )
 }

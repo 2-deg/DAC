@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Search, SunMoon } from 'lucide-react'
+import { LogOut, Search, ShieldCheck, SunMoon, User } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { SHOW_AUTH_NAV } from '../config/auth'
@@ -9,15 +9,22 @@ import './field-shell.css'
 
 const destinations = [['/curriculum','Knowledge atlas'],['/studios','Studios'],['/workplace','Workplace'],['/assessments','Practice'],['/dashboard','Progress'],['/stories','Stories'],['/portfolio','Portfolio'],['/reference','Reference']]
 
+const MENU_ARROW = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
-  const { session, isAdmin, authAvailable, loading: authLoading, signOut } = useAuth()
+  const { session, user, isAdmin, loading: authLoading, signOut } = useAuth()
   const navigate = useNavigate()
   const [searchOpen,setSearchOpen] = useState(false)
   const menu = useRef<HTMLDetailsElement>(null)
   const summary = useRef<HTMLElement>(null)
+  const account = useRef<HTMLDetailsElement>(null)
+  const accountSummary = useRef<HTMLElement>(null)
   const {pathname} = useLocation()
-  useEffect(() => { if (menu.current) menu.current.open = false }, [pathname])
+  useEffect(() => {
+    if (menu.current) menu.current.open = false
+    if (account.current) account.current.open = false
+  }, [pathname])
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -28,17 +35,44 @@ export function Navbar() {
     window.addEventListener('keydown',key)
     return () => window.removeEventListener('keydown',key)
   },[])
+
+  const handleSignOut = () => {
+    if (menu.current) menu.current.open = false
+    if (account.current) account.current.open = false
+    void signOut().then(() => navigate('/', { replace: true }))
+  }
+
+  // Auth links wait for the initial session check (authLoading) so a signed-in
+  // user never sees a "Sign in" link flash before their account control appears.
+  const authUi = !authLoading && (session
+    ? (
+      <details className="field-account" ref={account} onKeyDown={e=>{if(e.key==='Escape' && account.current?.open){account.current.open=false;accountSummary.current?.focus()}}}>
+        <summary ref={el=>{accountSummary.current=el}} aria-label={user?.email ? `Account menu for ${user.email}` : 'Account menu'}>
+          <User size={15} aria-hidden="true"/>
+          <span className="acct-email">{user?.email ?? 'Account'}</span>
+        </summary>
+        <nav aria-label="Account">
+          {user?.email && <span className="field-account-email">{user.email}</span>}
+          {isAdmin && <NavLink to="/admin" onClick={()=>{if(account.current)account.current.open=false}}>Admin dashboard{MENU_ARROW}</NavLink>}
+          <button type="button" onClick={handleSignOut}>Sign out{MENU_ARROW}</button>
+        </nav>
+      </details>
+    )
+    : <Link to="/login" className="field-auth-pill">Sign in</Link>)
+
   return <header className="field-nav">
     <Link to="/" className="field-brand" aria-label="DAU / Data Analytics Universe home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M2 14h24M5.5 5.5l17 17m0-17-17 17" fill="none" stroke="currentColor" strokeWidth="1.4"/><circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" strokeWidth="1.4"/></svg><strong>DAU<span>. </span></strong><span>DATA ANALYTICS<br/>UNIVERSE</span></Link>
     <nav className="field-primary" aria-label="Primary">{destinations.slice(0,2).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
-    <div className="field-tools"><button type="button" aria-label="Open global search" onClick={()=>setSearchOpen(true)}><Search size={17}/></button><button type="button" aria-label={`Cycle theme, current theme ${theme}`} onClick={toggleTheme}><SunMoon size={17}/></button>
-      {SHOW_AUTH_NAV && authAvailable && !authLoading && (session
-        ? <>
-            {isAdmin && <Link to="/admin" className="field-auth-pill">Admin</Link>}
-            <button type="button" className="field-auth-pill" aria-label="Sign out of Data Analytics Universe" onClick={()=>{void signOut().then(()=>navigate('/',{replace:true}))}}>Sign Out</button>
-          </>
-        : <Link to="/login" className="field-auth-pill">Sign In</Link>)}
-      <details ref={menu} onKeyDown={e=>{if(e.key==='Escape' && menu.current?.open){menu.current.open=false;summary.current?.focus()}}}><summary ref={el=>{summary.current=el}}>Explore</summary><nav aria-label="All destinations">{destinations.map(([to,label])=><NavLink key={to} to={to} onClick={()=>{if(menu.current)menu.current.open=false}}>{label}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></NavLink>)}</nav></details>
+    <div className="field-tools"><button type="button" aria-label="Open global search" onClick={()=>setSearchOpen(true)}><Search size={17}/></button><button type="button" aria-label={`Cycle color theme — page content is currently ${theme} (header and footer are always dark)`} title={`Cycle color theme — currently ${theme}`} onClick={toggleTheme}><SunMoon size={17}/></button>
+      {SHOW_AUTH_NAV && authUi}
+      <details ref={menu} onKeyDown={e=>{if(e.key==='Escape' && menu.current?.open){menu.current.open=false;summary.current?.focus()}}}><summary ref={el=>{summary.current=el}}>Explore</summary><nav aria-label="All destinations">{destinations.map(([to,label])=><NavLink key={to} to={to} onClick={()=>{if(menu.current)menu.current.open=false}}>{label}{MENU_ARROW}</NavLink>)}
+        {SHOW_AUTH_NAV && !authLoading && (session
+          ? <>
+              {isAdmin && <NavLink to="/admin" onClick={()=>{if(menu.current)menu.current.open=false}}><ShieldCheck size={15} aria-hidden="true"/> Admin dashboard{MENU_ARROW}</NavLink>}
+              <button type="button" onClick={handleSignOut}><LogOut size={15} aria-hidden="true"/> Sign out{MENU_ARROW}</button>
+            </>
+          : <NavLink to="/login"><User size={15} aria-hidden="true"/> Sign in{MENU_ARROW}</NavLink>)}
+      </nav></details>
     </div><CommandSearch open={searchOpen} onClose={()=>setSearchOpen(false)}/>
   </header>
 }

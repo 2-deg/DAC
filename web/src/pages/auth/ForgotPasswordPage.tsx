@@ -25,6 +25,7 @@ export const ForgotPasswordPage: React.FC = () => {
   }
 
   return (
+    <div className="auth-page">
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-brand">
@@ -38,6 +39,17 @@ export const ForgotPasswordPage: React.FC = () => {
         <p className="auth-subtitle">
           Enter your account email and we&apos;ll send a secure recovery link.
         </p>
+
+        {!authAvailable && (
+          <div className="auth-banner auth-banner--error" role="alert">
+            <span aria-hidden="true">⚠️</span>
+            <span>
+              <strong>Authentication is not configured.</strong> Set{' '}
+              <code className="font-mono-code">VITE_SUPABASE_URL</code> and{' '}
+              <code className="font-mono-code">VITE_SUPABASE_ANON_KEY</code> to enable sign-in.
+            </span>
+          </div>
+        )}
 
         {sent ? (
           <>
@@ -88,6 +100,7 @@ export const ForgotPasswordPage: React.FC = () => {
           </>
         )}
       </div>
+    </div>
     </div>
   )
 }

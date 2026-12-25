@@ -152,8 +152,18 @@ console.log('── Unauthenticated (route guards) ──')
   const signupAdvert = Array.from(dom.window.document.querySelectorAll('a')).find((a) => a.textContent.includes('Create account'))
   check('login does NOT advertise signup (invite-only)', !signupAdvert)
   const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
-  check('navbar shows Sign In pill only', pills.includes('Sign In') && !pills.includes('Admin') && !pills.includes('Sign Out'))
-  check('theme toggle available on /login', Boolean(dom.window.document.querySelector('button[aria-label^="Cycle theme"]')))
+  check('navbar shows Sign in pill (logged out)', pills.includes('Sign in'))
+  check('no account dropdown / Sign out when logged out', !dom.window.document.querySelector('.field-account') && !pills.includes('Sign out'))
+  check('Explore menu offers Sign in when logged out', Boolean(dom.window.document.querySelector('header .field-tools details nav a[href="/login"]')))
+  check('footer offers Sign in when logged out', Boolean(dom.window.document.querySelector('footer a[href="/login"]')))
+  check('theme toggle describes the content theme', (dom.window.document.querySelector('button[aria-label^="Cycle color theme"]')?.getAttribute('aria-label') ?? '').includes('currently'))
+  dom.window.close()
+}
+// Title must never flash "Admin Overview" for unauthenticated /admin visitors.
+{
+  const dom = await loadRoute(`${BASE}/admin`)
+  const title = dom.window.document.title
+  check('unauth /admin title does not flash "Admin Overview"', !title.includes('Admin Overview') && title.includes('Sign In'))
   dom.window.close()
 }
 {
@@ -178,8 +188,9 @@ console.log('── Signed in (role + MFA gates) ──')
 {
   const dom = await loadRoute(`${BASE}/admin`, { aal: 'aal1', role: 'user' })
   check('non-admin at /admin sees "Access denied"', textOf(dom, 'h1') === 'Access denied')
-  const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
-  check('non-admin navbar has no Admin pill (has Sign Out)', !pills.includes('Admin') && pills.includes('Sign Out'))
+  const bodyText = dom.window.document.body.textContent
+  check('non-admin sees account control with their email (no Admin link)', bodyText.includes('admin@example.com') && !bodyText.includes('Admin dashboard'))
+  check('non-admin can Sign out from the header', Boolean(dom.window.document.querySelector('.field-account button')))
   dom.window.close()
 }
 {
@@ -195,6 +206,10 @@ console.log('── Signed in (role + MFA gates) ──')
   check('sidebar shows Admin Console nav', (sidebar ?? '').includes('Admin Console') && (sidebar ?? '').includes('Users'))
   const stats = Array.from(dom.window.document.querySelectorAll('.admin-stat-value')).map((s) => s.textContent)
   check('overview stat cards render with data', stats.length >= 5 && stats[0] === '1')
+  check('header account dropdown shows admin email', textOf(dom, '.field-account .acct-email') === 'admin@example.com')
+  check('header account dropdown offers Admin dashboard', Boolean(dom.window.document.querySelector('.field-account nav a[href="/admin"]')))
+  check('Explore menu offers Admin dashboard', Boolean(Array.from(dom.window.document.querySelectorAll('header .field-tools details nav a[href="/admin"]')).length))
+  check('footer offers Admin link for admins', Boolean(dom.window.document.querySelector('footer a[href="/admin"]')))
   dom.window.close()
 }
 {

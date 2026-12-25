@@ -147,6 +147,7 @@ export const MfaPage: React.FC = () => {
   const alreadyVerified = aal === 'aal2'
 
   return (
+    <div className="auth-page">
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-brand">
@@ -299,6 +300,7 @@ export const MfaPage: React.FC = () => {
         TOTP MFA is fully free-tier. Codes are generated offline by your app and verified by
         Supabase Auth — nothing is sent over SMS.
       </p>
+    </div>
     </div>
   )
 }

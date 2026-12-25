@@ -64,6 +64,7 @@ export const LoginPage: React.FC = () => {
   }
 
   return (
+    <div className="auth-page">
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-brand">
@@ -154,6 +155,7 @@ export const LoginPage: React.FC = () => {
         Protected by Postgres Row Level Security. Admin areas additionally require a
         two-factor authenticator code.
       </p>
+    </div>
     </div>
   )
 }

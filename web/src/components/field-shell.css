@@ -5,3 +5,14 @@
 .field-search{border-radius:1rem;box-shadow:0 20px 70px #080b164d}.field-search input{caret-color:var(--accent)}
 /* Subtle auth links (Sign In / Admin / Sign Out) — same pill language as the Explore menu. */
 .field-auth-pill{min-height:34px;display:inline-flex;align-items:center;padding-inline:.75rem;border:1px solid #555f81;border-radius:50px;color:#eff1ff;font:600 .72rem var(--font-sans);text-decoration:none;cursor:pointer;background:transparent}.field-auth-pill:hover{color:#c4baff;background:#171e35;border-color:#535d82}.field-auth-pill:focus-visible{outline:2px solid #cbc1ff;outline-offset:-2px}@media(max-width:355px){.field-auth-pill{padding-inline:.55rem}}
+/* Account control (signed-in header dropdown) — pill language matches Explore. */
+.field-account{position:relative;margin-left:.35rem}
+.field-account summary{gap:.4rem;cursor:pointer}
+.field-account .acct-email{display:inline-block;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field-tools .field-account nav{right:0;top:calc(100% + 8px);width:min(250px,calc(100vw - 2rem));z-index:60}
+.field-account-email{display:block;padding:.55rem .65rem;font:500 .72rem/1.4 var(--font-mono);color:#c1c8e2;border-bottom:1px solid #343e62;word-break:break-all}
+.field-tools details nav button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;min-height:44px;padding-inline:.65rem;border:0;border-bottom:1px solid #343e62;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.field-tools details nav button svg,.field-tools details nav a svg{flex-shrink:0}
+.field-tools details nav > :last-child{border-bottom:0}
+.field-auth-pill{margin-left:.35rem}
+@media(max-width:480px){.field-account .acct-email{display:none}.field-account summary{padding-inline:.6rem}}

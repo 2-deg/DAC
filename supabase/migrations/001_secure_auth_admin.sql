@@ -151,6 +151,20 @@ BEGIN
 
   IF NEW.role IS DISTINCT FROM OLD.role THEN
 
+    -- ─── SERVER-SIDE CONTEXT (no user JWT) ──────────────────────────────────
+    -- auth.uid() is NULL when there is no end-user JWT: Supabase SQL Editor,
+    -- dashboard operations, and service-role jobs. Those are trusted, privileged
+    -- contexts (the SQL Editor connects as the table owner and bypasses RLS), so
+    -- the guard must not fire there — otherwise admin promotion from the SQL
+    -- Editor would be impossible. This is NOT a client-side hole: every PostgREST
+    -- request carries a JWT. Anonymous-key requests (auth.uid() NULL) are still
+    -- blocked by the RLS UPDATE policy (id = auth.uid() OR is_admin() → false),
+    -- and authenticated users always have auth.uid() set, so the check below
+    -- fully applies to them.
+    IF auth.uid() IS NULL THEN
+      RETURN NEW;
+    END IF;
+
     -- ─── MFA REQUIREMENT TOGGLE ─────────────────────────────────────────────
     -- The active check below requires is_admin() (works before MFA enrollment).
     -- Once your admins have enrolled TOTP MFA, switch to the stricter gate by
@@ -400,10 +414,18 @@ GRANT  EXECUTE ON FUNCTION public.admin_log_action(text, text, uuid, jsonb) TO a
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- 8. PROMOTE YOUR FIRST ADMIN — run AFTER creating yourself via Dashboard invite
 --
+--   Easiest path: open supabase/promote_admin.sql (it already has the email
+--   filled in) and run it in the SQL Editor after creating that user in
+--   Authentication → Users. It is idempotent.
+--
+--   Or run the generic snippet below with your email substituted (matches
+--   case-insensitively). The role-guard trigger deliberately allows this when
+--   there is no user JWT (SQL Editor context): auth.uid() IS NULL → skip.
+--   Client requests always carry a JWT and stay fully guarded.
+--
 --   Step 1: Supabase Dashboard → Authentication → Users → "Add user" →
 --           "Send invitation", using your real email. Complete the invite email.
---   Step 2: Run exactly ONE of the snippets below in the SQL Editor with your
---           email substituted (matches case-insensitively):
+--   Step 2: Run exactly ONE of the snippets below in the SQL Editor:
 --
 --   UPDATE public.profiles
 --      SET role = 'admin', updated_at = now()

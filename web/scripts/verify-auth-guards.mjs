@@ -157,6 +157,10 @@ console.log('── Unauthenticated (route guards) ──')
   check('Explore menu offers Sign in when logged out', Boolean(dom.window.document.querySelector('header .field-tools details nav a[href="/login"]')))
   check('footer offers Sign in when logged out', Boolean(dom.window.document.querySelector('footer a[href="/login"]')))
   check('theme toggle describes the content theme', (dom.window.document.querySelector('button[aria-label^="Cycle color theme"]')?.getAttribute('aria-label') ?? '').includes('currently'))
+  const envBanner = Array.from(dom.window.document.querySelectorAll('.auth-banner--error')).map((b) => b.textContent).find((t) => t.includes('Authentication is not configured'))
+  check('no "not configured" banner when env vars are present', !envBanner)
+  const submitBtn = Array.from(dom.window.document.querySelectorAll('button')).find((b) => b.textContent.includes('Sign in'))
+  check('login submit button is ENABLED when env vars are present', Boolean(submitBtn) && !submitBtn.disabled)
   dom.window.close()
 }
 // Title must never flash "Admin Overview" for unauthenticated /admin visitors.

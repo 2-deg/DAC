@@ -1,84 +1,82 @@
-# Supabase + Netlify — Remaining Manual Steps (DAU Auth & Admin)
+# Supabase + Netlify — Final Go-Live Steps (DAU Auth & Admin)
 
-**Live status (updated):** the database migration, auth configuration, admin
-account creation, and admin promotion are **all done** on project
-`gxptylvlrszgndnmmois` ("2-deg's Project"). What remains is only Netlify-side
-plus first login — about 5 minutes.
+**Diagnosis (audited):** the repository code and build config are verified
+correct — the live "Authentication is not configured" banner means the two
+Netlify environment variables are not yet present in the production build
+(not set, not enabled for Production, or the site was not rebuilt after
+setting them). Vite bakes `VITE_*` variables in **at build time**, so a
+"Clear cache and deploy site" run after adding them is mandatory.
 
-## ✅ Already done (no action needed)
+Repo audit results:
+- ✅ The only env reads are `import.meta.env.VITE_SUPABASE_URL` and
+  `import.meta.env.VITE_SUPABASE_ANON_KEY` (`web/src/lib/supabase.ts`) — no
+  `process.env`, no `NEXT_PUBLIC_*`, no mismatched names.
+- ✅ `.env.example` lists exactly those names; `.env` / `.env.*` are gitignored
+  (only `.env.example` is tracked).
+- ✅ No hardcoded URL / key / password / `service_role` anywhere in the repo.
+- ✅ No `envPrefix` or `define` overrides in `vite.config.ts` — default `VITE_`
+  inlining intact.
+- ✅ `netlify.toml` contains **no** `VITE_*` entries — it cannot override or
+  shadow Dashboard variables.
+- ✅ CSP: `connect-src 'self' https://*.supabase.co wss://*.supabase.co` and
+  `img-src 'self' data: blob:` (TOTP QR) — auth + realtime work in production.
+- ✅ SPA fallback (`/* /index.html 200` + `public/_redirects`) covers `/login`,
+  `/mfa`, `/admin`, `/forgot-password`, `/reset-password` on hard refresh.
+- ✅ Verified locally: a production build with placeholder env vars inlines both
+  values into the bundle, the banner disappears, and the Sign in button enables
+  (covered by automated checks). Without vars the build still succeeds and the
+  pages degrade to the clear banner (never a blank screen).
+- ✅ `/forgot-password` shows the same banner as `/login` when unconfigured.
 
-- Migration applied & verified: `profiles` + `admin_audit_logs`, RLS default-deny
-  (3 policies), signup auto-profile trigger, role-guard trigger, `is_admin()` /
-  `is_admin_mfa()`, append-only audit log.
-- "Allow new users to sign up" → **OFF** (invite-only).
-- Site URL → `https://dac-k8us.netlify.app`; redirect allow-list exact, no wildcards.
-- Email confirmations required; TOTP MFA enabled; phone MFA / SAML off.
-- Admin user `jasveer95324@gmail.com` created (email confirmed) and promoted to
-  `role = 'admin'` — recorded in `admin_audit_logs` (`role_change: user → admin`).
+## Step 1 · Copy the values from Supabase (~1 min)
 
-## 1 · Netlify env vars (~2 min)
+Supabase Dashboard → project **2-deg's Project** → **Project Settings → API**:
+- **Project URL** → `https://gxptylvlrszgndnmmois.supabase.co`
+- **anon / publishable** key (Project Settings → **API Keys**) → copy the
+  public anon key (legacy `eyJ…` anon key or the newer `sb_publishable_…` —
+  either works; both are public-by-design, guarded by RLS).
 
-**Site configuration → Environment variables** — add exactly:
+Never copy the `service_role` / `sb_secret_…` key. Nothing secret ever goes
+into the frontend.
 
-| Key | Value |
-|---|---|
-| `VITE_SUPABASE_URL` | `https://gxptylvlrszgndnmmois.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4cHR5bHZscnN6Z25kbm1tb2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTYzMzQsImV4cCI6MjExMzc3MjMzNH0.6EuXaiObCCoc45VweENj52zKmXCgBs_NPZeCDOKtFCs` |
+## Step 2 · Add them in Netlify (~2 min)
 
-Both are public-by-design values (the anon key is protected by Postgres RLS).
-The newer `sb_publishable_…` key from Supabase → Settings → API keys works too.
-**Never** add the `service_role` / `sb_secret_…` key to Netlify or the frontend.
+Netlify → **Site configuration → Environment variables → Add a variable**:
+- Key: `VITE_SUPABASE_URL` · Value: the Project URL from step 1
+- Key: `VITE_SUPABASE_ANON_KEY` · Value: the anon key from step 1
 
-Optional flags (defaults are fine, all omitted = safest):
-- `VITE_ALLOW_PUBLIC_SIGNUP` — omit (false) keeps `/signup` redirecting to `/login`.
-- `VITE_REQUIRE_ADMIN_MFA` — omit (true) keeps the TOTP gate.
-- `VITE_SHOW_AUTH_NAV` — omit (true) keeps the **visible** Sign in / Account /
-  Admin links in the header, Explore menu, and footer. Set to `false` to hide
-  them again (unlisted admin access — `/login` and `/admin` stay reachable by
-  URL either way). Toggle lives in `web/src/config/auth.ts`.
+Make sure both are **enabled for the Production context** (and Build scope —
+the default). No other variables are required; optional flags:
+- `VITE_ALLOW_PUBLIC_SIGNUP` — omit (invite-only default).
+- `VITE_REQUIRE_ADMIN_MFA` — omit (TOTP gate on).
+- `VITE_SHOW_AUTH_NAV` — omit (auth links visible).
 
-## 2 · Deploy (~2 min)
+## Step 3 · Rebuild (~2 min)
 
-**Deploys → Clear cache and deploy site** so Vite bakes the env vars into the
-bundle. `netlify.toml` already ships the SPA fallback (`/* → /index.html 200`) and
-security headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
-`Referrer-Policy: strict-origin-when-cross-origin`, CSP with
-`connect-src 'self' https://*.supabase.co wss://*.supabase.co` and
-`img-src 'self' data: blob:` (TOTP QR). The console note about the Netlify badge
-iframe (`about:srcdoc`) is cosmetic — `script-src` is intentionally strict.
+Netlify → **Deploys → Trigger deploy → Clear cache and deploy site**.
+Vite inlines env vars at build time, so the banner disappears only after this
+rebuild. Verify: open the site → `Sign in` (header/Explore/footer) → the form
+is enabled with no banner.
 
-## 3 · Two dashboard-only auth settings (~1 min)
+## Already done — no action needed
 
-Not exposed to the API connector — set in **Authentication → Sign In / Providers → Email**:
-- **Minimum password length** → `12` (currently 6).
-- **Leaked password protection** → ON.
+- ✅ Database migration applied live (profiles, audit log, RLS, triggers, helpers).
+- ✅ Auth config: signup disabled, Site URL + exact redirect allow-list, TOTP on.
+- ✅ **`jasveer95324@gmail.com` already exists** (email confirmed) and is already
+  `role = 'admin'` (recorded in `admin_audit_logs`) — you do **not** need to
+  create the user or run the promotion SQL again.
+- ⚠️ Password rotation recommended: the initial admin password was shared
+  through chat. After first login, change it via `/forgot-password` (email
+  reset flow, 12+ characters), or set a new one from Dashboard →
+  Authentication → Users → the user row.
 
-## 4 · First login & MFA enrollment (~2 min)
+## After go-live (recommended)
 
-1. Open `https://dac-k8us.netlify.app` and click **Sign in** in the header,
-   the Explore menu, or the footer (or go straight to `/login`).
-2. Sign in → you are routed to `/mfa`.
-3. Scan the QR (or paste the manual secret) with any authenticator app → enter
-   the 6-digit code → `/admin` unlocks (Overview, Users, Content, Security & Settings).
-   Once signed in, the header shows your email with an **Admin dashboard** link
-   and **Sign out**.
-
-## 5 · Rotate the admin password (recommended)
-
-The initial password was shared through an insecure channel (chat), so change it
-soon after first login: go to `/forgot-password`, receive the reset email, and set
-a fresh 12+ character password. (Client flows enforce 12+; Supabase server
-minimum is still 6 until step 3 is done.)
-
-## 6 · Free-tier pause reminder ⏸️
-
-Supabase pauses free projects after 7 days of inactivity. If sign-in fails with
-"Unreachable" (visible on `/admin/settings`), restore the project from the
-Supabase dashboard — or schedule a weekly health ping to keep it awake politely.
-
-## Later: tighten the MFA gate server-side
-
-Once every admin has TOTP enrolled, edit the role-guard trigger in
-`supabase/migrations/001_secure_auth_admin.sql`: comment the `is_admin()` check,
-uncomment the `is_admin_mfa()` block, re-run in the SQL Editor. Role changes then
-require a verified second factor (aal2) at the database level.
+- Supabase Dashboard → Authentication → Sign In / Providers → Email:
+  **Minimum password length → 12**, **Leaked password protection → ON**
+  (dashboard-only toggles).
+- First admin login: `Sign in` → `/mfa` → scan the QR with any authenticator
+  app → `/admin` unlocks.
+- Free-tier pause: Supabase pauses free projects after 7 days of inactivity —
+  restore from the dashboard if sign-in ever reports "Unreachable"
+  (visible on `/admin/settings`).

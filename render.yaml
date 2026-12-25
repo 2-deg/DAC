@@ -1,3 +1,16 @@
+# Render blueprint for DAU — https://render.com/docs/blueprint-spec
+#
+# Deploy: Render → New → Blueprint → point at this repository. Render reads
+# this file, prompts you for the two `sync: false` variables below, and builds.
+#
+# When prompted for the sync:false variables, enter the public-by-design values:
+#   VITE_SUPABASE_URL      → https://gxptylvlrszgndnmmois.supabase.co
+#   VITE_SUPABASE_ANON_KEY → the anon / publishable key
+#                            (Supabase → Project Settings → API keys —
+#                             NOT the service_role / secret key)
+# They are kept out of git on principle. The production build fails with a
+# clear fix-it message if they are missing, exactly like on Netlify — so a
+# broken login can never ship silently here either.
 services:
   - type: web
     name: data-analytics-universe
@@ -8,17 +21,39 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
     headers:
       - path: /*.wasm
         name: Content-Type
         value: application/wasm
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
       - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains; preload
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     routes:
+      # SPA fallback: existing static files (JS bundles, wasm, datasets) are
+      # served first; everything else falls back to the app shell so /login,
+      # /mfa, /admin, /forgot-password, /reset-password survive hard refresh.
       - type: rewrite
         source: /*
         destination: /index.html

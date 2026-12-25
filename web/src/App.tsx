@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
+import { AuthProvider } from './context/AuthContext'
+import { RequireAuth, RequireAdmin } from './components/auth/guards'
 import { Navbar } from './components/Navbar'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
@@ -15,6 +17,17 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then((m) => ({ 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
 const ReferencePage = lazy(() => import('./pages/ReferencePage').then((m) => ({ default: m.ReferencePage })))
 
+const LoginPage = lazy(() => import('./pages/auth/LoginPage'))
+const SignupPage = lazy(() => import('./pages/auth/SignupPage'))
+const MfaPage = lazy(() => import('./pages/auth/MfaPage'))
+const ForgotPasswordPage = lazy(() => import('./pages/auth/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('./pages/auth/ResetPasswordPage'))
+
+const AdminLayout = lazy(() => import('./admin/AdminLayout'))
+const AdminOverviewPage = lazy(() => import('./admin/OverviewPage'))
+const AdminUsersPage = lazy(() => import('./admin/UsersPage'))
+const AdminContentPage = lazy(() => import('./admin/ContentPage'))
+const AdminSettingsPage = lazy(() => import('./admin/SettingsPage'))
 const ConceptIndex = lazy(() => import('./concepts/ConceptIndex'))
 const SignalAtlas = lazy(() => import('./concepts/SignalAtlas'))
 const DecisionLedger = lazy(() => import('./concepts/DecisionLedger'))
@@ -37,6 +50,15 @@ const ROUTE_TITLES: Record<string, string> = {
   '/portfolio': 'Portfolio Projects · Data Analytics Universe',
   '/dashboard': 'Learning Dashboard · Data Analytics Universe',
   '/reference': 'Datasets, Sources & Reference · Data Analytics Universe',
+  '/login': 'Sign In · Data Analytics Universe',
+  '/signup': 'Create Account · Data Analytics Universe',
+  '/mfa': 'Two-Factor Authentication · Data Analytics Universe',
+  '/forgot-password': 'Password Recovery · Data Analytics Universe',
+  '/reset-password': 'Reset Password · Data Analytics Universe',
+  '/admin': 'Admin Overview · Data Analytics Universe',
+  '/admin/users': 'Admin Users · Data Analytics Universe',
+  '/admin/content': 'Admin Content · Data Analytics Universe',
+  '/admin/settings': 'Admin Security & Settings · Data Analytics Universe',
 }
 
 const RouteTitleUpdater: React.FC = () => {
@@ -59,7 +81,8 @@ export const App: React.FC = () => {
   return (
     <ThemeProvider>
       <ProgressProvider>
-        <BrowserRouter>
+        <AuthProvider>
+          <BrowserRouter>
           <RouteTitleUpdater />
           <a
             href="#main-content"
@@ -97,6 +120,33 @@ export const App: React.FC = () => {
                     <Route path="/portfolio" element={<PortfolioPage />} />
                     <Route path="/dashboard" element={<DashboardPage />} />
                     <Route path="/reference" element={<ReferencePage />} />
+                    {/* ── Auth flows (UX layer; real security lives in RLS) ── */}
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                    <Route path="/reset-password" element={<ResetPasswordPage />} />
+                    <Route path="/signup" element={<SignupPage />} />
+                    <Route
+                      path="/mfa"
+                      element={
+                        <RequireAuth>
+                          <MfaPage />
+                        </RequireAuth>
+                      }
+                    />
+                    {/* ── Admin console (session + role admin [+ MFA] enforced) ── */}
+                    <Route
+                      path="/admin"
+                      element={
+                        <RequireAdmin>
+                          <AdminLayout />
+                        </RequireAdmin>
+                      }
+                    >
+                      <Route index element={<AdminOverviewPage />} />
+                      <Route path="users" element={<AdminUsersPage />} />
+                      <Route path="content" element={<AdminContentPage />} />
+                      <Route path="settings" element={<AdminSettingsPage />} />
+                    </Route>
                     <Route
                       path="*"
                       element={
@@ -125,7 +175,8 @@ export const App: React.FC = () => {
             } />
           </Routes>
         </BrowserRouter>
-      </ProgressProvider>
+      </AuthProvider>
+    </ProgressProvider>
     </ThemeProvider>
   )
 }

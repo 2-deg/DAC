@@ -6,6 +6,9 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# ── SPA fallback ─────────────────────────────────────────────────────────────
+# Client-side routes (/login, /mfa, /admin, /lesson/:id, …) survive hard refresh
+# because every path serves the SPA shell with a 200.
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -22,8 +25,22 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# ── Security headers (all routes) ────────────────────────────────────────────
+# CSP notes:
+#   • connect-src covers the Supabase project REST/Auth/Realtime endpoints
+#     (https + wss). Replace *.supabase.co with your exact project host to
+#     tighten further, e.g. https://abcd1234.supabase.co wss://abcd1234.supabase.co
+#   • 'wasm-unsafe-eval' is required by sql.js (the in-browser SQLite studio).
+#   • style-src 'unsafe-inline' is required by React inline styles + KaTeX.
+#   • img-src data: covers the TOTP enrollment QR code (an SVG data URI).
+#   • worker-src blob: covers Mermaid's layout workers in diagram-heavy lessons.
+#   • frame-ancestors 'none' + X-Frame-Options DENY blocks clickjacking.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"

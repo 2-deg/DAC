@@ -1,5 +1,7 @@
 import { useState, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { REQUIRE_AUTH_FOR_CONTENT } from '../config/access'
 import './signal-home.css'
 
 const fields = [
@@ -32,6 +34,14 @@ function SceneLabel({ index, children }: { index: string; children: string }) {
 }
 
 export default function SignalHome() {
+  const { loading: authLoading, session } = useAuth()
+  // Learning CTAs: signed-out visitors go to /login first (with a validated
+  // ?next= round-trip back to their target and the content-gate message on
+  // the login page); signed-in visitors — and the brief auth-loading window,
+  // where RequireContent decides without flashing — go straight through.
+  const needsSignIn = REQUIRE_AUTH_FOR_CONTENT && !authLoading && !session
+  const contentLink = (target: string) =>
+    needsSignIn ? `/login?next=${encodeURIComponent(target)}` : target
   const [field, chooseField] = useState(0)
   const [lab, chooseLab] = useState(0)
   const [rate, chooseRate] = useState(false)
@@ -51,7 +61,7 @@ export default function SignalHome() {
           <SceneLabel index="01">THE INTERACTIVE LEARNING UNIVERSE</SceneLabel>
           <h1 id="signal-title">Find the<br/><em>signal.</em></h1>
           <p>Learn data analytics by doing it. Connect mathematics, statistics, spreadsheets, SQL, Python, data engineering, visualization, and business intelligence.</p>
-          <div className="signal-actions"><Link className="signal-cta" to="/curriculum">Explore the curriculum <SignalArrow direction="diagonal"/></Link><a className="signal-text-link" href="#connections">See how it connects <SignalArrow direction="down"/></a></div>
+          <div className="signal-actions"><Link className="signal-cta" to={contentLink('/curriculum')}>Explore the curriculum <SignalArrow direction="diagonal"/></Link><a className="signal-text-link" href="#connections">See how it connects <SignalArrow direction="down"/></a></div>{needsSignIn && <p className="signal-auth-note" role="note">🔒 Lessons and laboratories require sign-in — you’ll be returned here after signing in.</p>}
         </div>
         <div className="signal-coordinate" aria-hidden="true"><span>✦</span><i/> <div>FIG. 01<br/><strong>SIGNAL FIELD</strong></div></div>
       </div>
@@ -64,7 +74,7 @@ export default function SignalHome() {
           <h2 id="signal-connections">Not a checklist.<br/>A <em>constellation.</em></h2>
           <p>Skills don’t live in isolation. Select a discipline to see where it takes you, or map the full route from fundamentals to advanced practice.</p>
           <div className="signal-fields" role="group" aria-label="Choose a discipline">{fields.map(([name], i)=><button key={name} type="button" aria-pressed={i===field} onClick={()=>chooseField(i)}>{name}</button>)}</div>
-          <div className="signal-field-detail" aria-live="polite"><p><strong>{current[0]}.</strong> {current[1]}</p><Link className="signal-text-link" to={`/lesson/${current[2]}`}>Open sample lesson <SignalArrow direction="diagonal"/></Link></div>
+          <div className="signal-field-detail" aria-live="polite"><p><strong>{current[0]}.</strong> {current[1]}</p><Link className="signal-text-link" to={contentLink(`/lesson/${current[2]}`)}>Open sample lesson <SignalArrow direction="diagonal"/></Link></div>
         </div>
         <div className="signal-network" aria-hidden="true"><svg viewBox="0 0 520 470">
           <defs><radialGradient id="signal-node"><stop stopColor="#f0edff"/><stop offset="1" stopColor="#b2a5f7"/></radialGradient></defs>
@@ -83,20 +93,20 @@ export default function SignalHome() {
         <div className="signal-lab-instrument"><div className="signal-lab-selector" role="group" aria-label="Choose a laboratory">{labs.map(({name},i)=><button key={name} type="button" aria-pressed={i===lab} onClick={()=>chooseLab(i)}><span>0{i+1}</span>{name}<SignalArrow/></button>)}</div>
           <div className="signal-lab-stage" aria-live="polite"><div className="signal-instrument-head"><span><i/> ILLUSTRATIVE LAB PREVIEW</span><span>0{lab+1} / 06</span></div>
             <div className="signal-lab-graph" aria-hidden="true"><svg viewBox="0 0 480 220" preserveAspectRatio="none"><defs><linearGradient id="signal-trace"><stop stopColor="#5c7eff"/><stop offset="1" stopColor="#b9f2ff"/></linearGradient></defs><path key={laboratory.id} d={laboratory.shape} pathLength="1" fill="none" stroke="url(#signal-trace)" strokeWidth="2.5" vectorEffect="non-scaling-stroke"/></svg><code>{laboratory.snippet.join('\n')}</code></div>
-            <div className="signal-lab-description"><p>{laboratory.prompt}</p><Link className="signal-text-link" to={`/studios?tab=${laboratory.id}`}>Open {laboratory.name} lab <SignalArrow direction="diagonal"/></Link></div>
+            <div className="signal-lab-description"><p>{laboratory.prompt}</p><Link className="signal-text-link" to={contentLink(`/studios?tab=${laboratory.id}`)}>Open {laboratory.name} lab <SignalArrow direction="diagonal"/></Link></div>
           </div>
         </div>
       </div>
     </section>
 
     <section className="signal-case" aria-labelledby="signal-case-title"><div className="signal-wrapper signal-case-grid">
-      <div><SceneLabel index="04">THE VIRTUAL WORKPLACE</SceneLabel><h2 id="signal-case-title">Real decisions.<br/><em>Messy data.</em></h2><p>A stakeholder asks which checkout performs better. Before you answer, decide what “better” means. Then take on a case in the virtual analyst workplace.</p><Link className="signal-cta" to="/workplace">Enter the workplace <SignalArrow direction="diagonal"/></Link></div>
+      <div><SceneLabel index="04">THE VIRTUAL WORKPLACE</SceneLabel><h2 id="signal-case-title">Real decisions.<br/><em>Messy data.</em></h2><p>A stakeholder asks which checkout performs better. Before you answer, decide what “better” means. Then take on a case in the virtual analyst workplace.</p><Link className="signal-cta" to={contentLink('/workplace')}>Enter the workplace <SignalArrow direction="diagonal"/></Link></div>
       <figure className="signal-comparison"><figcaption><span>DECISION SIMULATOR</span><strong>Which checkout leads?</strong></figcaption>
         <div className="signal-metric" role="group" aria-label="Comparison metric"><button type="button" aria-pressed={!rate} onClick={()=>chooseRate(false)}>Completed orders</button><button type="button" aria-pressed={rate} onClick={()=>chooseRate(true)}>Conversion rate</button></div>
         <div className="signal-bars" aria-label="Illustrative checkout comparison">{([['A',120,200],['B',90,100]] as const).map(([key,done,total])=><div key={key}><span>Checkout {key}</span><div className="signal-bar-track"><i style={{width:`${rate ? done/total*100 : done/150*100}%`}}/></div><strong>{rate ? `${done/total*100}%` : done}</strong></div>)}</div>
         <p aria-live="polite">{rate ? 'B converts better: 90 of 100 sessions vs. 120 of 200 for A.' : 'A records 30 more orders, but also has twice as many sessions.'}</p><small>Illustrative counts, not production data.</small>
       </figure>
     </div></section>
-    <section className="signal-end"><div className="signal-wrapper"><SceneLabel index="05">THE NEXT MOVE</SceneLabel><h2>Start with<br/><em>one question.</em></h2><Link className="signal-cta" to="/curriculum">Find your starting point <SignalArrow direction="diagonal"/></Link><Link className="signal-text-link" to="/portfolio">See portfolio projects <SignalArrow/></Link></div></section>
+    <section className="signal-end"><div className="signal-wrapper"><SceneLabel index="05">THE NEXT MOVE</SceneLabel><h2>Start with<br/><em>one question.</em></h2><Link className="signal-cta" to={contentLink('/curriculum')}>Find your starting point <SignalArrow direction="diagonal"/></Link><Link className="signal-text-link" to={contentLink('/portfolio')}>See portfolio projects <SignalArrow/></Link></div></section>
   </div>
 }

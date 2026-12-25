@@ -80,7 +80,7 @@ export const ReferencePage: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter datasets or sources (e.g. orders, SRC-001)..."
-          className="w-full md:w-80 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+          className="w-full md:w-96 min-w-0 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
         />
       </div>
 

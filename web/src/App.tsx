@@ -4,7 +4,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { ProgressProvider } from './context/ProgressContext'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/AuthContext'
-import { RequireAuth, RequireAdmin } from './components/auth/guards'
+import { RequireAuth, RequireAdmin, RequireContent, LessonGate } from './components/auth/guards'
 import { ALLOW_PUBLIC_SIGNUP } from './config/auth'
 import { Navbar } from './components/Navbar'
 import { SiteFooter } from './components/SiteFooter'
@@ -85,17 +85,27 @@ const RouteTitleUpdater: React.FC = () => {
   return null
 }
 
+/** Layout-preserving skeleton for lazy route chunks — no full-page text flash. */
 const PageLoader = () => (
-  <div className="max-w-4xl mx-auto px-4 py-20 text-center text-sm text-[var(--text-muted)] animate-pulse">
-    Loading studio...
+  <div className="max-w-6xl mx-auto px-4 py-10" role="status" aria-busy="true" aria-label="Loading">
+    <div className="space-y-4 animate-pulse" aria-hidden="true">
+      <div className="h-10 w-2/3 max-w-md rounded-xl bg-[var(--accent-soft)]" />
+      <div className="h-5 w-1/2 max-w-sm rounded-lg bg-[var(--bg-secondary)]" />
+      <div className="grid sm:grid-cols-2 gap-4 pt-2">
+        <div className="h-40 rounded-2xl bg-[var(--bg-secondary)]" />
+        <div className="h-40 rounded-2xl bg-[var(--bg-secondary)]" />
+      </div>
+      <div className="h-24 rounded-2xl bg-[var(--bg-secondary)]" />
+    </div>
+    <span className="sr-only">Loading…</span>
   </div>
 )
 
 export const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <ProgressProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <ProgressProvider>
           <BrowserRouter>
           <RouteTitleUpdater />
           <a
@@ -124,16 +134,19 @@ export const App: React.FC = () => {
               <Suspense fallback={<main id="main-content" tabIndex={-1} className="flex-1"><PageLoader /></main>}>
                 <main id="main-content" tabIndex={-1} className="flex-1 outline-none page-enter">
                   <Routes>
+                    {/* ── Public: landing preview, auth flows, 404 ── */}
                     <Route path="/" element={<SignalHome />} />
-                    <Route path="/curriculum" element={<CurriculumPage />} />
-                    <Route path="/lesson/:id" element={<LessonStudioPage />} />
-                    <Route path="/studios" element={<StudiosPage />} />
-                    <Route path="/workplace" element={<WorkplacePage />} />
-                    <Route path="/stories" element={<StoriesPage />} />
-                    <Route path="/assessments" element={<AssessmentsPage />} />
-                    <Route path="/portfolio" element={<PortfolioPage />} />
-                    <Route path="/dashboard" element={<DashboardPage />} />
-                    <Route path="/reference" element={<ReferencePage />} />
+                    {/* ── Learning content: requires sign-in (see config/access.ts).
+                        While auth initializes a skeleton renders — no content flash. ── */}
+                    <Route path="/curriculum" element={<RequireContent><CurriculumPage /></RequireContent>} />
+                    <Route path="/lesson/:id" element={<LessonGate><LessonStudioPage /></LessonGate>} />
+                    <Route path="/studios" element={<RequireContent><StudiosPage /></RequireContent>} />
+                    <Route path="/workplace" element={<RequireContent><WorkplacePage /></RequireContent>} />
+                    <Route path="/stories" element={<RequireContent><StoriesPage /></RequireContent>} />
+                    <Route path="/assessments" element={<RequireContent><AssessmentsPage /></RequireContent>} />
+                    <Route path="/portfolio" element={<RequireContent><PortfolioPage /></RequireContent>} />
+                    <Route path="/dashboard" element={<RequireContent><DashboardPage /></RequireContent>} />
+                    <Route path="/reference" element={<RequireContent><ReferencePage /></RequireContent>} />
                     {/* ── Auth flows (UX layer; real security lives in RLS) ── */}
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -194,8 +207,8 @@ export const App: React.FC = () => {
             } />
           </Routes>
         </BrowserRouter>
+        </ProgressProvider>
       </AuthProvider>
-    </ProgressProvider>
     </ThemeProvider>
   )
 }

@@ -18,15 +18,15 @@ const ALL_MCQS: McqItem[] = [
   ...(expanded.extra_mcqs as McqItem[]),
 ]
 
-export const QuickKnowledgeCheck: React.FC<{ lessonId: string; moduleId: string }> = ({ lessonId, moduleId }) => {
+export const QuickKnowledgeCheck: React.FC<{ lessonId: string; moduleId: string }> = ({ lessonId }) => {
   const { state, recordMcqAnswer } = useProgress()
   const shortL = lessonId.split('-').pop() || lessonId
 
-  // Match exact lesson_id first, or fall back to 1 question from the same module
-  let matched = ALL_MCQS.filter((q) => q.lesson_id === lessonId || q.lesson_id === shortL)
-  if (matched.length === 0) {
-    matched = ALL_MCQS.filter((q) => q.question_id.includes(moduleId)).slice(0, 1)
-  }
+  // Match ONLY this lesson (canonical full id or its short form). Never fall
+  // back to other lessons' questions — a module-level fallback used to leak the
+  // previous lesson's quiz (and its answered state) onto lessons without their
+  // own questions. No match → render nothing.
+  const matched = ALL_MCQS.filter((q) => q.lesson_id === lessonId || q.lesson_id === shortL)
   if (matched.length === 0) return null
 
   return (

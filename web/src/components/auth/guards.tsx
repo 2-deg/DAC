@@ -2,6 +2,7 @@ import React from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { REQUIRE_ADMIN_MFA } from '../../config/auth'
+import { REQUIRE_AUTH_FOR_CONTENT, isFreePreviewLesson } from '../../config/access'
 /**
  * UX-only route guard. Real security is enforced by Postgres RLS in
  * supabase/migrations/001_secure_auth_admin.sql — this component can never
@@ -82,4 +83,31 @@ export const RequireAdmin: React.FC<{ children: React.ReactNode }> = ({ children
     return <Navigate to={`/mfa?next=${encodeURIComponent(next)}`} replace />
   }
   return <>{children}</>
+}
+
+/**
+ * Gate for learning content (curriculum, lessons, studios, workplace, …).
+ * Honors REQUIRE_AUTH_FOR_CONTENT and the free-preview lesson allowlist.
+ * While auth initializes it renders the loading skeleton — protected content
+ * is never flashed before a redirect decision is made.
+ */
+export const RequireContent: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { loading, session } = useAuth()
+  const location = useLocation()
+
+  if (!REQUIRE_AUTH_FOR_CONTENT) return <>{children}</>
+  if (loading) return <AuthLoader label="Preparing your workspace…" />
+  if (!session) {
+    const next = `${location.pathname}${location.search}`
+    return <Navigate to="/login" replace state={{ from: next }} />
+  }
+  return <>{children}</>
+}
+
+/** Lesson-route gate: free-preview lessons bypass the auth requirement. */
+export const LessonGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const params = useLocation()
+  const lessonId = params.pathname.split('/').pop() ?? ''
+  if (isFreePreviewLesson(lessonId)) return <>{children}</>
+  return <RequireContent>{children}</RequireContent>
 }

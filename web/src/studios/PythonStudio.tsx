@@ -62,7 +62,13 @@ export const PythonStudio: React.FC = () => {
   return (
     <div className="space-y-5">
       <section className="frame-flow" aria-label="DataFrame pipeline">
-        <header><small>NOTEBOOK / ORDER TRANSFORMATIONS</small><h2>Change the grain.</h2></header>
+        <header><small>NOTEBOOK / ORDER TRANSFORMATIONS</small><h2>Change the grain.</h2>
+          <p className="guided-pipeline-note" role="note">
+            <strong>Guided Pipeline Explorer</strong> — step through real pandas/polars
+            transformations on sample data. Code is pre-computed and visualized; this is not a
+            live in-browser Python execution engine.
+          </p>
+        </header>
         <ol>{STEPS.map(s=><li key={s.id}><button type="button" aria-pressed={step===s.id} onClick={()=>setStep(s.id)}>{s.label}</button></li>)}</ol>
         <figure aria-label={`${currentRows.length} rows and ${cols.length} columns`}>
           <svg viewBox="0 0 360 96" aria-hidden="true">{currentRows.flatMap((_,r)=>cols.map((c,i)=><rect key={`${r}-${c}`} x={12+i*49} y={8+r*14} width="42" height="10" rx="2" fill={c==='net_rev'||c==='rev'?'#efca81':'#b8e9c4'}/>))}</svg>

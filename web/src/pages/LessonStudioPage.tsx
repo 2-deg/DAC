@@ -677,8 +677,9 @@ function LessonReader({ lesson, lessonId }: { lesson?: LessonRecord; lessonId: s
           <LessonSections lesson={lesson} />
         </div>
 
-        {/* Embedded Quick Knowledge Check */}
-        <QuickKnowledgeCheck lessonId={lesson.lesson_id} moduleId={lesson.module_id} />
+        {/* Embedded Quick Knowledge Check — keyed by canonical lesson id so a
+            navigation between lessons remounts with completely fresh state. */}
+        <QuickKnowledgeCheck key={lesson.lesson_id} lessonId={lesson.lesson_id} moduleId={lesson.module_id} />
 
         {/* Verified References Section (only when lesson cites primary sources) */}
         {citedSources.length > 0 && (

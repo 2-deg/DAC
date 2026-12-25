@@ -55,3 +55,37 @@
 @media(max-width:900px){.signal-hero h1{font-size:clamp(4.9rem,13vw,8rem)}.signal-knowledge-grid,.signal-case-grid{gap:1.5rem}.signal-orbit{right:2%;width:50vw}}
 @media(max-width:680px){.signal-wrapper{width:calc(100% - 2.3rem)}.signal-hero{min-height:0}.signal-hero-inner{display:block;padding-top:2.4rem;padding-bottom:13rem}.signal-hero h1{font-size:clamp(4rem,16vw,6.3rem)}.signal-kicker{font-size:.61rem;letter-spacing:.105em;margin-bottom:1.3rem}.signal-hero-copy>p:not(.signal-kicker){margin-block:1.1rem .95rem;max-width:29rem}.signal-actions{gap:.25rem .7rem}.signal-cta{font-size:.8rem;padding-inline:.85rem;gap:.55rem;min-height:46px}.signal-text-link{font-size:.78rem}.signal-cosmos img{position:absolute;top:auto;bottom:.5rem;height:67%;width:100%;object-position:68% center}.signal-cosmos::after{background:linear-gradient(180deg,#080b16 23%,rgba(8,11,22,.86) 41%,transparent 66%,#080b16 100%)}.signal-orbit{width:78vw;right:2%;top:auto;bottom:3%;transform:none}.signal-coordinate{bottom:6%;right:0;font-size:.53rem}.signal-hero-footer{gap:.5rem;justify-content:space-between;padding-block:.65rem}.signal-hero-footer div{display:grid;gap:.13rem;font-size:.52rem;max-width:6rem}.signal-hero-footer span{font-size:1.13rem}.signal-hero-footer>a{margin-left:0}.signal-knowledge-grid,.signal-case-grid{grid-template-columns:1fr}.signal-network{max-width:440px;width:100%;margin-inline:auto}.signal-knowledge,.signal-laboratories,.signal-case,.signal-end{padding-block:3.8rem}.signal-scene-heading{display:grid;gap:1rem;margin-bottom:1.5rem}.signal-lab-instrument{grid-template-columns:1fr}.signal-lab-selector{border-right:0;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #4e587d}.signal-lab-selector button{grid-template-columns:1rem 1fr;gap:.4rem;padding:.5rem;font-size:.76rem;min-height:48px}.signal-lab-selector button:nth-child(odd){border-right:1px solid #4e587d}.signal-lab-selector button:nth-last-child(-n+2){border-bottom:0}.signal-lab-selector svg{display:none}.signal-comparison{margin-right:.55rem}}
 @media(prefers-reduced-motion:reduce){.signal-home *,.signal-home *::before,.signal-home *::after{animation:none!important;transition:none!important}.signal-cosmos img{transform:none}}
+
+/* ── Dark-mode wiring for the fixed brand bands (sections 02 & 04) ────────────
+   In light/sepia themes the editorial lavender + amber bands keep their fixed
+   print-inspired palette. In dark mode they follow the theme tokens so the
+   landing page transitions like inner pages do. */
+.dark .signal-knowledge{background:var(--bg-secondary);color:var(--text-primary)}
+.dark .signal-knowledge em,.dark .signal-knowledge .signal-text-link:hover{color:var(--accent)}
+.dark .signal-knowledge-copy>p:not(.signal-kicker){color:var(--text-secondary)}
+.dark .signal-fields button{border-color:var(--border-strong);color:var(--text-secondary)}
+.dark .signal-fields button[aria-pressed=true],.dark .signal-fields button:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--text-primary)}
+.dark .signal-network text{fill:var(--accent)}
+.dark .signal-network text.signal-net-core{fill:#fff}
+.dark .signal-network line,.dark .signal-net-ring,.dark .signal-net-cross{stroke:var(--border-strong)}
+.dark .signal-network .signal-net-active{stroke:var(--accent)}
+.dark .signal-net-selected circle{fill:var(--accent-soft);stroke:var(--bg-elevated)}
+.dark .signal-net-selected text{fill:var(--text-primary)}
+
+.dark .signal-case{background:color-mix(in srgb,var(--amber) 14%,var(--bg-primary));color:var(--text-primary)}
+.dark .signal-case em{color:var(--amber)}
+.dark .signal-case .signal-case-grid>div>p:not(.signal-kicker){color:var(--text-secondary)}
+.dark .signal-case .signal-cta{background:color-mix(in srgb,var(--amber) 26%,var(--bg-primary));color:#fff4e7}
+.dark .signal-case .signal-cta:hover{background:color-mix(in srgb,var(--amber) 44%,var(--bg-primary))}
+.dark .signal-comparison{background:color-mix(in srgb,var(--amber) 8%,var(--bg-elevated));color:var(--text-primary);border-color:color-mix(in srgb,var(--amber) 40%,var(--bg-primary));box-shadow:.65rem .65rem 0 color-mix(in srgb,var(--amber) 22%,var(--bg-primary))}
+.dark .signal-comparison figcaption span,.dark .signal-comparison figcaption small{color:var(--amber)}
+.dark .signal-metric button{border-color:color-mix(in srgb,var(--amber) 45%,var(--bg-primary))}
+.dark .signal-metric button[aria-pressed=true],.dark .signal-metric button:hover{background:color-mix(in srgb,var(--amber) 34%,var(--bg-primary));color:#fff4e7}
+.dark .signal-bar-track{background:color-mix(in srgb,var(--amber) 16%,var(--bg-primary))}
+.dark .signal-bar-track i{background:var(--amber)}
+.dark .signal-bars>div:nth-child(2) i{background:color-mix(in srgb,var(--amber) 70%,#fff)}
+.dark .signal-comparison>p{color:var(--text-secondary)}
+
+/* Signed-out hint under the hero CTAs (content requires sign-in). */
+.signal-auth-note{margin-top:.65rem;font-size:.8rem;font-weight:600;color:var(--text-secondary,#5b5570)}
+.dark .signal-auth-note{color:var(--text-secondary)}

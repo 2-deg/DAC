@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { ALLOW_PUBLIC_SIGNUP } from '../../config/auth'
+import { SIGNIN_FOR_CONTENT_MESSAGE } from '../../config/access'
 import { safeNextPath } from '../../lib/paths'
 import { GENERIC_CREDENTIALS_ERROR } from '../../context/AuthContext'
 import './auth.css'
@@ -37,6 +38,14 @@ export const LoginPage: React.FC = () => {
   const nextPath = safeNextPath(new URLSearchParams(location.search).get('next'))
   const fromState = (location.state as { from?: string } | null)?.from
   const target = safeNextPath(fromState ?? null, nextPath)
+  // True when the visitor was bounced here from protected learning content.
+  const cameFromContent = target !== '/' && target !== '/login'
+
+  // Belt-and-braces: guarantee the correct document title even if the global
+  // route-title updater raced a redirect (e.g. /mfa → /login).
+  useEffect(() => {
+    document.title = 'Sign In · Data Analytics Universe'
+  }, [])
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -76,6 +85,13 @@ export const LoginPage: React.FC = () => {
           Access is currently invite-only. Accounts are created by an administrator from the
           Supabase dashboard.
         </p>
+
+        {cameFromContent && (
+          <div className="auth-banner auth-banner--info" role="status">
+            <span aria-hidden="true">🔒</span>
+            <span>{SIGNIN_FOR_CONTENT_MESSAGE}</span>
+          </div>
+        )}
 
         {!authAvailable && (
           <div className="auth-banner auth-banner--error" role="alert">

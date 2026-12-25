@@ -89,10 +89,28 @@ const jsonOk = (body) => ({
   headers: { get: () => null },
 })
 
+// Real sql-wasm bytes so SqlLabStudio (sql.js) can initialize inside jsdom.
+let wasmBytes = null
+async function wasmResponse() {
+  if (!wasmBytes) {
+    const { readFile } = await import('node:fs/promises')
+    wasmBytes = await readFile(new URL('../public/sql-wasm.wasm', import.meta.url))
+  }
+  return {
+    ok: true,
+    status: 200,
+    arrayBuffer: async () => wasmBytes.buffer.slice(wasmBytes.byteOffset, wasmBytes.byteOffset + wasmBytes.byteLength),
+    json: async () => ({}),
+    text: async () => '',
+    headers: { get: () => 'application/wasm' },
+  }
+}
+
 function stubFetchFor(role) {
   return async (input) => {
     const url = typeof input === 'string' ? input : String(input?.url ?? input)
     const path = url.replace(/^https?:\/\/[^/]+/, '')
+    if (path.endsWith('/sql-wasm.wasm')) return wasmResponse()
     if (path.startsWith('/rest/v1/profiles')) return jsonOk([{ ...PROFILE, role }])
     return jsonOk([]) // admin_audit_logs, /auth/v1/factors, …
   }
@@ -111,6 +129,7 @@ async function loadRoute(url, session) {
   window.ResizeObserver = window.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} }
   window.scrollTo = window.scrollTo || (() => {})
   window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrollIntoView || (() => {})
+  window.WebAssembly = window.WebAssembly ?? WebAssembly // sql.js studio support
   window.fetch = session ? stubFetchFor(session.role) : async () => jsonOk([])
   if (session) {
     window.localStorage.setItem(`sb-${PROJECT_REF}-auth-token`, JSON.stringify(makeSession(session.aal)))
@@ -143,26 +162,6 @@ console.log('── Unauthenticated (route guards) ──')
   check('/signup redirects to /login when ALLOW_PUBLIC_SIGNUP=false', dom.window.location.pathname === '/login')
   dom.window.close()
 }
-{
-  const dom = await loadRoute(`${BASE}/login`)
-  const h1 = textOf(dom, 'h1.auth-title')
-  check('/login renders "Sign in" heading', h1 === 'Sign in')
-  check('login form has email + password fields', Boolean(dom.window.document.querySelector('#login-email') && dom.window.document.querySelector('#login-password')))
-  check('login links to Forgot password', Boolean(dom.window.document.querySelector('a[href="/forgot-password"]')))
-  const signupAdvert = Array.from(dom.window.document.querySelectorAll('a')).find((a) => a.textContent.includes('Create account'))
-  check('login does NOT advertise signup (invite-only)', !signupAdvert)
-  const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
-  check('navbar shows Sign in pill (logged out)', pills.includes('Sign in'))
-  check('no account dropdown / Sign out when logged out', !dom.window.document.querySelector('.field-account') && !pills.includes('Sign out'))
-  check('Explore menu offers Sign in when logged out', Boolean(dom.window.document.querySelector('header .field-tools details nav a[href="/login"]')))
-  check('footer offers Sign in when logged out', Boolean(dom.window.document.querySelector('footer a[href="/login"]')))
-  check('theme toggle describes the content theme', (dom.window.document.querySelector('button[aria-label^="Cycle color theme"]')?.getAttribute('aria-label') ?? '').includes('currently'))
-  const envBanner = Array.from(dom.window.document.querySelectorAll('.auth-banner--error')).map((b) => b.textContent).find((t) => t.includes('Authentication is not configured'))
-  check('no "not configured" banner when env vars are present', !envBanner)
-  const submitBtn = Array.from(dom.window.document.querySelectorAll('button')).find((b) => b.textContent.includes('Sign in'))
-  check('login submit button is ENABLED when env vars are present', Boolean(submitBtn) && !submitBtn.disabled)
-  dom.window.close()
-}
 // Title must never flash "Admin Overview" for unauthenticated /admin visitors.
 {
   const dom = await loadRoute(`${BASE}/admin`)
@@ -180,21 +179,93 @@ console.log('── Unauthenticated (route guards) ──')
   check('/reset-password renders a state (ready/expired)', Boolean(textOf(dom, 'h1.auth-title')))
   dom.window.close()
 }
-for (const route of ['/', '/curriculum', '/studios', '/workplace', '/portfolio', '/reference']) {
+for (const route of ['/nonexistent-page']) {
   const dom = await loadRoute(`${BASE}${route}`)
-  const main = dom.window.document.querySelector('main')
-  const nav = dom.window.document.querySelector('header.field-nav')
-  check(`public route ${route} renders (no redirect, shell intact)`, Boolean(main) && Boolean(nav) && dom.window.location.pathname !== '/login')
+  const body = dom.window.document.body.textContent
+  check(`404 page is public (${route} stays, no redirect)`, dom.window.location.pathname === route && body.includes('Page not found'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/`)
+  check('homepage stays public when signed out', dom.window.location.pathname === '/')
+  const heroCtas = Array.from(dom.window.document.querySelectorAll('.signal-actions a, .signal-cta'))
+  const curriculumCta = heroCtas.find((a) => a.textContent.includes('Explore the curriculum'))
+  check('homepage curriculum CTA routes signed-out visitors to /login with ?next=', curriculumCta?.getAttribute('href')?.startsWith('/login?next=') === true)
+  check('homepage shows the sign-in-required note when signed out', dom.window.document.body.textContent.includes('require sign-in'))
+  dom.window.close()
+}
+// Content protection: every learning route redirects to /login when signed out.
+for (const route of ['/curriculum', '/lesson/M04-C18-L18', '/studios', '/workplace', '/assessments', '/dashboard', '/portfolio', '/stories', '/reference']) {
+  const dom = await loadRoute(`${BASE}${route}`)
+  check(`protected ${route} redirects to /login (no content flash)`, dom.window.location.pathname === '/login')
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/login?next=${encodeURIComponent('/curriculum')}`)
+  const banner = dom.window.document.body.textContent
+  check('/login shows the content-gate message when redirected from content', banner.includes('Sign in to access lessons and interactive laboratories.'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/login?next=${encodeURIComponent('https://evil.com')}`)
+  const banner = dom.window.document.body.textContent
+  check('absolute/external ?next= is rejected (no content banner, no open redirect)', !banner.includes('Sign in to access lessons and interactive laboratories.'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/login`)
+  const h1 = textOf(dom, 'h1.auth-title')
+  check('/login renders "Sign in" heading', h1 === 'Sign in')
+  check('login form has email + password fields', Boolean(dom.window.document.querySelector('#login-email') && dom.window.document.querySelector('#login-password')))
+  check('login links to Forgot password', Boolean(dom.window.document.querySelector('a[href="/forgot-password"]')))
+  const signupAdvert = Array.from(dom.window.document.querySelectorAll('a')).find((a) => a.textContent.includes('Create account'))
+  check('login does NOT advertise signup (invite-only)', !signupAdvert)
+  const pills = Array.from(dom.window.document.querySelectorAll('.field-auth-pill')).map((a) => a.textContent.trim())
+  check('navbar shows Sign in pill (logged out)', pills.includes('Sign in'))
+  check('no account dropdown / Sign out when logged out', !dom.window.document.querySelector('.field-account') && !pills.includes('Sign out'))
+  check('Explore menu offers Sign in when logged out', Boolean(dom.window.document.querySelector('header .field-tools details nav a[href="/login"]')))
+  check('footer offers Sign in when logged out', Boolean(dom.window.document.querySelector('footer a[href="/login"]')))
+  check('theme toggle describes the content theme', (dom.window.document.querySelector('button[aria-label^="Cycle color theme"]')?.getAttribute('aria-label') ?? '').includes('currently'))
+  check('Explore trigger has aria-expanded bound', dom.window.document.querySelector('header .field-tools summary')?.getAttribute('aria-expanded') === 'false')
+  const envBanner = Array.from(dom.window.document.querySelectorAll('.auth-banner--error')).map((b) => b.textContent).find((t) => t.includes('Authentication is not configured'))
+  check('no "not configured" banner when env vars are present', !envBanner)
+  const submitBtn = Array.from(dom.window.document.querySelectorAll('button')).find((b) => b.textContent.includes('Sign in'))
+  check('login submit button is ENABLED when env vars are present', Boolean(submitBtn) && !submitBtn.disabled)
   dom.window.close()
 }
 
 console.log('── Signed in (role + MFA gates) ──')
+{
+  const dom = await loadRoute(`${BASE}/curriculum`, { aal: 'aal1', role: 'user' })
+  check('signed-in regular user can read /curriculum (no redirect)', dom.window.location.pathname === '/curriculum')
+  const body = dom.window.document.body.textContent
+  check('curriculum shows lessons-in-view status', body.includes('lessons in view'))
+  const levelOptions = Array.from(dom.window.document.querySelectorAll('.knowledge-tools select option')).map((o) => o.textContent)
+  check('Level select only offers levels that exist in data (no dead Advanced)', !levelOptions.includes('Advanced'))
+  dom.window.close()
+}
+{
+  const dom = await loadRoute(`${BASE}/studios?tab=sql`, { aal: 'aal2', role: 'admin' })
+  check('signed-in admin can open /studios?tab=sql', dom.window.location.pathname === '/studios')
+  const select = dom.window.document.querySelector('.studio-route-bar select')
+  check('workspace select is synced from ?tab=sql', select?.value === 'sql')
+  // Simulate the user picking another studio: React onChange → URL + select + view.
+  select.value = 'python'
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+  await new Promise((r) => setTimeout(r, 700))
+  check('changing the select updates the URL (?tab=python)', dom.window.location.search.includes('tab=python'))
+  check('select value follows the URL after change', dom.window.document.querySelector('.studio-route-bar select')?.value === 'python')
+  const body = dom.window.document.body.textContent
+  check('Python studio is labeled as a Guided Pipeline Explorer (no stale SQL view)', body.includes('Guided Pipeline Explorer'))
+  dom.window.close()
+}
 {
   const dom = await loadRoute(`${BASE}/admin`, { aal: 'aal1', role: 'user' })
   check('non-admin at /admin sees "Access denied"', textOf(dom, 'h1') === 'Access denied')
   const bodyText = dom.window.document.body.textContent
   check('non-admin sees account control with their email (no Admin link)', bodyText.includes('admin@example.com') && !bodyText.includes('Admin dashboard'))
   check('non-admin can Sign out from the header', Boolean(dom.window.document.querySelector('.field-account button')))
+  check('account menu offers Dashboard · Progress', Boolean(dom.window.document.querySelector('.field-account nav a[href="/dashboard"]')))
   dom.window.close()
 }
 {
@@ -212,7 +283,9 @@ console.log('── Signed in (role + MFA gates) ──')
   check('overview stat cards render with data', stats.length >= 5 && stats[0] === '1')
   check('header account dropdown shows admin email', textOf(dom, '.field-account .acct-email') === 'admin@example.com')
   check('header account dropdown offers Admin dashboard', Boolean(dom.window.document.querySelector('.field-account nav a[href="/admin"]')))
+  check('account dropdown offers Dashboard · Progress', Boolean(dom.window.document.querySelector('.field-account nav a[href="/dashboard"]')))
   check('Explore menu offers Admin dashboard', Boolean(Array.from(dom.window.document.querySelectorAll('header .field-tools details nav a[href="/admin"]')).length))
+  check('Explore trigger has aria-expanded + aria-controls', Boolean(Array.from(dom.window.document.querySelectorAll('header .field-tools summary')).find((s) => s.textContent.includes('Explore'))?.getAttribute('aria-controls') === 'field-explore-menu'))
   check('footer offers Admin link for admins', Boolean(dom.window.document.querySelector('footer a[href="/admin"]')))
   dom.window.close()
 }
@@ -290,9 +363,15 @@ try {
     checkNoEnv('no uncaught exception during bootstrap', jsdomErrors.filter((e) => String(e.message).includes('VITE_SUPABASE')).length === 0)
     dom.window.close()
   }
-  for (const route of ['/', '/curriculum', '/studios']) {
+  for (const route of ['/', '/forgot-password', '/nonexistent-page']) {
     const { dom } = await loadNoEnv(`${BASE}${route}`)
     checkNoEnv(`public route ${route} renders without env vars`, Boolean(dom.window.document.querySelector('main')) && dom.window.location.pathname !== '/login')
+    dom.window.close()
+  }
+  // Content gating holds even without env vars configured (fail-closed).
+  {
+    const { dom } = await loadNoEnv(`${BASE}/curriculum`)
+    checkNoEnv('/curriculum still redirects to /login without env vars', dom.window.location.pathname === '/login')
     dom.window.close()
   }
   const noenvFailed = noenvResults.filter((r) => !r.ok).length

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { LogOut, Search, ShieldCheck, SunMoon, User } from 'lucide-react'
+import { LayoutDashboard, LogOut, Search, ShieldCheck, SunMoon, User } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { SHOW_AUTH_NAV } from '../config/auth'
@@ -11,20 +11,52 @@ const destinations = [['/curriculum','Knowledge atlas'],['/studios','Studios'],[
 
 const MENU_ARROW = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
 
+/** Accessible <details> dropdown: aria-expanded + aria-controls, Escape returns
+ *  focus to the trigger, outside click and route changes close it. */
+function useMenuDismiss(ref: React.RefObject<HTMLDetailsElement | null>) {
+  const [isOpen, setOpen] = useState(false)
+  const summary = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent | PointerEvent) => {
+      if (ref.current?.open && !ref.current.contains(e.target as Node)) {
+        ref.current.open = false
+        setOpen(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && ref.current?.open) {
+        ref.current.open = false
+        setOpen(false)
+        summary.current?.focus()
+      }
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [ref])
+
+  const close = () => {
+    if (ref.current) ref.current.open = false
+    setOpen(false)
+  }
+  return { isOpen, setOpen, close, summary }
+}
+
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const { session, user, isAdmin, loading: authLoading, signOut } = useAuth()
   const navigate = useNavigate()
   const [searchOpen,setSearchOpen] = useState(false)
   const menu = useRef<HTMLDetailsElement>(null)
-  const summary = useRef<HTMLElement>(null)
   const account = useRef<HTMLDetailsElement>(null)
-  const accountSummary = useRef<HTMLElement>(null)
+  const explore = useMenuDismiss(menu)
+  const acct = useMenuDismiss(account)
   const {pathname} = useLocation()
-  useEffect(() => {
-    if (menu.current) menu.current.open = false
-    if (account.current) account.current.open = false
-  }, [pathname])
+  useEffect(() => { explore.close(); acct.close() /* eslint-disable-line react-hooks/exhaustive-deps */ }, [pathname])
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -37,8 +69,8 @@ export function Navbar() {
   },[])
 
   const handleSignOut = () => {
-    if (menu.current) menu.current.open = false
-    if (account.current) account.current.open = false
+    explore.close()
+    acct.close()
     void signOut().then(() => navigate('/', { replace: true }))
   }
 
@@ -46,15 +78,19 @@ export function Navbar() {
   // user never sees a "Sign in" link flash before their account control appears.
   const authUi = !authLoading && (session
     ? (
-      <details className="field-account" ref={account} onKeyDown={e=>{if(e.key==='Escape' && account.current?.open){account.current.open=false;accountSummary.current?.focus()}}}>
-        <summary ref={el=>{accountSummary.current=el}} aria-label={user?.email ? `Account menu for ${user.email}` : 'Account menu'}>
+      <details className="field-account" ref={account}
+        onToggle={e => acct.setOpen((e.target as HTMLDetailsElement).open)}>
+        <summary ref={el=>{acct.summary.current=el}} aria-expanded={acct.isOpen} aria-haspopup="menu"
+          aria-controls="field-account-menu"
+          aria-label={user?.email ? `Account menu for ${user.email}` : 'Account menu'}>
           <User size={15} aria-hidden="true"/>
           <span className="acct-email">{user?.email ?? 'Account'}</span>
         </summary>
-        <nav aria-label="Account">
+        <nav id="field-account-menu" role="menu" aria-label="Account">
           {user?.email && <span className="field-account-email">{user.email}</span>}
-          {isAdmin && <NavLink to="/admin" onClick={()=>{if(account.current)account.current.open=false}}>Admin dashboard{MENU_ARROW}</NavLink>}
-          <button type="button" onClick={handleSignOut}>Sign out{MENU_ARROW}</button>
+          <NavLink to="/dashboard" role="menuitem" onClick={()=>acct.close()}><LayoutDashboard size={15} aria-hidden="true"/> Dashboard · Progress{MENU_ARROW}</NavLink>
+          {isAdmin && <NavLink to="/admin" role="menuitem" onClick={()=>acct.close()}><ShieldCheck size={15} aria-hidden="true"/> Admin dashboard{MENU_ARROW}</NavLink>}
+          <button type="button" role="menuitem" onClick={handleSignOut}><LogOut size={15} aria-hidden="true"/> Sign out{MENU_ARROW}</button>
         </nav>
       </details>
     )
@@ -65,14 +101,17 @@ export function Navbar() {
     <nav className="field-primary" aria-label="Primary">{destinations.slice(0,2).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
     <div className="field-tools"><button type="button" aria-label="Open global search" onClick={()=>setSearchOpen(true)}><Search size={17}/></button><button type="button" aria-label={`Cycle color theme — page content is currently ${theme} (header and footer are always dark)`} title={`Cycle color theme — currently ${theme}`} onClick={toggleTheme}><SunMoon size={17}/></button>
       {SHOW_AUTH_NAV && authUi}
-      <details ref={menu} onKeyDown={e=>{if(e.key==='Escape' && menu.current?.open){menu.current.open=false;summary.current?.focus()}}}><summary ref={el=>{summary.current=el}}>Explore</summary><nav aria-label="All destinations">{destinations.map(([to,label])=><NavLink key={to} to={to} onClick={()=>{if(menu.current)menu.current.open=false}}>{label}{MENU_ARROW}</NavLink>)}
-        {SHOW_AUTH_NAV && !authLoading && (session
-          ? <>
-              {isAdmin && <NavLink to="/admin" onClick={()=>{if(menu.current)menu.current.open=false}}><ShieldCheck size={15} aria-hidden="true"/> Admin dashboard{MENU_ARROW}</NavLink>}
-              <button type="button" onClick={handleSignOut}><LogOut size={15} aria-hidden="true"/> Sign out{MENU_ARROW}</button>
-            </>
-          : <NavLink to="/login"><User size={15} aria-hidden="true"/> Sign in{MENU_ARROW}</NavLink>)}
-      </nav></details>
+      <details ref={menu} onToggle={e => explore.setOpen((e.target as HTMLDetailsElement).open)}>
+        <summary ref={el=>{explore.summary.current=el}} aria-expanded={explore.isOpen} aria-haspopup="menu" aria-controls="field-explore-menu">Explore</summary>
+        <nav id="field-explore-menu" role="menu" aria-label="All destinations">{destinations.map(([to,label])=><NavLink key={to} to={to} role="menuitem" onClick={()=>{explore.close()}}>{label}{MENU_ARROW}</NavLink>)}
+          {SHOW_AUTH_NAV && !authLoading && (session
+            ? <>
+                {isAdmin && <NavLink to="/admin" role="menuitem" onClick={()=>{explore.close()}}><ShieldCheck size={15} aria-hidden="true"/> Admin dashboard{MENU_ARROW}</NavLink>}
+                <NavLink to="/dashboard" role="menuitem" onClick={()=>{explore.close()}}><LayoutDashboard size={15} aria-hidden="true"/> Dashboard · Progress{MENU_ARROW}</NavLink>
+                <button type="button" role="menuitem" onClick={handleSignOut}><LogOut size={15} aria-hidden="true"/> Sign out{MENU_ARROW}</button>
+              </>
+            : <NavLink to="/login" role="menuitem"><User size={15} aria-hidden="true"/> Sign in{MENU_ARROW}</NavLink>)}
+        </nav></details>
     </div><CommandSearch open={searchOpen} onClose={()=>setSearchOpen(false)}/>
   </header>
 }

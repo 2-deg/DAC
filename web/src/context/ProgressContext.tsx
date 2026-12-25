@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useAuth } from './AuthContext'
 
 export interface ProgressState {
   completedLessons: string[]
@@ -37,21 +38,49 @@ interface ProgressContextType {
 }
 
 const STORAGE_KEY = 'dau_learner_progress_v1'
+/** Per-user storage slices — progress never bleeds across accounts, and
+ *  signing out clears the in-memory learner state immediately (the on-device
+ *  slice for that user is kept so the same account resumes on next sign-in;
+ *  "Reset progress" erases it explicitly). */
+const storageKeyFor = (userId: string) => `${STORAGE_KEY}:${userId}`
+
 const ProgressContext = createContext<ProgressContextType | undefined>(undefined)
 
 export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<ProgressState>(() => {
+  const { user } = useAuth()
+  const [state, setState] = useState<ProgressState>(DEFAULT_STATE)
+  const userIdRef = useRef<string | null>(user?.id ?? null)
+
+  // Follow the auth session: load the signed-in user's slice, or clear all
+  // cached learner state the moment they sign out.
+  useEffect(() => {
+    const uid = user?.id ?? null
+    userIdRef.current = uid
+    if (!uid) {
+      setState(DEFAULT_STATE)
+      return
+    }
+    let next: ProgressState | undefined
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) }
+      const saved = localStorage.getItem(storageKeyFor(uid))
+      if (saved) {
+        next = { ...DEFAULT_STATE, ...JSON.parse(saved) }
+      } else {
+        // One-time migration of the legacy device-global progress blob.
+        const legacy = localStorage.getItem(STORAGE_KEY)
+        if (legacy) next = { ...DEFAULT_STATE, ...JSON.parse(legacy) }
+      }
     } catch {
       // ignore corrupted storage
     }
-    return DEFAULT_STATE
-  })
+    setState(next ?? DEFAULT_STATE)
+  }, [user?.id])
 
+  // Persist only while signed in — never overwrite a slice with cleared state.
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    const uid = userIdRef.current
+    if (!uid) return
+    localStorage.setItem(storageKeyFor(uid), JSON.stringify(state))
   }, [state])
 
   const toggleLessonComplete = (id: string) => {
@@ -129,7 +158,17 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }
 
-  const resetProgress = () => setState(DEFAULT_STATE)
+  const resetProgress = () => {
+    setState(DEFAULT_STATE)
+    const uid = userIdRef.current
+    if (uid) {
+      try {
+        localStorage.removeItem(storageKeyFor(uid))
+      } catch {
+        // ignore storage failures
+      }
+    }
+  }
 
   return (
     <ProgressContext.Provider

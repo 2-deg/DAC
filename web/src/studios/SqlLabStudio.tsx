@@ -22,7 +22,26 @@ export const SqlLabStudio: React.FC = () => {
   const [activeMission, setActiveMission] = useState<number>(0)
   const [gradeStatus, setGradeStatus] = useState<{ pass: boolean; msg: string } | null>(null)
 
-  const MISSIONS = [
+  /** Human-readable labels for the bundled query templates. The bundle's titles
+ *  were regenerated to proper "Qn: Name" form; this map also normalizes any
+ *  legacy raw values (e.g. "=== q1_null_trap_count ===") if they ever return. */
+const QUERY_TITLE_BY_KEY: Record<string, string> = {
+  q1_null_trap_count: 'Q1: NULL Trap Count',
+  q2_anti_join_no_orders: 'Q2: Anti-Join, No Orders',
+  q3_recursive_category_tree: 'Q3: Recursive Category Tree',
+  q4_window_running_total_and_lag: 'Q4: Window Running Total & LAG',
+  q5_cohort_retention: 'Q5: Cohort Retention',
+  q6_conversion_funnel: 'Q6: Conversion Funnel',
+  q7_explain_query_plan: 'Q7: EXPLAIN QUERY PLAN',
+}
+
+function readableTemplateTitle(tpl: { id: string; title: string; query_key?: string }): string {
+  if (tpl.title && !tpl.title.includes('===')) return tpl.title
+  const raw = /q\d_[a-z_]+/.exec(tpl.title ?? '')?.[0] ?? tpl.query_key ?? ''
+  return QUERY_TITLE_BY_KEY[raw] ?? tpl.id
+}
+
+const MISSIONS = [
     {
       id: 'SQL-01',
       title: 'Find Inactive Customers (Left Anti-Join)',
@@ -200,7 +219,7 @@ export const SqlLabStudio: React.FC = () => {
               className="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
             >
               <span className="font-mono-code font-semibold mr-1.5">{tpl.id}</span>
-              {tpl.title.slice(0, 42)}
+              {readableTemplateTitle(tpl)}
             </button>
           ))}
         </div>
